@@ -1,0 +1,58 @@
+# Avatar Performance Lab
+
+**Make a character that can hold eye contact, turn, speak and carry a tiny wizard frog.**
+
+This is the working method behind Hikari and Riko. The book follows the drawings, Blender shapes, Live2D and Inochi2D rigs, Studio controllers and the five-scene short *Pairing Mode*. You can start with your own VRM, a layered painting or the small robot included here.
+
+![Hikari turns to Bluetooth during the opening exchange](examples/studies/f4.webp)
+
+**[Open the illustrated field guide](skills/inochi-25d-rigging/references/field-guide.html)** after downloading the repository. It is a single offline HTML file. Scrub 68 stills across five studies. In a repository web viewer, read the Markdown chapters below or download the HTML and open it in your browser.
+
+## Make your first take
+
+Use Python 3.10 or later in a virtual environment. For the MP4, install FFmpeg with libx264 and AAC and check `ffmpeg -version`. No account, paid requests or private project files are needed. Run from the repository root in a terminal with the environment active.
+
+```sh
+python -m pip install -r requirements.txt
+python skills/inochi-25d-rigging/scripts/pip_rig.py out/pip
+python skills/inochi-25d-rigging/scripts/rig_probe.py out/pip/Pip.inp
+python skills/inochi-25d-rigging/scripts/pip_movie.py out/pip
+```
+
+Look inside `out/pip` for the 11 editable PNGs, plate manifest, working INP, 300-frame performance, synthesized sound and five-second movie. Pip looks both ways, mouths the notes and winks. Change a plate, then use `pip_rig.py out/pip --rebuild` and run the movie command again. The [starter exercise](skills/inochi-25d-rigging/references/first-rig.md) explains how to edit the star or direct a second take.
+
+![Pip at rest, turning, blinking and winking](examples/pip.jpg)
+
+## Pick your destination
+
+| I want to… | Read in order |
+| --- | --- |
+| Make a companion that talks in a 3D viewer | [VRM shapes, springs and app test](skills/inochi-25d-rigging/references/vrm.md) → [Eyes and speech](skills/inochi-25d-rigging/references/face.md) |
+| Draw a character and get clean layers | [GPT Image and Nano Banana passes](skills/inochi-25d-rigging/references/generation.md) → [Occlusion and alpha](skills/inochi-25d-rigging/references/art.md) |
+| Build or transfer a layered puppet | [PSD, Cubism and conversion](skills/inochi-25d-rigging/references/bridge.md) → [Head depth and retargeting](skills/inochi-25d-rigging/references/depth.md) → [Live blends and physics](skills/inochi-25d-rigging/references/motion.md) |
+| Make a believable wave and outfit switch | [Shoulders, wrists and wardrobe](skills/inochi-25d-rigging/references/body.md) → [Props and attachments](skills/inochi-25d-rigging/references/props.md) |
+| Direct a scene | [Dialogue, camera, mix and subtitles](skills/inochi-25d-rigging/references/film.md) → [Verification](skills/inochi-25d-rigging/references/verification.md) |
+| Understand how the original characters evolved | [Source history and what survived](skills/inochi-25d-rigging/references/sources.md) |
+
+### A useful first experiment
+
+Watch Riko's outer eyelash as the eye approaches closure. Both pictures below use an opening of 0.105. The old iris is visible as the ink fades. In the revised rig the open and closed drawings meet on the same curve. Scrub the surrounding keys in the viewer to see why a still at zero missed the bug.
+
+| Earlier | Revised |
+| --- | --- |
+| ![Earlier Riko blink](examples/studies/a8.webp) | ![Revised Riko blink](examples/studies/b8.webp) |
+
+## Use the skill or the tools separately
+
+Copy the complete [inochi-25d-rigging](skills/inochi-25d-rigging/SKILL.md) folder into your Codex skills directory and invoke `$inochi-25d-rigging`. Preserve your existing copy if you modified it. You can also read all chapters without Codex.
+
+- `rig_probe.py` uses only the standard library. Point it at your own INP or GLB-backed VRM. Add `--detail --json` for machine-readable control and mesh inventories.
+- `fields.py` contains the working coordinate transfer, extrapolation, anchor and triangle-area examples. `sweep.py` checks selected local linear deformers through combinations of real keys.
+- `pip_rig.py` builds an original exercise rig. `pip_movie.py` renders only that exercise's flat affine parts. Use a full runtime for general puppets.
+- `python tools/guide.py` rebuilds the offline book from the chapters, template and demonstration stills. `python tests/check.py` exercises the sample rig, channel effects, geometry, file checks and book. Checks run offline after installing the dependencies.
+
+## What travels with the repo
+
+The original studio filenames in the case studies tell you where measurements came from. The executable examples are self-contained. The full private production trees, characters, VRMs, working PSDs, voice references, keys, editors and SDKs stay outside the repo. The example stills illustrate Hikari and Riko, Just Rayen's character. Use artwork and performances cleared for your own project. Character and third-party tool rights remain with their respective owners.
+
+The book labels historical settings, recommended exercises and incomplete records separately. We could trace Hikari's Blender refinements and Riko's finished VRM. The original Riko character-editor session and a standalone builder for one intermediate Hikari head substitution were unavailable.

@@ -1,0 +1,16 @@
+.taskgraph/
+reviews/
+__pycache__/
+.venv/
+.ruff_cache/
+*.pyc
+dist/
+out/
+.env*
+*.vrm
+*.inp
+*.moc3
+*.psd
+*.wav
+*.mp4
+*.zip

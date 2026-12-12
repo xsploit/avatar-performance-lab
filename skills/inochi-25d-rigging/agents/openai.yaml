@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avatar Performance Lab"
+  short_description: "Build VRM companions, layered rigs and animated shorts"
+  default_prompt: "Use $inochi-25d-rigging to plan a rig from my character art, demonstrate a turned blink, and render a short performance."
