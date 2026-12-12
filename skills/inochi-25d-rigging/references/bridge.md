@@ -58,6 +58,53 @@ binding.values[key,1] = offset[key]
 
 The duplicated column belongs to this project's scalar storage convention. Preserve independent columns for a real two-axis parameter. The restore script refused existing bindings, mismatched ranges, missing samples, a changed vertex count or a rest mismatch over .1 units. For different topology use the motion-transfer chapter. This step restores shapes. A driver still has to move them in time.
 
+## Follow a parameter across the three builds
+
+Use `references/control-atlas.json` beside this chapter in the skill folder. The atlas records all 101 display IDs in V23, the 20 Cubism physics settings' input and output routes, then the controls in three INPs in their original evaluation order. A Cubism display ID identifies a channel. An INP target is a triple of node ID, property and interpolation. One control can drive both shape and opacity on the same part. Treat the counts here as a debugging baseline for these files.
+
+| Puppet | Parameters | With zero direct bindings | Binding records | Physics nodes | Masked nodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hikari V24 | 81 | 37 | 535 | 29 | 13 |
+| Hikari V3 | 132 | 12 | 1342 | 33 | 22 |
+| Riko After Hours | 126 | 14 | 1241 | 34 | 22 |
+
+The V23 model index points to the V12-named compiled file and its display and physics sidecars. Its MOC export report recorded 12 approximated parameter grids and 91 structural changes. Those included shortened IDs and 19 hidden drawables omitted at export. The tongue and upper teeth each exceeded three axes. Several lashes, whites and brows also needed grid approximation. Preserve the actual exported ID mapping. Test a talking smile while turning and a wink during eyebrow motion before trying to correct the artwork. A missing alternate may have vanished during export.
+
+| Original Cubism inputs | Inochi2D destination in this family | Check in a neutral capture |
+| --- | --- | --- |
+| `ParamAngleX`, `ParamAngleY` | `Angle` X and Y | Preserve units and nonuniform knots. Test pitch while yaw is nonzero. |
+| `ParamAngleZ` | `Angle Z` | Roll around the neck pivot without sliding the jaw. |
+| `ParamEyeLOpen`, `ParamEyeROpen` | `Left Eye Open`, `Right Eye Open` | Each rests at 1, closes at 0 and supports over-opening to 2. |
+| `ParamEyeBallX`, `ParamEyeBallY` | `EyeBall` X and Y | The two irises travel behind the whites. The four named single-eye gaze tracks have no direct bindings here. |
+| `ParamEyeLSmile`, `ParamEyeRSmile` | `Eye L Smile`, `Eye R Smile` | Try the smile while the corresponding eye is closed. |
+| `ParamMouthForm`, `ParamMouthOpenY` | Legacy `Mouth` XY, with `VB Mouth` XY added in the later rigs | The performance sends form on X and open on Y to `VB Mouth`. Check the actual cavity target before enabling another controller. |
+| `ParamA`, `ParamI`, `ParamU`, `ParamE`, `ParamO` | Named vowel inputs persisted without direct bindings | Drive V24's shape selector or generate the later continuous mouth track from timed cues. |
+| `ParamMouthFunnel`, `ParamMouthX` | `Mouth Funnel`, `Mouth X` | Both gained direct targets after V24. Inspect rounding and lateral travel in isolation. |
+| `ParamBodyAngleX`, `ParamBodyAngleY`, `ParamBodyAngleZ`, `ParamBodyLean` | Body Angle X, Y, Z and Body Lean | Inspect the head and waist as the shoulders move. |
+| `ParamBustX`, `ParamBustY` | `Chest X`, `Chest Y` | Check if the physics engine owns each channel before sending values manually. |
+
+A parameter without direct targets can still be read by a controller. Inspect the application mapping too. For example `Arm R Fit` has ten direct targets on Hikari V3 and zero on Riko After Hours. Copying Hikari's fit slider to Riko cannot produce the same shoulder change by itself. Test the separate wave geometry.
+
+Run this from the skill directory. Replace the two names with any controls you want to compare. In the output, node 1023 is the right iris and node 1014 supplies its mask. Confirm both the eye opening and its stencil source before editing the iris artwork.
+
+```python
+from pathlib import Path
+import json
+
+atlas = json.loads(Path("references/control-atlas.json").read_text(encoding="utf8"))
+for label in ["Hikari V24", "Hikari V3", "Riko After Hours"]:
+    rig = atlas[label]
+    for key in ["Right Eye Open", "Arm R Fit"]:
+        control = rig["controls"].get(key)
+        if control is None:
+            print(label, key, "absent")
+            continue
+        print(label, key, "keys", control["x"], "bindings", len(control["targets"]))
+    print(label, "iris mask", rig["masks"].get("1023"))
+```
+
+The atlas stores physical key values rounded to six decimals and selected diagnostics. It omits original mesh vertices, texture payloads, voice references and full keyform arrays. Use the inspector on your own rig to collect new values.
+
 ## Verify the bridge
 
 Record neutral, left wink at +15°, right wink at −15°, wide vowel, rounded vowel, hair tip maximum and one head reversal. Compare render pairs at identical framing with drivers disabled first. If the neutral matches and the end pose fails, check physical versus normalized keys. If all isolated poses match and the sequence fails, inspect automatic blink, spring ownership, parameter order and frame timing. Keep both editable projects together with the pose vectors that reproduced the check.

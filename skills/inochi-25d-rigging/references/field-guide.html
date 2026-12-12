@@ -539,6 +539,125 @@ binding.values[key,0] = offset[key]
 binding.values[key,1] = offset[key]
 </code></pre>
 <p>The duplicated column belongs to this project's scalar storage convention. Preserve independent columns for a real two-axis parameter. The restore script refused existing bindings, mismatched ranges, missing samples, a changed vertex count or a rest mismatch over .1 units. For different topology use the motion-transfer chapter. This step restores shapes. A driver still has to move them in time.</p>
+<h3>Follow a parameter across the three builds</h3>
+<p>Use <code>references/control-atlas.json</code> beside this chapter in the skill folder. The atlas records all 101 display IDs in V23, the 20 Cubism physics settings' input and output routes, then the controls in three INPs in their original evaluation order. A Cubism display ID identifies a channel. An INP target is a triple of node ID, property and interpolation. One control can drive both shape and opacity on the same part. Treat the counts here as a debugging baseline for these files.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Puppet</th>
+<th style="text-align: right;">Parameters</th>
+<th style="text-align: right;">With zero direct bindings</th>
+<th style="text-align: right;">Binding records</th>
+<th style="text-align: right;">Physics nodes</th>
+<th style="text-align: right;">Masked nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hikari V24</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">535</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Hikari V3</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1342</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Riko After Hours</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1241</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">22</td>
+</tr>
+</tbody>
+</table></div>
+<p>The V23 model index points to the V12-named compiled file and its display and physics sidecars. Its MOC export report recorded 12 approximated parameter grids and 91 structural changes. Those included shortened IDs and 19 hidden drawables omitted at export. The tongue and upper teeth each exceeded three axes. Several lashes, whites and brows also needed grid approximation. Preserve the actual exported ID mapping. Test a talking smile while turning and a wink during eyebrow motion before trying to correct the artwork. A missing alternate may have vanished during export.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Original Cubism inputs</th>
+<th>Inochi2D destination in this family</th>
+<th>Check in a neutral capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ParamAngleX</code>, <code>ParamAngleY</code></td>
+<td><code>Angle</code> X and Y</td>
+<td>Preserve units and nonuniform knots. Test pitch while yaw is nonzero.</td>
+</tr>
+<tr>
+<td><code>ParamAngleZ</code></td>
+<td><code>Angle Z</code></td>
+<td>Roll around the neck pivot without sliding the jaw.</td>
+</tr>
+<tr>
+<td><code>ParamEyeLOpen</code>, <code>ParamEyeROpen</code></td>
+<td><code>Left Eye Open</code>, <code>Right Eye Open</code></td>
+<td>Each rests at 1, closes at 0 and supports over-opening to 2.</td>
+</tr>
+<tr>
+<td><code>ParamEyeBallX</code>, <code>ParamEyeBallY</code></td>
+<td><code>EyeBall</code> X and Y</td>
+<td>The two irises travel behind the whites. The four named single-eye gaze tracks have no direct bindings here.</td>
+</tr>
+<tr>
+<td><code>ParamEyeLSmile</code>, <code>ParamEyeRSmile</code></td>
+<td><code>Eye L Smile</code>, <code>Eye R Smile</code></td>
+<td>Try the smile while the corresponding eye is closed.</td>
+</tr>
+<tr>
+<td><code>ParamMouthForm</code>, <code>ParamMouthOpenY</code></td>
+<td>Legacy <code>Mouth</code> XY, with <code>VB Mouth</code> XY added in the later rigs</td>
+<td>The performance sends form on X and open on Y to <code>VB Mouth</code>. Check the actual cavity target before enabling another controller.</td>
+</tr>
+<tr>
+<td><code>ParamA</code>, <code>ParamI</code>, <code>ParamU</code>, <code>ParamE</code>, <code>ParamO</code></td>
+<td>Named vowel inputs persisted without direct bindings</td>
+<td>Drive V24's shape selector or generate the later continuous mouth track from timed cues.</td>
+</tr>
+<tr>
+<td><code>ParamMouthFunnel</code>, <code>ParamMouthX</code></td>
+<td><code>Mouth Funnel</code>, <code>Mouth X</code></td>
+<td>Both gained direct targets after V24. Inspect rounding and lateral travel in isolation.</td>
+</tr>
+<tr>
+<td><code>ParamBodyAngleX</code>, <code>ParamBodyAngleY</code>, <code>ParamBodyAngleZ</code>, <code>ParamBodyLean</code></td>
+<td>Body Angle X, Y, Z and Body Lean</td>
+<td>Inspect the head and waist as the shoulders move.</td>
+</tr>
+<tr>
+<td><code>ParamBustX</code>, <code>ParamBustY</code></td>
+<td><code>Chest X</code>, <code>Chest Y</code></td>
+<td>Check if the physics engine owns each channel before sending values manually.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A parameter without direct targets can still be read by a controller. Inspect the application mapping too. For example <code>Arm R Fit</code> has ten direct targets on Hikari V3 and zero on Riko After Hours. Copying Hikari's fit slider to Riko cannot produce the same shoulder change by itself. Test the separate wave geometry.</p>
+<p>Run this from the skill directory. Replace the two names with any controls you want to compare. In the output, node 1023 is the right iris and node 1014 supplies its mask. Confirm both the eye opening and its stencil source before editing the iris artwork.</p>
+<pre><code class="language-python">from pathlib import Path
+import json
+
+atlas = json.loads(Path(&quot;references/control-atlas.json&quot;).read_text(encoding=&quot;utf8&quot;))
+for label in [&quot;Hikari V24&quot;, &quot;Hikari V3&quot;, &quot;Riko After Hours&quot;]:
+    rig = atlas[label]
+    for key in [&quot;Right Eye Open&quot;, &quot;Arm R Fit&quot;]:
+        control = rig[&quot;controls&quot;].get(key)
+        if control is None:
+            print(label, key, &quot;absent&quot;)
+            continue
+        print(label, key, &quot;keys&quot;, control[&quot;x&quot;], &quot;bindings&quot;, len(control[&quot;targets&quot;]))
+    print(label, &quot;iris mask&quot;, rig[&quot;masks&quot;].get(&quot;1023&quot;))
+</code></pre>
+<p>The atlas stores physical key values rounded to six decimals and selected diagnostics. It omits original mesh vertices, texture payloads, voice references and full keyform arrays. Use the inspector on your own rig to collect new values.</p>
 <h3>Verify the bridge</h3>
 <p>Record neutral, left wink at +15°, right wink at −15°, wide vowel, rounded vowel, hair tip maximum and one head reversal. Compare render pairs at identical framing with drivers disabled first. If the neutral matches and the end pose fails, check physical versus normalized keys. If all isolated poses match and the sequence fails, inspect automatic blink, spring ownership, parameter order and frame timing. Keep both editable projects together with the pose vectors that reproduced the check.</p></section><section id="depth"><div class="eyebrow">07 &nbsp; / &nbsp; Head transforms</div><h2>What makes a turn read as 2.5D</h2>
 <p>The face is drawn in layers. Each vertex has a rest position and a displacement at each authored pose. The nose travels around the apparent front of the skull. The far cheek narrows, one iris compresses, both eyelids follow their sockets and the back hair lags. A small turn can convey depth while keeping both eyes readable.</p>
@@ -576,8 +695,74 @@ if ratio &lt;= 0:
 <li>Cheek squash uses smooth vertical locks and a localized Gaussian around each cheek. Keep the chin, upper eye boundary and outer silhouette stable. A hard cutoff changes slope and makes a sharp dent.</li>
 </ul>
 <p>For a new character without a compatible donor, draw neutral and shallow ±15° references at one scale. Match the nose bridge, inner and outer canthi, lip corners, cheek boundary and hairline. Fit these landmarks to a coarse mesh, then shape the missing pitch and combined corner poses by hand. Use a 3D reference for relative travel. Test ±8°, ±16° and ±24° first. The larger angles are stress tests. If an occluded surface becomes visible, supply the missing drawing before extending the range.</p>
+<h3>Check a turn against measured poses</h3>
+<p>The table shows mean horizontal vertex displacement in local model units. It uses only the <code>Angle</code> deform binding, sampled at pitch zero. These are offsets from rest. A pixel coordinate on screen also includes the rest location, parent matrices and camera. The mean depends on mesh density. Use these samples to check a port of these rigs and compare motion patterns on new characters.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Puppet</th>
+<th>Mesh</th>
+<th style="text-align: right;">−24°</th>
+<th style="text-align: right;">−16°</th>
+<th style="text-align: right;">−8°</th>
+<th style="text-align: right;">0°</th>
+<th style="text-align: right;">+8°</th>
+<th style="text-align: right;">+16°</th>
+<th style="text-align: right;">+24°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hikari V3</td>
+<td>Face 1011</td>
+<td style="text-align: right;">-10.59</td>
+<td style="text-align: right;">-7.12</td>
+<td style="text-align: right;">-3.59</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">3.61</td>
+<td style="text-align: right;">7.14</td>
+<td style="text-align: right;">10.62</td>
+</tr>
+</tbody>
+</table></div>
+<p>| Hikari V3 | Nose 1012 | -21.84 | -14.71 | -7.43 | 0.00 | 7.43 | 14.70 | 21.82 |</p>
+<p>| Hikari V3 | Right white 1014 | -14.16 | -9.64 | -4.92 | 0.00 | 6.99 | 14.07 | 21.24 |</p>
+<p>| Hikari V3 | Left white 1015 | -21.24 | -14.06 | -6.98 | 0.00 | 4.80 | 9.42 | 13.85 |</p>
+<p>| Hikari V3 | Mouth cavity 40001 | -21.04 | -14.22 | -7.21 | 0.00 | 7.23 | 14.27 | 21.13 |</p>
+<p>| Hikari V3 | Fringe 1035 | -14.25 | -9.65 | -4.90 | 0.00 | 4.79 | 9.39 | 13.81 |</p>
+<p>| Hikari V3 | Rear hair 1008 | -2.73 | -3.89 | -3.11 | 0.00 | 2.26 | 2.22 | 0.28 |</p>
+<p>| Riko After Hours | Face 1011 | -11.29 | -7.60 | -3.83 | 0.00 | 3.83 | 7.58 | 11.26 |</p>
+<p>| Riko After Hours | Nose 1012 | -21.87 | -14.73 | -7.44 | 0.00 | 7.44 | 14.72 | 21.84 |</p>
+<p>| Riko After Hours | Right white 1014 | -13.94 | -9.49 | -4.84 | 0.00 | 6.99 | 14.08 | 21.25 |</p>
+<p>| Riko After Hours | Left white 1015 | -21.28 | -14.09 | -7.00 | 0.00 | 4.80 | 9.42 | 13.86 |</p>
+<p>| Riko After Hours | Mouth cavity 40001 | -18.52 | -12.51 | -6.34 | 0.00 | 6.36 | 12.56 | 18.59 |</p>
+<p>| Riko After Hours | Fringe 1035 | -15.26 | -10.15 | -5.05 | 0.00 | 5.09 | 10.25 | 15.41 |</p>
+<p>| Riko After Hours | Rear hair 1008 | -1.55 | -1.91 | -1.46 | 0.00 | 1.20 | 1.42 | 0.82 |</p>
+<p>At +16°, Hikari's nose travels 14.70 units while the face mesh averages 7.14. The back hair averages 2.22. If those parts all move exactly the same distance, check for a parent-only translation or an ignored mesh binding. If the nose runs ahead twice as far as expected, check for a second parallax correction. The two eye whites exchange which travels farther when the turn reverses. That asymmetry is one reason a simple horizontal pan feels flat.</p>
+<h4>Reproduce the measurement on another head</h4>
+<p>Run from the skill folder. Set the path and part ID. In the stock Pip exercise, part 104 is the visor. Its X travel at +15° is about 12.42. Use a puppet with fully keyed linear fields. The sampler rejects unsupported interpolation.</p>
+<pre><code class="language-python">import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;scripts&quot;)
+from rig_probe import read_inp
+from sweep import sample
+
+puppet = read_inp(Path(&quot;pip-take-01/Pip.inp&quot;).read_bytes())[0]
+angle = next(p for p in puppet[&quot;param&quot;] if p[&quot;name&quot;] == &quot;Angle&quot;)
+bind = next(b for b in angle[&quot;bindings&quot;]
+            if b[&quot;node&quot;] == 104 and b[&quot;param_name&quot;] == &quot;deform&quot;)
+grid = np.asarray(bind[&quot;values&quot;])
+for yaw in [-24, -16, -8, 0, 8, 15, 16, 24]:
+    dx = sample(angle, bind, (yaw, 0), grid)[:, 0]
+    print(yaw, round(float(dx.mean()), 2))
+</code></pre>
+<h4>Separate the optional V31 pass from the approved turn</h4>
+<p>The alternative <code>depth/apply.py</code> pass limited its extra motion at 28°. Its multiplier was <code>sin(min(abs(yaw), 28°)) / sin(22.5°)</code>. At +22.5° it added 3.7 units at the bridge and up to 5.1 at the tip. It narrowed the far socket by another 4.5%, widened the near socket by 4.5%, tucked the far ear and reduced that ear's opacity by 10%. The yaw-zero column stayed intact across pitch. This was a separate experiment. The V28-head path restored the earlier Angle table. Applying this patch to Star Select would change the measured values above.</p>
 <h3>Hair and ears</h3>
 <p>Keep the crown attached to the skull, the face-framing locks separate and the back mass behind the neck. Riko's crown motion samples part 1035 near the ear roots. The far ear narrows by up to 12% and shifts inward by up to 3.5 model units. After Hours adds a separate alert/swivel field with a pinned base. Its long locks 61010 and 61011 and back hair 1008 receive increasing travel toward the tips. The side lock should cross a cheek at a different rate from the distant hair.</p>
+<p>The full Riko builder treated long hair as three motion problems. On yaw and roll, it clamped the donor lookup Y to [−585, −326] and multiplied by <code>1 − smoothstep(−410, −230, y)</code>. The scalp follows the turn and the waist-length tips are released from it. On shared body controls it sampled the combined back-hair and torso vertices. For strand physics it mapped the whole length into the donor's bounding box, then multiplied the result by 1.15. The translucent duplicate of the bangs followed the same foreground field as the main fringe.</p>
+<p>At the ears, the builder fit a local affine field to the nearest 18 donor vertices around each root (−46, −530) or (46, −530). For each pose, solve the displacement against [x − rootX, y − rootY, 1] by least squares, then evaluate that same basis at the new ear vertices. The constant row carries the socket and the other rows carry local rotation, stretch and shear. A separate ear flick should taper to zero at that attachment.</p>
 <p>Start with all springs off. Once the neutral, pitch and yaw drawings hold, drive the roots with the head, then add delayed motion toward the free ends. Test a stop and a direction reversal. If the whole scalp floats, the root weights or parent space need work.</p></section><section id="face"><div class="eyebrow">08 &nbsp; / &nbsp; Eyes and speech</div><h2>Eyelids, expression and speech</h2>
 <h3>Riko's blink as a worked repair</h3>
 <p>The original iris still showed at 0.15 open. The lower accents moved through the upper lash. At 0.06 the two ink layers could both be transparent. At zero a much wider, higher, smiling lid replaced them. A closed still hid almost all of this. The most revealing pose was the last sliver at 0.105.</p>

@@ -8,6 +8,17 @@ This is the working method behind Hikari and Riko. The book follows the drawings
 
 **[Open the illustrated field guide](skills/inochi-25d-rigging/references/field-guide.html)** after downloading the repository. It is a single offline HTML file. Scrub 68 stills across five studies. In a repository web viewer, read the Markdown chapters below or download the HTML and open it in your browser.
 
+**[Download the release](https://github.com/xsploit/avatar-performance-lab/releases/latest)** · [Offline guide](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/field-guide.html) · [Installable skill](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/inochi-25d-rigging.zip) · [Editable Pip example](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/Pip-editable.zip)
+
+## Rebuild the 2.5D turn
+
+1. [Map the Live2D Cubism parameters to Inochi2D](skills/inochi-25d-rigging/references/bridge.md). Check which mouth and gaze controls actually have targets. See why a single closed-eye frame can hide a missing eyelash.
+2. [Measure the face in motion](skills/inochi-25d-rigging/references/depth.md). Reproduce the seven horizontal samples across the nose, both eye whites, face, mouth, fringe and back hair for Hikari and Riko.
+3. [Trace the controller through a vertex](skills/inochi-25d-rigging/references/motion.md). Combine tracked motion with idle, manual expression and spring output without applying a turn twice.
+4. [Run the checks](skills/inochi-25d-rigging/references/verification.md) on the mesh, alpha, masks and final performance. Test both directions with the head tilted.
+
+The [control atlas](skills/inochi-25d-rigging/references/control-atlas.json) contains the 101 Cubism display IDs, input and output routes for 20 Cubism physics settings, and every control, physical knot, target binding, mask reference and physics driver in the three measured INP builds. It includes measured local head travel. It is a reference dataset for porting a rig. Bring your own mesh and art.
+
 ## Make your first take
 
 Use Python 3.10 or later in a virtual environment. For the MP4, install FFmpeg with libx264 and AAC and check `ffmpeg -version`. No account, paid requests or private project files are needed. Run from the repository root in a terminal with the environment active.
