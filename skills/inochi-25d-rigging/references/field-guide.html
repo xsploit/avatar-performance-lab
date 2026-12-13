@@ -262,8 +262,32 @@ side = Basis + mask * 0.85 * (Fcl_MTH_Fun - Basis)
 <li>The saved <code>Validation/gltf-validation.json</code> records zero errors and three warnings for Refined, covering extension naming and generated tangents. Those checks do not establish visual quality.</li>
 <li>In Waifu Studio, follow <code>gallery()</code> in <code>profile_library.rs</code>, then <code>canonical_preset()</code>, <code>push_expression()</code>, <code>expression_weights_with_look()</code> and <code>compose()</code> in <code>expressions.rs</code>.</li>
 <li>In <code>riko-rig/render_reference.py</code>, follow <code>glb_description()</code>, <code>main()</code>, <code>isolate()</code> and <code>render()</code> to the PNGs and <code>plates/points.json</code>.</li>
-</ul></section><section id="generation"><div class="eyebrow">04 &nbsp; / &nbsp; GPT Image and NB3</div><h2>From GPT Image studies to a Nano Banana layer set</h2>
-<p>Start with one character and one movement. For a speaking portrait I would ask for a neutral face, a slight turn and closed lids before spending time on boots. A pair of good head tilts will tell you more about whether the hairstyle works in motion than twenty costumes.</p>
+</ul></section><section id="generation"><div class="eyebrow">04 &nbsp; / &nbsp; GPT Image and NB3</div><h2>Preparing artwork for a layered rig</h2>
+<h3>Choose one route for the artwork</h3>
+<p>You can use any of these routes on its own. The rigging steps work without a Nano Banana key.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Starting point</th>
+<th>First pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT Image</td>
+<td>Use <a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt">ChatGPT Images</a> to create or upload a neutral portrait. Reuse the approved crop for each edit. Request one transparent part at a time and check for drift outside the requested change.</td>
+</tr>
+<tr>
+<td>Nano Banana</td>
+<td>Use the same master for each separation pass. Record crop origins and scale. Check the returned parts against the original before splitting them further.</td>
+</tr>
+<tr>
+<td>Existing PSD, transparent layers or hand-drawn art</td>
+<td>Keep the original canvas and draw order. Hide the fringe, glasses and irises to find missing coverage. Paint the areas a turn or blink will reveal.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reassemble the neutral pose over the master. Check pupil centers, lid corners, jaw and mouth at the same scale. Try a shallow turn, a wink and a speaking mouth before expanding to the full body. Continue with <a href="#art">layers and alpha</a> and the <a href="#bridge">Cubism or Inochi2D workflow</a>. The <a href="#first-rig">Pip exercise</a> runs locally if you want to test the tools before preparing art.</p>
 <h3>What each tool contributed</h3>
 <p>The project owner identifies GPT Image as the first art tool. The surviving Hikari studies include cel, gouache and polished CG alternatives, jacket and gesture experiments, a high-top T-pose and <code>hikari-neutral-full-body-v10.png</code>. The original model revision and a seed for every picture are unknown. The clean HD replacement parts in Studio are useful evidence of how templates were used. Their filenames alone cannot identify the generator.</p>
 <p>Three overlapping stages explain why the final result retained the look of the earlier head.</p>
@@ -658,6 +682,14 @@ for label in [&quot;Hikari V24&quot;, &quot;Hikari V3&quot;, &quot;Riko After Ho
     print(label, &quot;iris mask&quot;, rig[&quot;masks&quot;].get(&quot;1023&quot;))
 </code></pre>
 <p>The atlas stores physical key values rounded to six decimals and selected diagnostics. It omits original mesh vertices, texture payloads, voice references and full keyform arrays. Use the inspector on your own rig to collect new values.</p>
+<h3>Catch a lost axis even when the names match</h3>
+<p>In a later transfer, both characters had a bound <code>Leg R Knee</code>. The first transfer could bend the leg but lost independent lift. The donor had seven bend keys and five lift keys. The first copy had three bend keys and a placeholder Y grid. Both versions looked correct at rest.</p>
+<ol>
+<li>In Cubism, identify the two input IDs and the particular art or deformer each should move. In INP, check the parameter's <code>is_vec2</code> flag and the target bindings. A scalar can still store two Y samples. The grid lengths in the inspector alone cannot establish a second control.</li>
+<li>Lock bend at neutral. Step lift from minimum to middle to maximum. The ankle should rise with the boot while the hip stays attached. Now hold lift halfway and sweep bend. Record the ankle and hip positions at each stop.</li>
+<li>Repeat in the exported player. If the editor works and playback fails, inspect the mapping from the two input values to the runtime parameter. If neither works, check for repeated keyforms or a binding on the wrong part.</li>
+</ol>
+<p>For a face, repeat the same test with mouth form and opening. Hold the mouth half open while changing the smile, then round the lips and vary the opening. Compare the lip corners and visible cavity separately.</p>
 <h3>Verify the bridge</h3>
 <p>Record neutral, left wink at +15°, right wink at −15°, wide vowel, rounded vowel, hair tip maximum and one head reversal. Compare render pairs at identical framing with drivers disabled first. If the neutral matches and the end pose fails, check physical versus normalized keys. If all isolated poses match and the sequence fails, inspect automatic blink, spring ownership, parameter order and frame timing. Keep both editable projects together with the pose vectors that reproduced the check.</p></section><section id="depth"><div class="eyebrow">07 &nbsp; / &nbsp; Head transforms</div><h2>What makes a turn read as 2.5D</h2>
 <p>The face is drawn in layers. Each vertex has a rest position and a displacement at each authored pose. The nose travels around the apparent front of the skull. The far cheek narrows, one iris compresses, both eyelids follow their sockets and the back hair lags. A small turn can convey depth while keeping both eyes readable.</p>
@@ -841,6 +873,9 @@ for yaw in [-24, -16, -8, 0, 8, 15, 16, 24]:
 <li>The Riko builder tries combinations of Gesture, Elbow, Wrist and Swing at interpolated values and backs off gain when any triangle folds. This rebuild selected 0.21 on each side. Low gain protects the shape but limits the gesture. For greater range, improve the mesh and bend zones before raising the cap.</li>
 </ol>
 <p>The main arm meshes are 50031 and 50032. Socket parents are 50006 and 50015. Inspect actual world transforms. A fresh avatar needs its own measurements even when the donor controls have the same names.</p>
+<h4>Check whether the hand stretches</h4>
+<p>A triangle can double in length and halve in width while keeping the same signed area. A mesh sweep will miss that distortion. For a wave with a fixed finger pose, mark the wrist center, middle fingertip, and index and little finger knuckles. Measure wrist to fingertip and knuckle to knuckle in the <strong>raised</strong> rest drawing. Compare both lengths at the extremes, reversal and halfway back, with the camera locked. For a deliberate turn out of the image plane, compare with a reference drawn at that angle.</p>
+<p>If the fingers change length, hold the wrist still and sweep the elbow, then reverse the test. On a bent arm, the fingertips can sit alongside the upper arm in canvas space. A vertical gradient can assign them upper-arm weights. In the coat study, we used the original drawing coordinates to separate the two branches of the bend before fitting the shoulder. Give the palm and fingertips the same wrist rotation, taper across the cuff and pin the shoulder. In Cubism, keep the hand together under a wrist rotation deformer while you test the sleeve warp. Test each sleeve with the hair hidden so the shoulder stays visible.</p>
 <h3>Legs that keep their boots</h3>
 <p>Riko's illustration spans thigh, garter, stocking and long boot shaft. Keep these on 1001 and 1002, then split ankles near master Y = 2604. Foot plates 1006 and 1007 begin near 2595 and the leg coverage extends to about 2623. This overlap survives ankle flex. A cut at the shaft top creates a floating boot.</p>
 <p><code>legs/leg_rig.py → joint_channels</code> moves the knee parent, counter-rotates the thigh above the blend and lets the shin follow. Front-facing flex shortens the projected shin by up to 22% on this rig. Pass the same shortening to the ankle pivot and the flexible shaft. Ankle rotation reaches ±13° with a weighted cuff. The sole remains rigid. Test one bent knee, both feet splayed, then combined lean and ankle roll. Track a marked point on the seam.</p>

@@ -13,6 +13,12 @@ Hikari's earlier rigid plates were useful for finding pivots. At big rotations t
 
 The main arm meshes are 50031 and 50032. Socket parents are 50006 and 50015. Inspect actual world transforms. A fresh avatar needs its own measurements even when the donor controls have the same names.
 
+### Check whether the hand stretches
+
+A triangle can double in length and halve in width while keeping the same signed area. A mesh sweep will miss that distortion. For a wave with a fixed finger pose, mark the wrist center, middle fingertip, and index and little finger knuckles. Measure wrist to fingertip and knuckle to knuckle in the **raised** rest drawing. Compare both lengths at the extremes, reversal and halfway back, with the camera locked. For a deliberate turn out of the image plane, compare with a reference drawn at that angle.
+
+If the fingers change length, hold the wrist still and sweep the elbow, then reverse the test. On a bent arm, the fingertips can sit alongside the upper arm in canvas space. A vertical gradient can assign them upper-arm weights. In the coat study, we used the original drawing coordinates to separate the two branches of the bend before fitting the shoulder. Give the palm and fingertips the same wrist rotation, taper across the cuff and pin the shoulder. In Cubism, keep the hand together under a wrist rotation deformer while you test the sleeve warp. Test each sleeve with the hair hidden so the shoulder stays visible.
+
 ## Legs that keep their boots
 
 Riko's illustration spans thigh, garter, stocking and long boot shaft. Keep these on 1001 and 1002, then split ankles near master Y = 2604. Foot plates 1006 and 1007 begin near 2595 and the leg coverage extends to about 2623. This overlap survives ankle flex. A cut at the shaft top creates a floating boot.

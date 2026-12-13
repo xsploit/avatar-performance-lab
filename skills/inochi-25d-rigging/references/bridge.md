@@ -105,6 +105,16 @@ for label in ["Hikari V24", "Hikari V3", "Riko After Hours"]:
 
 The atlas stores physical key values rounded to six decimals and selected diagnostics. It omits original mesh vertices, texture payloads, voice references and full keyform arrays. Use the inspector on your own rig to collect new values.
 
+## Catch a lost axis even when the names match
+
+In a later transfer, both characters had a bound `Leg R Knee`. The first transfer could bend the leg but lost independent lift. The donor had seven bend keys and five lift keys. The first copy had three bend keys and a placeholder Y grid. Both versions looked correct at rest.
+
+1. In Cubism, identify the two input IDs and the particular art or deformer each should move. In INP, check the parameter's `is_vec2` flag and the target bindings. A scalar can still store two Y samples. The grid lengths in the inspector alone cannot establish a second control.
+2. Lock bend at neutral. Step lift from minimum to middle to maximum. The ankle should rise with the boot while the hip stays attached. Now hold lift halfway and sweep bend. Record the ankle and hip positions at each stop.
+3. Repeat in the exported player. If the editor works and playback fails, inspect the mapping from the two input values to the runtime parameter. If neither works, check for repeated keyforms or a binding on the wrong part.
+
+For a face, repeat the same test with mouth form and opening. Hold the mouth half open while changing the smile, then round the lips and vary the opening. Compare the lip corners and visible cavity separately.
+
 ## Verify the bridge
 
 Record neutral, left wink at +15°, right wink at −15°, wide vowel, rounded vowel, hair tip maximum and one head reversal. Compare render pairs at identical framing with drivers disabled first. If the neutral matches and the end pose fails, check physical versus normalized keys. If all isolated poses match and the sequence fails, inspect automatic blink, spring ownership, parameter order and frame timing. Keep both editable projects together with the pose vectors that reproduced the check.

@@ -1,6 +1,16 @@
-# From GPT Image studies to a Nano Banana layer set
+# Preparing artwork for a layered rig
 
-Start with one character and one movement. For a speaking portrait I would ask for a neutral face, a slight turn and closed lids before spending time on boots. A pair of good head tilts will tell you more about whether the hairstyle works in motion than twenty costumes.
+## Choose one route for the artwork
+
+You can use any of these routes on its own. The rigging steps work without a Nano Banana key.
+
+| Starting point | First pass |
+| --- | --- |
+| GPT Image | Use [ChatGPT Images](https://help.openai.com/en/articles/11084440-images-in-chatgpt) to create or upload a neutral portrait. Reuse the approved crop for each edit. Request one transparent part at a time and check for drift outside the requested change. |
+| Nano Banana | Use the same master for each separation pass. Record crop origins and scale. Check the returned parts against the original before splitting them further. |
+| Existing PSD, transparent layers or hand-drawn art | Keep the original canvas and draw order. Hide the fringe, glasses and irises to find missing coverage. Paint the areas a turn or blink will reveal. |
+
+Reassemble the neutral pose over the master. Check pupil centers, lid corners, jaw and mouth at the same scale. Try a shallow turn, a wink and a speaking mouth before expanding to the full body. Continue with [layers and alpha](art.md) and the [Cubism or Inochi2D workflow](bridge.md). The [Pip exercise](first-rig.md) runs locally if you want to test the tools before preparing art.
 
 ## What each tool contributed
 

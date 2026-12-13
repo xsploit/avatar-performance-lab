@@ -10,6 +10,10 @@ This is the working method behind Hikari and Riko. The book follows the drawings
 
 **[Download the release](https://github.com/xsploit/avatar-performance-lab/releases/latest)** · [Offline guide](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/field-guide.html) · [Installable skill](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/inochi-25d-rigging.zip) · [Editable Pip example](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/Pip-editable.zip)
 
+## Choose an art workflow
+
+Start with [GPT Image, Nano Banana, or your own layered artwork](skills/inochi-25d-rigging/references/generation.md). Each route leads to the same alignment and rigging checks. The local demo and diagnostic tools run without an image API key.
+
 ## Rebuild the 2.5D turn
 
 1. [Map the Live2D Cubism parameters to Inochi2D](skills/inochi-25d-rigging/references/bridge.md). Check which mouth and gaze controls actually have targets. See why a single closed-eye frame can hide a missing eyelash.
