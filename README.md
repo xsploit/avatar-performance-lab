@@ -62,6 +62,7 @@ Watch Riko's outer eyelash as the eye approaches closure. Both pictures below us
 Copy the complete [inochi-25d-rigging](skills/inochi-25d-rigging/SKILL.md) folder into your Codex skills directory and invoke `$inochi-25d-rigging`. Preserve your existing copy if you modified it. You can also read all chapters without Codex.
 
 - `rig_probe.py` uses only the standard library. Point it at your own INP or GLB-backed VRM. Add `--detail --json` for machine-readable control and mesh inventories.
+- `vrm_parity.py` audits VRM 0.x and 1.0 files for standalone viewer parity: unit normals, Face vs Body MToon `_ShadeShift` / `_IndirectLightIntensity` balance, unbaked `studioFaceFit` shape keys and iris self-emission.
 - `fields.py` contains the working coordinate transfer, extrapolation, anchor and triangle-area examples. `sweep.py` checks selected local linear deformers through combinations of real keys.
 - `pip_rig.py` builds an original exercise rig. `pip_movie.py` renders only that exercise's flat affine parts. Use a full runtime for general puppets.
 - `python tools/guide.py` rebuilds the offline book from the chapters, template and demonstration stills. `python tests/check.py` exercises the sample rig, channel effects, geometry, file checks and book. Checks run offline after installing the dependencies.

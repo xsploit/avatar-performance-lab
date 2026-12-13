@@ -25,6 +25,13 @@ Riko's illustration spans thigh, garter, stocking and long boot shaft. Keep thes
 
 `legs/leg_rig.py → joint_channels` moves the knee parent, counter-rotates the thigh above the blend and lets the shin follow. Front-facing flex shortens the projected shin by up to 22% on this rig. Pass the same shortening to the ankle pivot and the flexible shaft. Ankle rotation reaches ±13° with a weighted cuff. The sole remains rigid. Test one bent knee, both feet splayed, then combined lean and ankle roll. Track a marked point on the seam.
 
+## Boots, ankle creases and relaxed arm sockets
+
+When rebuilding a layered 2.5D character from AI-generated plates (such as Nano Banana 3):
+
+- **Ankle-crease boot splits (`1001/1002` + `1006/1007`).** Never paste a full thigh-high boot shaft as a flat 2D sticker on top of a separate leg layer—any knee bend or perspective lean exposes a rigid edge notch. Instead, keep thigh, stocking, and boot shaft unified in one continuous leg part (`1001`/`1002`) and split only at the ankle crease (`1006`/`1007`), extending leg overlap below the ankle seam (`+20–30 px`) so ankle tilt never opens a gap.
+- **Shared relaxed-pose arm sockets.** If raised wave or peace arms are generated from a cropped bust instead of the full relaxed master plate, shoulder pivots drift and arms appear to pop out of the socket during lifts. Anchor every regenerated wave/peace arm variant against the neutral relaxed master canvas and lock the deltoid overlap before fitting `50031`/`50032` deformers.
+
 ## Wardrobe changes
 
 A clothing swap needs new art, a compatible silhouette, deformers and mutually exclusive visibility. A color mask alone cannot change the garment cut. Start with a neutral covered base wherever gaps could be exposed.

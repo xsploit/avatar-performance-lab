@@ -37,6 +37,16 @@ Lock the camera, shader, model version and frame time. Disable physics for direc
 
 Check triangle winding using the signed cross product of two edges. With consistent rest topology, `area(posed) / area(rest)` must remain positive on visible triangles. Inspect tiny positive ratios too. Sample between the authored keys and combine independent additive channels. Zero-area rest art requires its own visibility treatment. Linear interpolation of two good-looking endpoint poses alone is insufficient.
 
+## Multi-light standalone VRM checks
+
+Before declaring a VRM finished, render it in a stock `@pixiv/three-vrm` (`VRMLoaderPlugin`) harness with **zero Studio post shaders** (`THREE.SRGBColorSpace`, `THREE.NoToneMapping`):
+
+1. **Run the parity audit script first:** `python scripts/vrm_parity.py avatar.vrm` verifies bufferView bounds, unit-length normals, bone/expression counts, VRM 0.x Face vs Body MToon `_ShadeShift`/`_IndirectLightIntensity` alignment, unbaked `studioFaceFit` shape keys, and iris emission.
+2. **Sweep directional light and camera angles:** Capture Front, Side-Left (`-X`), Side-Right (`+X`), Overhead (`+Y`), Back (`yaw = 180°`), 3/4 Turn, and a full Wave pose. Side lighting immediately exposes un-welded arm-to-torso shoulder seams (`~105°` normal jumps) and dark-neck MToon mismatches (`_ShadeShift = 0.0`).
+3. **Avoid two common harness pitfalls:**
+   - Wrap `vrm.scene` inside a parent `pivotGroup` before rotating `yaw`, because VRM 0.x requires `VRMUtils.rotateVRM0(vrm)` (`y = π`) on `vrm.scene`—setting `vrm.scene.rotation.y = 0` directly turns the model backwards.
+   - Load large `.vrm` files (`50–90 MB`) into headless Chromium via `<input type="file">` (`setInputFiles` + `.arrayBuffer()`) instead of passing `Array.from(buffer)` through Playwright's JSON bridge, which exhausts the Node/V8 heap during multi-model grids or 60 fps video encodes.
+
 ## Results for this repair
 
 `riko-rig/blink-lab/audit.py` reads the two preserved original models, verifies the unchanged texture payloads and trailing sections, then renders the candidates through Studio's native engine. The After Hours sweep counted 4,138 amber pixels at 1, 101 at 0.15 and zero at 0.12 and below in its fixed eye crop. The Studio sweep counted 2,014, 27 and zero. The two models use different iris fits. Recalibrate the color test for other characters and verify that a full-open eye passes the positive control.
