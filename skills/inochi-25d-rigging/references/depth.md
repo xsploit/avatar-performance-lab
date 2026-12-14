@@ -1,5 +1,7 @@
 # What makes a turn read as 2.5D
 
+For the subsequent solid-head experiment, see [Hybrid head](hybrid.md). Its [measurement procedure](trace.md) also works on layered turns rendered at a fixed camera.
+
 The face is drawn in layers. Each vertex has a rest position and a displacement at each authored pose. The nose travels around the apparent front of the skull. The far cheek narrows, one iris compresses, both eyelids follow their sockets and the back hair lags. A small turn can convey depth while keeping both eyes readable.
 
 ## Read the coordinates before transferring movement

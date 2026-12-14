@@ -15,12 +15,16 @@ TITLES = {
     "art": "Layers and alpha",
     "bridge": "Cubism to Inochi2D",
     "depth": "Head transforms",
+    "hybrid": "Hybrid head",
+    "trace": "Turn measurements",
     "face": "Eyes and speech",
     "body": "Body and clothes",
     "props": "Attaching props",
     "motion": "Live motion",
     "film": "Making a film",
     "verification": "Verification",
+    "workshop": "Technique workshop",
+    "watch": "Video notebook",
 }
 
 
@@ -39,6 +43,11 @@ def make():
             "</table>", "</table></div>"
         )
         html = re.sub('href="([a-z-]+)[.]md"', r'href="#\1"', html)
+        if tag == "trace":
+            samples = json.loads((REF / "turns.json").read_text(encoding="utf8"))["samples"]
+            panel = (ROOT / "tools/turn-widget.tpl").read_text(encoding="utf8")
+            panel = panel.replace("%%MEASUREMENTS%%", json.dumps(samples, allow_nan=False).replace("<", r"\u003c"))
+            html = html.replace("</p>", "</p>" + panel, 1)
         content.append(
             f'<section id="{tag}"><div class="eyebrow">{i:02} &nbsp; / &nbsp; {title}</div>{html}</section>'
         )

@@ -124,9 +124,38 @@ def lab():
     )
 
 
+def turns():
+    import turn_lab as lab
+
+    data = json.loads(lab.DATA.read_text(encoding="utf8"))
+    rows = {tuple(row["pose"]): row for row in lab.compare(data)}
+    assert len(rows) == 12 and rows[(0, 0, 0)]["change_points"] == 0
+    assert round(rows[(26, 10, -14)]["change_points"], 2) == 20.61
+    assert round(rows[(-26, 0, 0)]["change_points"], 2) == -2.69
+    assert data["geometry"]["poses"] == 135 and data["geometry"]["inversions"] == 0
+    ratios = data["geometry"]["min_area_ratio"]
+    assert len(ratios) == 14 and min(ratios.values()) > 0
+    for pair in [(1, 0), (0, 0), (4, 3), (-1, 5), (float("nan"), 3)]:
+        try:
+            lab.coverage(*pair)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid coverage passed")
+    assert lab.stream_angle(-13) == -13 and 13 < lab.stream_angle(26) < 19
+    assert lab.stream_angle(-26) == -lab.stream_angle(26)
+    point = (0, -36, 75)
+    assert lab.project(point, 0, 0) == point
+    assert round(lab.project(point, 26, 0)[0], 2) == 21.97
+    assert round(lab.project(point, -26, 0)[0], 2) == -21.97
+    videos = (refs / "watch.md").read_text(encoding="utf8")
+    assert len(set(re.findall(r"(?:watch\?v=|shorts/|youtu\.be/)([\w-]{11})", videos))) >= 47
+    print("Turn projections, 12 paired poses, recorded sweep and video notebook passed.")
+
+
 def ship():
     import guide
 
+    turns()
     for tag in list(guide.TITLES)[1:]:
         document(refs / (tag + ".md"))
     for fn in [root / "README.md", skill / "SKILL.md"]:
@@ -136,6 +165,7 @@ def ship():
     page = guide.make()
     assert (refs / "field-guide.html").read_text(encoding="utf8") == page
     assert page.count("data:image/webp;base64,") == 68 and "%%" not in page
+    assert page.count('id="iris-pose"') == 1
     for link in re.findall('href="#([^"]+)"', page):
         assert f'id="{link}"' in page
     for im in (root / "examples/studies").glob("*.webp"):

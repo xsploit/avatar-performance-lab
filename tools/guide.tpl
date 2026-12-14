@@ -23,7 +23,7 @@ nav{margin-top:23px}nav a{padding:7px 6px}aside .foot{margin-top:16px}
 <div class="logo"><svg width="37" height="39" viewBox="0 0 38 40" aria-hidden="true"><path fill="#ff84b9" d="M16 1Q17 16 32 17Q17 18 16 35Q15 18 0 17Q15 16 16 1"/><path fill="#8ce4d5" d="M31 23Q31 30 38 31Q31 32 31 39Q30 32 23 31Q30 30 31 23"/></svg><div>Inochi2D<br>Rigging Lab</div></div>
 <nav>%%NAV%%</nav><div class="foot"><a href="#top">↑ Back to the viewer</a></div></aside>
 <main><div id="lab" class="intro"><div><div class="eyebrow">Field guide &nbsp; / &nbsp; 2.5D character animation</div><h1>Hikari <i>&amp;</i> Riko</h1></div></div>
-<p class="lede">Scrub real puppet renders, then build a small working rig. Follow the original performances from VRM and layered art to head turns, lip sync and a finished short.</p>
+<p class="lede">Scrub real puppet renders, then build a small working rig. Follow a performance from layered art to lip sync and a finished short. In the Neuro study, <a href="#trace">measure the eye behind the fringe</a>.</p>
 <div class="tabs" role="group" aria-label="Choose a study"><button>Head turn</button><button>Blink repair</button><button>Wave</button><button>Wardrobe</button><button>Direct a scene</button></div>
 <div class="demo"><div class="pair"><figure><img id="left" alt=""><figcaption></figcaption></figure><figure><img id="right" alt=""><figcaption></figcaption></figure></div>
 <div class="controls"><label for="scrub"><span id="key"></span><output id="value" for="scrub"></output></label><input type="range" min="0" max="10" id="scrub" step="1" value="7"><div class="row"><span id="low"></span><span id="high"></span></div><p class="hint"></p></div></div>

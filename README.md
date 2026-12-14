@@ -10,6 +10,17 @@ This is the working method behind Hikari and Riko. The book follows the drawings
 
 **[Download the release](https://github.com/xsploit/avatar-performance-lab/releases/latest)** · [Offline guide](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/field-guide.html) · [Installable skill](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/inochi-25d-rigging.zip) · [Editable Pip example](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/Pip-editable.zip)
 
+## The floating hair problem
+
+Turn a head to the right. If the pupil dives under the fringe while the bow hangs still, the hair and the eye are following different surfaces. In the Neuro study, a turn with no inverted triangles still hid over a quarter of the iris. The revised projection kept about 92% visible in the same tilted pose.
+
+1. [Build the hybrid head](skills/inochi-25d-rigging/references/hybrid.md) from a solid skull and illustrated feature meshes. Includes the two render passes, depth equations and the nose placement we still want to improve.
+2. [Trace a performance and check the result](skills/inochi-25d-rigging/references/trace.md). Compare the projection on a frozen pose, measure iris coverage, then replay the spring motion. The **Turn measurements** chapter of the offline book includes an interactive comparison.
+3. [Choose a technique](skills/inochi-25d-rigging/references/workshop.md) by its failure mode. See what survived from the early rigs, which tools we tested and which ideas remain open.
+4. [Browse the video notebook](skills/inochi-25d-rigging/references/watch.md) for head turns, layer separation, VRM work and performance studies. Each entry includes a specific observation to make.
+
+Run `python skills/inochi-25d-rigging/scripts/turn_lab.py` for the original measurements and a projection exercise. The script uses the standard library. The public example contains measurements and methods. The private character art, recordings and production player stay with the project.
+
 ## Choose an art workflow
 
 Start with [GPT Image, Nano Banana, or your own layered artwork](skills/inochi-25d-rigging/references/generation.md). Each route leads to the same alignment and rigging checks. The local demo and diagnostic tools run without an image API key.

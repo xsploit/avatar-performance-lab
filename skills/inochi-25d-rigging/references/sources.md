@@ -52,4 +52,28 @@ Use a working copy with the same sibling layout. These builders write fixed file
 4. For the local episode fix, `riko-rig/blink-lab` holds frozen originals, staged recipes, pose reports and `remaster.py`. Its output lives in `episode-v2`. The script is a replay of this particular edit. For future source work use the actual builders. The five scenes run in order with the 180-frame opening sting after the first scene.
 5. Use `hikari-studio/skills/inochi2d-puppet-builder/SKILL.md` for the previous Studio implementation notes. Inspect the actual binding arrays when versions disagree.
 
+## The Neuro experiments in order
+
+The version numbers below refer to our builds. Use the symptom to select a comparison. The episode and the later hybrid have different playback paths.
+
+| Study | What to compare | What the test isolates |
+| --- | --- | --- |
+| Rig 01–03 | Head fixed, ties exposed, tail settling, then a greeting | Shared roots, hidden backing, rigid ornaments and a sleeve drawing swap |
+| Face 04 and Rig 05 | Same head pose, gaze and open vowel as the donor | Lower-face depth and local change in width. See [measured widths](workshop.md) |
+| Creator 06 | Silent locked-camera mood reel, then dialogue and reactions | A portable puppet versus a take with an external acting controller |
+| Strand 07 | Two frames at the same head angle, 19 frames apart | Inertia at braking and rebound. Standalone physics experiment |
+| Temple 08 | Remove a single lock at a time and count visible iris pixels | Which strand actually occludes the eye at extreme yaw |
+| Studio 09 | Two registered turn references, independent gaze and a long idle loop | Corrective keys on the illustrated path and motion playback |
+| Studio 10 | Registered replacement hair, mouth contact and prepared speech | The layered asset later embedded by the two solid-head players |
+| Studio 11 | Toggle the [solid head](hybrid.md) and orbit the sculpt | Structural depth beneath the illustration |
+| Studio 12 | Swap only the projection on the [same recorded motion](trace.md) | Eye, fringe, clip and ribbon coordination |
+
+**Rig 03.** In the [opening rotation](https://www.youtube.com/watch?v=OSDL-AkIRME&t=3s), check whether the shoes travel with the whole stage. At [seven seconds](https://www.youtube.com/watch?v=OSDL-AkIRME&t=7s), track the cuff and fingertips. At [112 seconds](https://www.youtube.com/watch?v=OSDL-AkIRME&t=112s), check how the accessory toggles change the outline. Our interpretation gave the ears, tail, hood and duck separate controls. For the continuous greeting, disable the hard pose selector, raise each side independently and use a deep cuff to cover the elbow change. The folded sleeve and fingers share a wrist pivot. Our drawing handoff happened between 0.055 and 0.065 lift. Inspect that short interval at slow speed.
+
+**Creator 06.** The 35.2-second silent test used 22 ordered moods, a repeated speech input, no props and a locked camera across the three performers. The guest took Hikari's blocking. Riko faced the other way and kept her timing. Follow that with the real dialogue timing, where a reaction may begin before the other person finishes. Preserve the original episode's model hash. Replacing two rigs and the direction together prevents a clean attribution.
+
+**Strand 07.** Keep all rest meshes and textures fixed. Feed both turn and middle response into the tip pendulum. Let the upper section move fastest. Give short curls a quicker response, add diagonal overlap correction and limit large rolls smoothly. Six extra bindings reused the 35 drivers. On a cold start the controlled stop test ran 150 hidden ticks at 60 Hz. Keep time continuous across cuts. Track fixed UV markers and subtract the physics-off trajectory. The right middle, lower section and tip rebounded at frames 76, 84 and 90. Originally the middle and tip were only one frame apart. The guest run included 28,352 geometry samples but covered roughly −20° to −3.4° yaw. It could never test the opposite extreme.
+
+**Temple 08.** At +45° yaw and level pitch, hiding the center bang left 544 active iris pixels. Hiding Temple L instead restored 1,187, matching the removal of all front hair. Change only that lock's displacement at +33.75° and +45° across pitch, interpolating from +30°. The threshold-based estimate improved from 45.83% to 76.66% level, and from 33.63% to 60.71% at +30° pitch. The interview stayed outside this correction entirely. These are layered control coordinates. The later hybrid has a different angular gain.
+
 The portable skill includes documentation, examples and inspection code. Character models, licensed art, voice data, provider keys, the Studio binary and the original project are separate dependencies.
