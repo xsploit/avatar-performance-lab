@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime Avatar Transfer"
+  short_description: "Match illustrated characters and motion in 3D"
+  default_prompt: "Use $anime-avatar-transfer to compare my illustrated rig and 3D avatar at matching poses and trace missing movement."

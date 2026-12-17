@@ -1,0 +1,1650 @@
+const sources = [
+  {
+    "url": "https://x.com/4komaAI/status/2133018943942217925",
+    "title": "4komaAI · versions 1, 3 and 5",
+    "evidence": "Sample",
+    "topic": "Matched poses and modeling iterations",
+    "note": "30 s 2160p60 turntable. Compare the three full bodies at 0–12 s, fringe at 14 s, profile at 16 s, rear braid at 20 s and crown at 26 s. The author allowed installed Blender add-ons and speculates about hair. No specific add-on is confirmed. No moving rig test here.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://pbs.twimg.com/media/HZoA2w9aIAAw0cF.jpg?name=orig",
+    "title": "4komaAI · reference sheet",
+    "evidence": "Sample",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Three aligned body views, close face views, expressions, head construction, proportions, swatches and garment breakdown. The polygon numbers are targets on the sheet.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2132888863458869557",
+    "title": "bdsqlsz · reference calibration",
+    "evidence": "Sample",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Inspect all four images. Separate head and body alignment, then compare profile masks and lash boundaries. Triangle and topology claims were not independently tested.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2132900303876096224",
+    "title": "bdsqlsz · stills versus runtime",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Test broken joins and frozen shading by moving the actor and changing the light.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2132901274404458641",
+    "title": "bdsqlsz · quality checks",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Set observable acceptance criteria before changing geometry.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2132901542797922557",
+    "title": "bdsqlsz · external validation",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "A second system checks the output. Prefer rerunnable tests with a visible counterexample.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2133113633316253780",
+    "title": "bdsqlsz · stage timing",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Eight stages of 15–30 minutes are the author's estimate for that example.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2132904447156404580",
+    "title": "bdsqlsz · release status",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Compatibility testing was ongoing at posting. Check the actual repository and license before use.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2133149264851390700",
+    "title": "bdsqlsz · model choice",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "The author considers the workflow portable. No cross-model comparison was provided here.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/bdsqlsz/status/2133182488088563807",
+    "title": "bdsqlsz · context",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Follow-up about the game project. Treat clipping claims as unverified until animated tests are available.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ignattoo/status/2132624989899698673",
+    "title": "ignattoo · iteration comparison",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "One image versus five views and several revisions. Separate the value of extra evidence from changing the prompt.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ignattoo/status/2132625027832967526",
+    "title": "ignattoo · reference instructions",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Use a top view for crown depth and three-quarter views for cheek and ear placement.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/nagi_aiwatch/status/2132449523977060765",
+    "title": "nagi_aiwatch · Sumire",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Control chin radius numerically. Change one section at a time while protecting the front view.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/nagi_aiwatch/status/2132691787584319614",
+    "title": "nagi_aiwatch · curves and materials",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "The author describes headless Blender, generated curves and shader nodes. Compare painted detail before substituting a procedural surface.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/nagi_aiwatch/status/2132694942803988816",
+    "title": "nagi_aiwatch · process",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Carry forward the working script and iterate from the last accepted render.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/nagi_aiwatch/status/2132700446599102746",
+    "title": "nagi_aiwatch · effort",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Twelve exchanges and about three hours reported for this character. No general budget follows.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/0xCodder/status/2132592070002979173",
+    "title": "0xCodder · revised brief",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Separate the master reference from the editable candidate.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/0xCodder/status/2132592347904880887",
+    "title": "0xCodder · detailed brief",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Record the chosen reference views, materials and acceptance tests.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/0xCodder/status/2132621625984266614",
+    "title": "0xCodder · scope",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "This example starts with a 3D reference. Single-view reconstruction is a different problem.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/hajimetwi3/status/2131734608668700809",
+    "title": "hajimetwi3 · four views",
+    "evidence": "Creator",
+    "topic": "Matched poses and modeling iterations",
+    "note": "Make a turnaround and check identity across generated views before modeling.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2133180966571258316",
+    "title": "Mankyu · 24-second Live2D-style reel",
+    "evidence": "Sample",
+    "topic": "Performance and illustration",
+    "note": "14–18 s shows the cheek gesture, blink and wink. 20–23 s moves through stylized pupils, laughing lids and a wink. The clip shows timing, not an interactive runtime test.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132469072839500277",
+    "title": "Mankyu · earlier movement",
+    "evidence": "Sample",
+    "topic": "Performance and illustration",
+    "note": "Compare sleeve, waist and tail phase against a held camera. The shot crops out the face.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132477793233731631",
+    "title": "Mankyu · painted surface",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "The author attributes detail partly to the source drawing. Preserve approved line work.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132681027105808676",
+    "title": "Mankyu · earlier failures",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Supply the character sheets and a short list of failures to resolve.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132462354898239747",
+    "title": "Mankyu · separate 3D actor",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "This is the 3D example paired with the four-minute walkthrough.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132487103795831195",
+    "title": "Mankyu · tool reply",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Early comment about Blender. The subsequent breakdown is more specific about the stages.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132626296689811740",
+    "title": "Mankyu · tool clarification",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "The creator says Tripo was not used in that version.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132679811130909145",
+    "title": "Mankyu · iteration history",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Keep earlier attempts and explain the remaining visible defect.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/manaimovie/status/2132791365281120381",
+    "title": "Mankyu · four-minute 3D breakdown",
+    "evidence": "Sample",
+    "topic": "Performance and illustration",
+    "note": "0:05 six views, 0:25 turn samples, 0:45–1:05 section depths, 1:25 iris color, 1:45 profile mouth, 2:05 hair cross-sections, 2:45 highlights, 3:05 hair bones, 3:25 expressions, 3:53 timing. Distinct from the 2D-style clip.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/Dstudio_ai/status/2132516993626743005",
+    "title": "Dstudio · mouth repair",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Check the closed silhouette and half-open mouth after auto-rigging.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/Dstudio_ai/status/2132741370423243087",
+    "title": "Dstudio · Tripo dance",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Stage, effects and camera can mask facial errors. Also inspect an uncut unlit pose.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/misakagogogo/status/2131961229275197692",
+    "title": "Misakago · small angle",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "A 15-degree turn can reveal drift early. Check the far eye, fringe and lip center.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/makeryinc/status/2131618364045074517",
+    "title": "makeryinc · layered loop",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Parts, PSD, mesh deformation and physics. Compare position and velocity where the 12-second loop joins.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/onofumi_AI/status/2132425995718434940",
+    "title": "onofumi · Tripo and Charakuru",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Check eye bones in the destination, then verify gaze and blink together.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/shmopixbzn/status/2132580779712557136",
+    "title": "shmopixbzn · browser presentation",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Keep model, lighting and framing fixed before making a renderer comparison.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/shmopixbzn/status/2132583075552878937",
+    "title": "shmopixbzn · pipeline",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Identify the generation, conversion and display stages separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/shmopixbzn/status/2132583234688909417",
+    "title": "shmopixbzn · surface detail",
+    "evidence": "Creator",
+    "topic": "Performance and illustration",
+    "note": "Baked fur illustrates why a texture cannot prove strand dynamics.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/xsploit/hikari-studio",
+    "title": "Hikari Studio",
+    "evidence": "Project",
+    "topic": "Production tools and case studies",
+    "note": "Trace a named controller through the runtime, including effects and speech.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/xsploit/avatar-performance-lab",
+    "title": "Avatar Performance Lab",
+    "evidence": "Project",
+    "topic": "Production tools and case studies",
+    "note": "Earlier field guide, Pip exercise, control atlas and deformation chapters.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://langcore-live2d-studio.togetherconsider.workers.dev",
+    "title": "LangCore preview",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Check that the deployed preview corresponds to the source revision studied.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Misakago/langcore-live2d-studio/blob/main/.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md",
+    "title": "LangCore · splitting",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Build parts with underpaint for motion.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Misakago/langcore-live2d-studio/blob/main/docs/FACE_TURN.md",
+    "title": "LangCore · turning",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Compare signed turns and partial occlusions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru",
+    "title": "Charakuru",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Check export formats and eye movement in the target viewer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/shino369/live2d-from-image",
+    "title": "live2d-from-image",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Check whether output is editable and test closure and hair masks.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://shino369.github.io/live2d-from-image/",
+    "title": "live2d-from-image demo",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Compare the sample and a fresh input using the same head turn.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/mvrks-inc/image-to-live2d",
+    "title": "mvrks · image-to-live2d",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Trace the art, rig and runtime boundaries.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/tutorials/mesh-game-character-p-2",
+    "title": "Tripo · game character workflow",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Compare topology, materials and editable export separately. Record actual settings and credits.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://sorceress.games/3d-studio",
+    "title": "Sorceress · studio entry",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Compare joint editing, rest pose and twist behavior.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://sorceress.games/_next/static/chunks/2hm5m3a12axrq.js",
+    "title": "Sorceress · historical client 1",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Versioned browser reference. Bundles can expire. See the studio entry for current behavior.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://sorceress.games/_next/static/chunks/2kt8oewf37bme.js",
+    "title": "Sorceress · historical client 2",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Historical joint editing reference only. No third-party code is bundled.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.dcexpo.jp/archives/2015/en/10253.html",
+    "title": "Live2D Euclid demonstration",
+    "evidence": "History",
+    "topic": "Production tools and case studies",
+    "note": "Historical hybrid character research.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.live2d.jp/news/euclid_suspension/",
+    "title": "Live2D Euclid suspension notice",
+    "evidence": "History",
+    "topic": "Production tools and case studies",
+    "note": "Check tool availability before designing a production pipeline around an old demo.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=5HivjKiUmVs",
+    "title": "3D model creators · overview",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Inspect graphic facial features during off-axis movement.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=5HivjKiUmVs&t=151s",
+    "title": "3D model creators · 2:31",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Freeze the transition into profile and inspect silhouette and readability.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/neilsonnn/image-blaster",
+    "title": "Image Blaster",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Explore multi-angle backgrounds independently from a deformable actor.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/neilsonnn/image-blaster/blob/main/app/src/components/WorldViewer.tsx",
+    "title": "Image Blaster · WorldViewer",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Review camera conventions before compositing an actor into a world.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/@hikarichan4u",
+    "title": "Hikari channel",
+    "evidence": "Project",
+    "topic": "Production tools and case studies",
+    "note": "Compare short-form framing to episode composition.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/D9R6GCygj7I",
+    "title": "Earlier Hikari Short",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Archived link. Unavailable in this check. No visual conclusion.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/WEl9IGASagQ",
+    "title": "Hikari · Shadow Demon",
+    "evidence": "Output",
+    "topic": "Production tools and case studies",
+    "note": "Check face readability at phone size with gameplay below.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=muCljGPwlYo",
+    "title": "Neuro and Evil · upgrades",
+    "evidence": "Performance",
+    "topic": "Production tools and case studies",
+    "note": "Separate game event timing, agent choices and visible reactions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/VedalAI/neuro-sdk",
+    "title": "Neuro SDK",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Read public game integrations as examples of cue sources.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/VedalAI/neuro-sdk/blob/main/API/SPECIFICATION.md",
+    "title": "Neuro SDK · actions",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Separate requests from validated events before triggering a gesture.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/VedalAI/neuro-sdk/blob/main/API/BEST_PRACTICES.md",
+    "title": "Neuro SDK · event selection",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Keep routine events silent and design a few visible reactions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/VedalAI/neuro-sdk/blob/main/API/VOICE_CHAT.md",
+    "title": "Neuro SDK · voice",
+    "evidence": "Guide",
+    "topic": "Production tools and case studies",
+    "note": "Check overlaps and interruptions against the audio clock.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ffplayout/ffplayout",
+    "title": "ffplayout",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "For a continuous show, test transitions between recorded pieces and live windows.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/calderbuild/continuum",
+    "title": "Continuum",
+    "evidence": "Lead",
+    "topic": "Production tools and case studies",
+    "note": "Investigate playout separately from rigging and rendering.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/model-generation/multi-view-to-3d",
+    "title": "Tripo multiview reconstruction",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Keep the side and rear consistent with the front. Compare the raw silhouette before accepting topology, rig or textures.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.gdcvault.com/play/1022031",
+    "title": "GDC talk on directing an anime look in 3D",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Review the art direction of a 3D anime render. Test a head turn with lighting fixed and inspect the line weight.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://arxiv.org/abs/2104.08223",
+    "title": "MeshTalk and separating speech movement from upper-face performance",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "When studying speech, compare lower-face articulation and independent upper-face motion during the same phonemes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://arxiv.org/abs/2112.02214",
+    "title": "Joint audio and text cues",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Contrast the same audio with and without semantic cues. Mark gestures that are tied to meaning rather than loudness.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://vrm.dev/en/vrma/",
+    "title": "VRM Animation overview and portable motion",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Keep the avatar, performance and player-specific effects as separate deliverables.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/tree/master/specification/VRMC_vrm_animation-1.0",
+    "title": "VRMC_vrm_animation 1.0 extension specification",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Follow humanoid, expression and gaze assignments to their target nodes before assuming a track is missing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/module-post-processing/rigging-animation",
+    "title": "Tripo humanoid rigging and animation",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Try an alternate body on a copy and verify elbow bends, bind pose and preserved face targets after export.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/mcp/mcp-guide",
+    "title": "Tripo Studio MCP guide",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Check the specific operation, account and cost before using a generation service. Keep the accepted mesh intact.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://sorceress.games/pages/3d-studio",
+    "title": "Sorceress 3D Studio joint placement and twist controls",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Check joint placement and twist helpers at half reach, then inspect the actual skinned outline in profile.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://bunraku-live2d.github.io/",
+    "title": "Bunraku learned mesh deformation research",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Compare a deformation learned from examples with a held-out yaw and blink.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/SparcAI-Inc/Bunraku",
+    "title": "Bunraku project repository",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Record the revision and input license before attempting a learned deformation experiment.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://codewayco.github.io/inkinesis-webpage/#limitations",
+    "title": "Inkinesis part ownership and reported limitations",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Inspect limitations on part ownership when several pieces share one drawing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/face-auto-edit/",
+    "title": "Cubism semi-automatic facial motion",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Check the lash curve at full contact and the quarter-closed lid after automating facial keys.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/apply-3d-rotation-expression/",
+    "title": "Cubism 3D rotation expressions",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Compare the far eye contour and brow placement on both diagonal head turns.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/HKUDS/CLI-Anything/blob/main/live2d/agent-harness/cli_anything/live2d/skills/SKILL.md",
+    "title": "CLI-Anything Live2D authoring skill",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Trace what the command-line tool can author versus what requires the editor or runtime.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/codewayco/Inkinesis/releases/tag/avatars-v2",
+    "title": "Inkinesis downloadable avatar examples",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Use a supplied example to distinguish a broken runtime from a problem in a custom puppet.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Ariakage/live2d-agent-kit/blob/main/SKILL.md",
+    "title": "Live2D Agent Kit authoring skill",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Historical authoring workflow. Original URL did not resolve in the current check.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Ariakage/live2d-agent-kit/blob/main/examples/pink-sakura/verification/gestures-20261022/README.md",
+    "title": "Pink Sakura gesture verification examples",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Historical gesture reference. Inspect the midpoint of an elbow raise and the settle. Link unresolved.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-tutorials/psd/",
+    "title": "Cubism PSD preparation tutorial",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Lock the original canvas registration before exporting painted parts.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/divide-the-material/",
+    "title": "Cubism artwork separation",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Leave real underpaint beneath brows, fringe, sleeves and the moving jaw.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/draworder/",
+    "title": "Cubism draw order and occlusion",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Review how iris, lashes and hair change visibility across a turn.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/DenchiSoft/VTubeStudio/wiki/Lipsync",
+    "title": "VTube Studio lip sync",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Compare phoneme timing with onset, seal, rounding and cheek recovery on the same voice line.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.live2d.com/en/learn/sample/",
+    "title": "Live2D official sample models",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Check sample terms and use the model to isolate physics and export problems.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/psd-import/",
+    "title": "Cubism PSD import",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Reimport a single corrected plate and verify its pivot, masks and dimensions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://potrace.sourceforge.net/",
+    "title": "Potrace",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Trace a silhouette mask and simplify only after checking the smallest visible gaps.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Inochi2D/mint",
+    "title": "MINT · historical address",
+    "evidence": "Reference",
+    "topic": "Rigging and format references from production notes",
+    "note": "Unresolved historical converter address. See the separate MINT project below.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/tree/master/specification/VRMC_vrm-1.0",
+    "title": "VRM 1.0",
+    "evidence": "Reference",
+    "topic": "Additional format checks",
+    "note": "Humanoid node assignments, presets, custom expressions and overrides.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/tree/master/specification/VRMC_materials_mtoon-1.0",
+    "title": "MToon 1.0",
+    "evidence": "Reference",
+    "topic": "Additional format checks",
+    "note": "Compare the renderer with authored shade, rim and outline behavior.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/tree/master/specification/VRMC_springBone-1.0",
+    "title": "Spring bones",
+    "evidence": "Reference",
+    "topic": "Additional format checks",
+    "note": "Check secondary joints, gravity, colliders and solver ownership.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/InsanityLabs/MINT_Moc3_INochi_Translator",
+    "title": "MINT · InsanityLabs",
+    "evidence": "Reference",
+    "topic": "Additional format checks",
+    "note": "Alternative converter reference for permitted source rigs. Verify deformation and masks on the resulting model.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm_animation-1.0/README.md",
+    "title": "VRMA 1.0 · expression and gaze mapping",
+    "evidence": "Reference",
+    "topic": "Additional format checks",
+    "note": "Inspect the translation X component for expression weights and the local rotation of the lookAt node for eye direction.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/cKTUsR5QINQ",
+    "title": "Rize · head angles with blendshapes",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Hold a turn. Add one expression corrective at a time. Does the cheek or the whole face move?",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=uiC51UM6MWE",
+    "title": "0x4682B4 · wide angles and axis changes",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Pick a seam between angular regions. Inspect both sides and the intermediate silhouette.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=FGzjsct2UPw",
+    "title": "Corina VI · Head-Kun, part 3",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Sketch the centerline, jaw hinge and socket heights before moving any hair.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hr1x90fV00Y",
+    "title": "VTuber Wiki · 3D Expression",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Isolate one rotation deformer from the drawn correction that follows it.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=QSeWeyoZ6AM",
+    "title": "Enma Akatsuki · 3D object",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Give a collar a back edge and a front edge. Turn its occupant independently.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=ncEF_eSxnH8",
+    "title": "lovmura · nose turn",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Test a changing nose silhouette with a reveal mask. Inspect a half-exposed frame.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=-mLVKeRwuZk",
+    "title": "Merely.wufeii · 180° head turn",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Track when the far eye changes shape, slips behind a mask and disappears.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=86ynW5OZQYc&t=312s",
+    "title": "PiPu · pivot",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Separate the projected turn from feature corrections. Leave expression controls usable at both extremes.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=86ynW5OZQYc&t=1000s",
+    "title": "PiPu · correction",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Separate the projected turn from feature corrections. Leave expression controls usable at both extremes.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=86ynW5OZQYc&t=2083s",
+    "title": "PiPu · eyes",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Separate the projected turn from feature corrections. Leave expression controls usable at both extremes.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=86ynW5OZQYc&t=2963s",
+    "title": "PiPu · mouth",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Separate the projected turn from feature corrections. Leave expression controls usable at both extremes.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=JlhhTFqXtYw",
+    "title": "TimeTheTea · 3D guide for head angles",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Render fixed-camera views, then compare the guide to a drawn jaw and correct differences.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=LtB0ncmw3tc",
+    "title": "Live2D · Angle X and Y",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Compare the four diagonals with their neighboring cardinal views.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=VOa4_Si2Ces",
+    "title": "Live2D JUKU · side profile",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Decide where a separately painted contour deserves its own key.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://juku.live2dcs.jp/course/course-26/",
+    "title": "course",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Decide where a separately painted contour deserves its own key.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/020nkK22X00",
+    "title": "XiaoJing · comparing two rigs",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Review still, turn, stop and return. Look separately at the skull and the delayed locks. Price is incidental.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/PH57tIQBVbo",
+    "title": "Mops · blendshape study",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Check if the eyes and bang parting keep comparable spacing through the turn.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/jRXz1dVzqzk",
+    "title": "Yanase Roto · face XYZ",
+    "evidence": "Sample",
+    "topic": "Head turns and attachment points",
+    "note": "Inspect a hair-free head. Distinguish visible rear volume from evidence of how a model was built.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=MSxTaWvwseQ&t=95s",
+    "title": "Nonon · curved eye warp",
+    "evidence": "Guide",
+    "topic": "Head turns and attachment points",
+    "note": "Put gaze under the socket transform. Move the pupil into all four corners while the eyelid stays anchored.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=mkMNb9oi2lQ&t=555s",
+    "title": "Aludiana · hair physics",
+    "evidence": "Sample",
+    "topic": "Dynamics",
+    "note": "Watch the editor and model together. Assign the first pendulum to the mass and the next to its tip.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=YJah3mPLwHM",
+    "title": "Cutie Dragon · one-layer tail",
+    "evidence": "Guide",
+    "topic": "Dynamics",
+    "note": "Compare a continuous length-weighted warp to disconnected segments.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=pWBYPmCg6SM",
+    "title": "Himono · angle compensation",
+    "evidence": "Guide",
+    "topic": "Dynamics",
+    "note": "Hold a roll long enough to separate gravity bias from transient inertia.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=3kU8iqMt1KM",
+    "title": "Himono · range and hand tracking",
+    "evidence": "Guide",
+    "topic": "Dynamics",
+    "note": "Inspect how the wrist passes through intermediate shapes as the elbow changes side.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=OWJuvQfGsyA",
+    "title": "Hakoniwa · Anime2.5DRig",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Compare a browser close-up with an editable puppet. Check which controls you can carry out of the demo.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=218s",
+    "title": "Zasuko · V2 parts",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=338s",
+    "title": "hidden art",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=396s",
+    "title": "alpha",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=457s",
+    "title": "prop swap",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=493s",
+    "title": "8:13",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=654s",
+    "title": "10:54",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=717s",
+    "title": "11:57",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=841s",
+    "title": "14:01",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=909s",
+    "title": "15:09",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=NCQkH7jwGlE&t=926s",
+    "title": "15:26",
+    "evidence": "Sample",
+    "topic": "From one illustration to parts",
+    "note": "Compare the blank face, eye pieces and hair. Return at 8:13 for restyling, 10:54 and 11:57 for environment lighting, 14:01, 15:09 and 15:26 for gesture and mood selection.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=QXf5QEGLank",
+    "title": "Semi Gadget · Nano Banana and a custom player",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Compare the starting flat head with a corrected turn. Measure movement relative to the body.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=O_VeCvT7vyI&t=205s",
+    "title": "Amane Itose · rebuild",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Test a single iris rebound on reopening. Keep the lash on its contact curve.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=O_VeCvT7vyI&t=323s",
+    "title": "PiPu · eyes",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Test a single iris rebound on reopening. Keep the lash on its contact curve.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=O_VeCvT7vyI&t=601s",
+    "title": "reopen",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Test a single iris rebound on reopening. Keep the lash on its contact curve.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=t1eE6dCualI&t=319s",
+    "title": "Zundamon · 14-part experiment",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Reassemble and compare position and scale before meshing the split.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=t1eE6dCualI&t=425s",
+    "title": "alignment",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Reassemble and compare position and scale before meshing the split.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=1g9xwnGZ9iE&t=305s",
+    "title": "Zundamon · PSD2Live follow-up",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Compare generated closure to a dedicated closed lid. Test both eyes at reduced frame rate.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=1g9xwnGZ9iE&t=444s",
+    "title": "driving",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Compare generated closure to a dedicated closed lid. Test both eyes at reduced frame rate.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Gv81Z1sLQIM",
+    "title": "Naoya Shirai · WebGL",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Trace a displaced layer back to its crop and registration transform.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=0F_KqpMkTc8&t=13s",
+    "title": "Mara in Time · browser models",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Listen to the vowels and watch whether the jaw changes with them.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=bBBEM_TFpAM&t=220s",
+    "title": "One The Lab · Ming and ComfyUI",
+    "evidence": "Guide",
+    "topic": "From one illustration to parts",
+    "note": "Compare the hidden edges of the same shoulder from two splitting methods.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=X5MWnUeMX2A",
+    "title": "Codenimation · VRoid to Rigify",
+    "evidence": "Guide",
+    "topic": "Full 3D and export",
+    "note": "Register the posed neck and clavicles in front and side views. Inspect weight transfer.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=8OJ4fAsAS9E&t=42s",
+    "title": "Lida · finishing a VRM",
+    "evidence": "Guide",
+    "topic": "Full 3D and export",
+    "note": "Compare texture seams, shadows and expression bindings after export.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=8OJ4fAsAS9E&t=291s",
+    "title": "motion test",
+    "evidence": "Guide",
+    "topic": "Full 3D and export",
+    "note": "Compare texture seams, shadows and expression bindings after export.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=MYaCGTRYzbk&t=406s",
+    "title": "Artsa · Charakuru",
+    "evidence": "Guide",
+    "topic": "Full 3D and export",
+    "note": "Inspect crown, back, underarms and shoes on an orbit.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=llDkPyFwTiE",
+    "title": "Stefan · artwork through Blender to VRChat",
+    "evidence": "Guide",
+    "topic": "Full 3D and export",
+    "note": "Identify the steps specific to the destination application. Repeat the import check in your intended viewer.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=OSDL-AkIRME&t=3s",
+    "title": "Neuro · Event of the Century",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Pick five neutral holds and measure how much the silhouette moves between words.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=LBEtS-sXqgY",
+    "title": "Neuro · 3D debut",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Compare whole-body spatial blocking with a desk interview.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=B1g4_w0ytzk",
+    "title": "Just Rayen · interview",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Mark the delay between a question, a look and a comeback.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=D72tJzO2Ax0",
+    "title": "Just Rayen · building a cast",
+    "evidence": "Lead",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Map who owns each interruption and which character reacts.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=R3lY27n3CWg&t=664s",
+    "title": "Just Rayen · donations",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Give the listener a small reaction before the counteroffer.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=P_ig2YFwivU",
+    "title": "Just Rayen · two AIs",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Keep a third participant's eyeline consistent when the other two take over.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=9gv8LBeJtlI",
+    "title": "Jarods Journey · Emi integrations",
+    "evidence": "Lead",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Separate the developer's explanation from the avatar's visible response.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=g5nP81A4M-I",
+    "title": "Neuro Archiver · September return",
+    "evidence": "Lead",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Mark natural breath groups before laying down phrase accents.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=nXCYtVUc1Oc",
+    "title": "Neuro · concert conversation",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Compare a specific memory with an offhand joke. Adjust tempo between them.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=5vZ7xwdFKYY",
+    "title": "Neuro Archiver · Whispers from the Star",
+    "evidence": "Lead",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Keep game dialogue, avatar replies and the interviewer's retelling separate.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=qSGjTsOYVEE",
+    "title": "December group conversation",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Map attention across more than two participants.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=pNEK1wtLtoI",
+    "title": "December 2025 subathon",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Check how long a gaze holds after someone asks for eye contact.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=4tZA3jy-aK8",
+    "title": "December 26 archive",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Time a quiet stretch before a topic change.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=mKEuvcbL9G8",
+    "title": "Hikari and Riko · Bluetooth",
+    "evidence": "Output",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Follow the frog across cuts and watch who notices the prop first.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=_FBCKQ4k6qQ",
+    "title": "Real Talk · off stream",
+    "evidence": "Output",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Listen for the change of pace in longer answers. The later hybrid experiment is separate from this release.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.twitch.tv/justrayen_ch/clip/VainAltruisticCaribouCoolStoryBro-pMJaoiviF0CT8Or2",
+    "title": "Just Rayen · clip 1",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Mark the first visible reaction before the guest finishes.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://www.twitch.tv/justrayen_ch/clip/InspiringImpossibleParrotBIRB-TMzyROz85onkgnD3",
+    "title": "Just Rayen · clip 2",
+    "evidence": "Performance",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Watch the eye line when two speakers overlap.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://x.com/sayhi2ai_jp/status/2131667717275193793",
+    "title": "Nemu Studio",
+    "evidence": "Lead",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Trace which parts are drawn by the player and which are in the rig.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://x.com/hajimetwi3/status/2131531270819844483",
+    "title": "Earlier 3D discussion",
+    "evidence": "Lead",
+    "topic": "Acting, interviews and finished cuts",
+    "note": "Retained for provenance. Recheck the original media before drawing conclusions.",
+    "source": "watch.md"
+  },
+  {
+    "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+    "title": "ChatGPT Images",
+    "evidence": "Reference",
+    "topic": "Choose one route for the artwork",
+    "note": "Check current editing support before planning separate plates.",
+    "source": "generation.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=OSDL-AkIRME&t=7s",
+    "title": "Neuro · seven seconds",
+    "evidence": "Performance",
+    "topic": "The Neuro experiments in order",
+    "note": "Study the timing at this cut and map it to visible changes in gaze and posture.",
+    "source": "sources.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=OSDL-AkIRME&t=112s",
+    "title": "Neuro · 112 seconds",
+    "evidence": "Performance",
+    "topic": "The Neuro experiments in order",
+    "note": "Study the timing at this cut and map it to visible changes in gaze and posture.",
+    "source": "sources.md"
+  },
+  {
+    "url": "https://github.com/KoljaB/Toonify",
+    "title": "Toonify",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "First split and authoring. The Hikari experiments used Toonify and the See-through family, plus PSD2Live authoring and Cubism Core previews. Keep an editable source and a separately verified runtime export. Test the correct file with the bridge checklist. A valid manifest alone cannot drive the character.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/shitagaki-lab/see-through",
+    "title": "See-through",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "First split and authoring. The Hikari experiments used Toonify and the See-through family, plus PSD2Live authoring and Cubism Core previews. Keep an editable source and a separately verified runtime export. Test the correct file with the bridge checklist. A valid manifest alone cannot drive the character.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/tsunehimatoi/psd2live",
+    "title": "PSD2Live",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "First split and authoring. The Hikari experiments used Toonify and the See-through family, plus PSD2Live authoring and Cubism Core previews. Keep an editable source and a separately verified runtime export. Test the correct file with the bridge checklist. A valid manifest alone cannot drive the character.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/codewayco/Inkinesis",
+    "title": "Inkinesis",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "Controlled replays. Inkinesis's Neon Skater example loaded with 30 meshes and accepted ±45 inputs. The visible turn was modest. Pink Sakura had 32 meshes and independent closures. Inspect its painted sleeve and hand alternatives. These were sample playback tests.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/Ariakage/live2d-agent-kit",
+    "title": "Pink Sakura",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "Controlled replays. Inkinesis's Neon Skater example loaded with 30 meshes and accepted ±45 inputs. The visible turn was modest. Pink Sakura had 32 meshes and independent closures. Inspect its painted sleeve and hand alternatives. These were sample playback tests.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/Wzhang3912/image2live2d",
+    "title": "image2live2d",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "Same PSD test. image2live2d at revision 714e7cc took the 41-layer Hikari PSD to 48 parts and 35 controls. Its internal sweep passed. The CLI produced INP, an authoring file and a JSON-only runtime bundle. Supplying the native writer separately produced a Core-readable model. We observed doubled open eyelid lines and a mouth open at rest. Stop automatic blinking before testing manual closure. Editor reopening remained unverified.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/leozanee/kinetic2d-skill/blob/main/skills/kinetic2d-creator/scripts/build_morph.py",
+    "title": "Kinetic2D flow routines",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "Calibration helpers. Studio 09 used locally isolated Kinetic2D flow routines and AutoRig lattice checks. Catchlight's fitting approach informed an independent, bounded SciPy fit. No Catchlight weights or third-party source are included in the release.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/InariNGT-Ofiicial/Live2D-AutoRig/blob/main/fit_grid.py",
+    "title": "AutoRig lattice checks",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "Calibration helpers. Studio 09 used locally isolated Kinetic2D flow routines and AutoRig lattice checks. Catchlight's fitting approach informed an independent, bounded SciPy fit. No Catchlight weights or third-party source are included in the release.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/hyperlogue/catchlight/blob/main/crates/catchlight-auto-rig/src/rig/head_fit.rs",
+    "title": "Catchlight's fitting approach",
+    "evidence": "Field note",
+    "topic": "Tools we actually exercised",
+    "note": "Calibration helpers. Studio 09 used locally isolated Kinetic2D flow routines and AutoRig lattice checks. Catchlight's fitting approach informed an independent, bounded SciPy fit. No Catchlight weights or third-party source are included in the release.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/haskaomni/koma-rig",
+    "title": "koma-rig",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "05b0d1e · Save visible anchor handles. Extend neck coverage under the jaw while keeping neck pixels out of the head layer.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/Misakago/langcore-live2d-studio",
+    "title": "LangCore",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "d1c1fd6 · Compare canvas-locked part prompts with hardcoded crop boxes. Test the face input mapping with one eyebrow at a time.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/pengx17/live2d-forge",
+    "title": "live2d-forge",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "382ca09 · Use depth, normals, segmentation and clay views to plan detail crops. Deliberately misalign one wrist to verify the automated check detects it.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/Return7-T/nano-live2d-studio",
+    "title": "nano-live2d-studio",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "f948ae4 · Test stencil containment, rounded O/U targets and one tracked input feeding several viewers.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/sayaka-aiart/Live2D-Parts-Splitter",
+    "title": "Parts Splitter",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "5d08d0f · Plan crops and overlaps before generating. Solve cardinal views first and constrain diagonals with neighbors. Reassemble with caps and cuffs separately hidden.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/livliv-dev/player",
+    "title": "LivLiv player",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "c871d1d · Compare shared weight fields, strand roots, Verlet chains and a short hold between mouth swaps. Keep interchange format separate from authoring.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/fanhhh1103/nano-banana-3-live2d-rig",
+    "title": "nano-banana-3-live2d-rig",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "19dd886 · Difference registered feature art against a blank face. Fit a quadratic lid arch and inspect the color-key edge.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/kumi0708/Live2D-like",
+    "title": "Live2D-like",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "7d49c57 · Search scale, rotation and translation with masked correlation, refine robust error, then fit the face from landmarks. Compare tail motion relative to the root.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/lobehub/lobehub-live2d-studio",
+    "title": "LobeHub",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "2647797 · Return feature close-ups to canvas space, match skin and leave one fully covering surface across seams. Try parent-coupled spring substeps.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/VITASID57/nanobanana3-live2d-playground",
+    "title": "Playground",
+    "evidence": "Reference",
+    "topic": "Ten layer-splitting and playback projects",
+    "note": "db88bf6 · Try a one-sided braid restraint, a graded neck influence and different travel for the two lips.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/QwenLM/Qwen-Image-Layered",
+    "title": "Qwen Image Layered",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Artwork. Compare Qwen Image Layered, Qwen Image Edit, Ming and ComfyUI See-through on the same cropped elbow, closed eye and occluded forehead. Use the generation procedure. Run a small crop before committing a batch locally or in Colab. Preserve input hashes, masks, canvas origin, costs and rejected candidates. SVG or Potrace can help with clean graphic marks and solid masks. Keep soft shaded locks and lace in registered raster layers. Test VRM material edits in UV space on a duplicate.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+    "title": "Qwen Image Edit",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Artwork. Compare Qwen Image Layered, Qwen Image Edit, Ming and ComfyUI See-through on the same cropped elbow, closed eye and occluded forehead. Use the generation procedure. Run a small crop before committing a batch locally or in Colab. Preserve input hashes, masks, canvas origin, costs and rejected candidates. SVG or Potrace can help with clean graphic marks and solid masks. Keep soft shaded locks and lace in registered raster layers. Test VRM material edits in UV space on a duplicate.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer",
+    "title": "Ming",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Artwork. Compare Qwen Image Layered, Qwen Image Edit, Ming and ComfyUI See-through on the same cropped elbow, closed eye and occluded forehead. Use the generation procedure. Run a small crop before committing a batch locally or in Colab. Preserve input hashes, masks, canvas origin, costs and rejected candidates. SVG or Potrace can help with clean graphic marks and solid masks. Keep soft shaded locks and lace in registered raster layers. Test VRM material edits in UV space on a duplicate.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/jtydhr88/ComfyUI-See-through",
+    "title": "ComfyUI See-through",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Artwork. Compare Qwen Image Layered, Qwen Image Edit, Ming and ComfyUI See-through on the same cropped elbow, closed eye and occluded forehead. Use the generation procedure. Run a small crop before committing a batch locally or in Colab. Preserve input hashes, masks, canvas origin, costs and rejected candidates. SVG or Potrace can help with clean graphic marks and solid masks. Keep soft shaded locks and lace in registered raster layers. Test VRM material edits in UV space on a duplicate.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/howlrs/camera-to-vtuber/blob/main/src/avatar/TextureOps.ts",
+    "title": "VRM material edits",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Artwork. Compare Qwen Image Layered, Qwen Image Edit, Ming and ComfyUI See-through on the same cropped elbow, closed eye and occluded forehead. Use the generation procedure. Run a small crop before committing a batch locally or in Colab. Preserve input hashes, masks, canvas origin, costs and rejected candidates. SVG or Potrace can help with clean graphic marks and solid masks. Keep soft shaded locks and lace in registered raster layers. Test VRM material edits in UV space on a duplicate.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://arxiv.org/html/2607.27348v1",
+    "title": "Bunraku",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Automated rigging. Bunraku is a useful learned-deformation reference. Evaluate predicted keys, missing artwork and player compatibility separately. We could not establish an exact project under the remembered name Still2Rig. The similarly named image-to-live2d, GBSOSS nano-live2d, live2d-from-art and CLI-Anything are separate leads. Verify actual outputs and licenses before adopting a tool.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/lvhaojie456/image-to-live2d",
+    "title": "image-to-live2d",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Automated rigging. Bunraku is a useful learned-deformation reference. Evaluate predicted keys, missing artwork and player compatibility separately. We could not establish an exact project under the remembered name Still2Rig. The similarly named image-to-live2d, GBSOSS nano-live2d, live2d-from-art and CLI-Anything are separate leads. Verify actual outputs and licenses before adopting a tool.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/GBSOSS/nano-live2d",
+    "title": "GBSOSS nano-live2d",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Automated rigging. Bunraku is a useful learned-deformation reference. Evaluate predicted keys, missing artwork and player compatibility separately. We could not establish an exact project under the remembered name Still2Rig. The similarly named image-to-live2d, GBSOSS nano-live2d, live2d-from-art and CLI-Anything are separate leads. Verify actual outputs and licenses before adopting a tool.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/fifteen42/live2d-from-art",
+    "title": "live2d-from-art",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Automated rigging. Bunraku is a useful learned-deformation reference. Evaluate predicted keys, missing artwork and player compatibility separately. We could not establish an exact project under the remembered name Still2Rig. The similarly named image-to-live2d, GBSOSS nano-live2d, live2d-from-art and CLI-Anything are separate leads. Verify actual outputs and licenses before adopting a tool.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/HKUDS/CLI-Anything",
+    "title": "CLI-Anything",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Automated rigging. Bunraku is a useful learned-deformation reference. Evaluate predicted keys, missing artwork and player compatibility separately. We could not establish an exact project under the remembered name Still2Rig. The similarly named image-to-live2d, GBSOSS nano-live2d, live2d-from-art and CLI-Anything are separate leads. Verify actual outputs and licenses before adopting a tool.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/KurisuMakise004/renderkit",
+    "title": "RenderKit",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Additional geometry checks. Try RenderKit for fixed cameras, Lida's closure study for a common lash curve and motion contact probes at wrists. Try Cubism rotation, Glue and multistage physics on an editable copy. A hidden-side turn needs newly painted coverage, alternate silhouettes and keyed masks. A larger angle limit alone cannot create the missing material.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/wink-closure.md",
+    "title": "Lida's closure study",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Additional geometry checks. Try RenderKit for fixed cameras, Lida's closure study for a common lash curve and motion contact probes at wrists. Try Cubism rotation, Glue and multistage physics on an editable copy. A hidden-side turn needs newly painted coverage, alternate silhouettes and keyed masks. A larger angle limit alone cannot create the missing material.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://github.com/youngstudent2/img2live2d-skill/blob/main/skills/img2live2d/references/14_motion_contacts.md",
+    "title": "motion contact probes",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Additional geometry checks. Try RenderKit for fixed cameras, Lida's closure study for a common lash curve and motion contact probes at wrists. Try Cubism rotation, Glue and multistage physics on an editable copy. A hidden-side turn needs newly painted coverage, alternate silhouettes and keyed masks. A larger angle limit alone cannot create the missing material.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/apply-3d-rotation-expression-settings/",
+    "title": "Cubism rotation",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Additional geometry checks. Try RenderKit for fixed cameras, Lida's closure study for a common lash curve and motion contact probes at wrists. Try Cubism rotation, Glue and multistage physics on an editable copy. A hidden-side turn needs newly painted coverage, alternate silhouettes and keyed masks. A larger angle limit alone cannot create the missing material.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/glue/",
+    "title": "Glue",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Additional geometry checks. Try RenderKit for fixed cameras, Lida's closure study for a common lash curve and motion contact probes at wrists. Try Cubism rotation, Glue and multistage physics on an editable copy. A hidden-side turn needs newly painted coverage, alternate silhouettes and keyed masks. A larger angle limit alone cannot create the missing material.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://docs.live2d.com/en/cubism-editor-manual/physical-operation-setting/",
+    "title": "multistage physics",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Additional geometry checks. Try RenderKit for fixed cameras, Lida's closure study for a common lash curve and motion contact probes at wrists. Try Cubism rotation, Glue and multistage physics on an editable copy. A hidden-side turn needs newly painted coverage, alternate silhouettes and keyed masks. A larger angle limit alone cannot create the missing material.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://no-lang.com/en/char",
+    "title": "NoLang client study",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Motion selection and direction. Our NoLang client study found a candidate and refinement flow, a compiled layer manifest with baked vertices, UVs, indices and optional strand weights, and an illustrated player combining speech, idle, gaze and overrides. The server's separation prompts and meshing algorithm were outside that evidence. A separate motion resource contained 346 real-avatar cycles at 30 Hz, split into 55 starts, 221 middles, 46 endings and 24 pauses. The illustrated path has its own behavior. We did not distribute those curves.",
+    "source": "workshop.md"
+  },
+  {
+    "url": "https://no-lang.com/_next/static/chunks/2b161fvi-4dho.js",
+    "title": "separate motion resource",
+    "evidence": "Field note",
+    "topic": "Other routes and open experiments",
+    "note": "Motion selection and direction. Our NoLang client study found a candidate and refinement flow, a compiled layer manifest with baked vertices, UVs, indices and optional strand weights, and an illustrated player combining speech, idle, gaze and overrides. The server's separation prompts and meshing algorithm were outside that evidence. A separate motion resource contained 346 real-avatar cycles at 30 Hz, split into 55 starts, 221 middles, 46 endings and 24 pauses. The illustrated path has its own behavior. We did not distribute those curves.",
+    "source": "workshop.md"
+  }
+];

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Pose comparison · Avatar Performance Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#24233b;--soft:#635f75;--line:#dcd9e4;--violet:#5644c3;--teal:#007865;--red:#c44621}
+body{margin:0 auto;max-width:1440px;padding:28px 4vw;color:var(--ink);background:#f8f7fb;font:15px/1.5 system-ui,sans-serif}
+header,.bar,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:720;letter-spacing:-.025em}
+.brand span{position:relative;width:29px;height:29px;transform:rotate(-18deg)}
+.brand span:before,.brand span:after{content:"";position:absolute;inset:2px 8px 8px 2px;border:2.5px solid var(--violet);border-radius:5px}
+.brand span:after{inset:8px 2px 2px 8px;background:#5644c345}
+h1{font:normal clamp(36px,4.4vw,62px)/1.1 Georgia,serif;letter-spacing:-.052em;margin:22px 0 8px}
+h2{font-size:17px;letter-spacing:-.025em;margin:0}
+p{margin:0;color:var(--soft)}
+button,.file{font:600 13px system-ui;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;border:1px solid #ccc8da;background:white;padding:8px 13px;border-radius:8px;cursor:pointer}
+button:hover:enabled,.file:hover{border-color:var(--violet);color:var(--violet)}
+button:disabled{opacity:.45;cursor:default}
+.file{position:relative}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.file:focus-within,button:focus-visible{outline:2px solid var(--violet)}
+.tools{margin:22px 0 10px;flex-wrap:wrap}
+#step{color:var(--violet);font-size:14px;font-weight:620}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article,.sheet{background:white;border:1px solid var(--line);box-shadow:0 3px 8px #231a5a06;border-radius:14px;overflow:hidden}
+.bar,footer{padding:12px 15px;min-height:60px}
+article:last-child{border-color:#bcb3eb}
+article h2:before{content:"";display:inline-block;margin-right:9px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+article:nth-child(2) h2:before{background:var(--red)}
+article:last-child h2:before{background:var(--violet)}
+canvas{display:block;width:100%;height:clamp(260px,min(31vw,45vh),490px);background:radial-gradient(#dbd7e6 .85px,transparent .95px) 50% 50%/14px 14px,#f1eff7}
+.pick{cursor:crosshair;touch-action:manipulation}
+footer{font-size:13px;color:var(--soft);min-height:47px;padding-block:9px}
+footer span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+small,output,td:not(:first-child),#span{font:13px ui-monospace,Consolas,monospace;white-space:nowrap}
+label{display:flex;align-items:center;font-size:13px;gap:5px}
+input{accent-color:var(--violet);margin:0}
+input[type=range]{flex:1;min-width:25px}
+output{width:4ch;text-align:right}
+.sheet{margin:20px 0 10px;padding:2px 18px 12px}
+.sheet .bar{padding:0;flex-wrap:wrap}
+#span{color:var(--violet)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-top:1px solid #ebe9ef;padding:8px 0;text-align:right}
+th{font-weight:500;font-size:13px;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+td:last-child{color:var(--violet);font-weight:700}
+td input{font:inherit;color:var(--ink);border:1px solid transparent;border-radius:4px;padding:3px 5px;width:min(30vw,260px)}
+td input:hover{border-color:var(--line)}
+@media(max-width:420px){.sheet{overflow-x:auto}}
+.note{font-size:13px;margin-top:10px}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article:last-child{grid-column:1/-1}
+canvas{height:40vw}
+article:last-child canvas{height:min(60vw,400px)}
+body{padding:18px 3vw}
+}
+@media(max-width:580px){
+.bar,footer{padding:8px;min-height:40px}
+.pick{height:52vw}
+article:not(:last-child) .bar{display:grid;gap:5px}
+h2,.brand{font-size:14px}
+article:not(:last-child) footer{display:block;font-size:12px}
+footer span{display:block}
+small{font-size:11px}
+button,.file{font-size:12px;padding:7px}
+.sheet{padding:10px}
+th,td:not(:first-child){font-size:11px}
+.sheet .bar{margin-bottom:10px}
+td input{width:23vw;font-size:12px}
+}
+</style>
+<header><div class="brand"><span></span>Avatar Performance Lab</div><button id="demo">Reload demo</button></header>
+<main>
+<h1>Pose comparison</h1>
+<p>Open two stills of the same pose. Mark two stable, widely spaced anchors in the same order on both images.<br>
+Then mark matching features to measure. Keep those features out of the anchor pair.</p>
+<div class="tools">
+<div id="step" role="status"></div>
+<div class="row"><button id="undo">Undo</button><button id="clear">Clear points</button></div>
+</div>
+<div class="grid">
+<article><div class="bar"><h2>Reference</h2><label class="file">Open still<input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Open reference still"></label></div>
+<canvas class="pick" aria-label="Reference landmarks"></canvas><footer><span></span><small></small></footer></article>
+<article><div class="bar"><h2>Candidate</h2><label class="file">Open still<input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Open candidate still"></label></div>
+<canvas class="pick" aria-label="Candidate landmarks"></canvas><footer><span></span><small></small></footer></article>
+<article><div class="bar"><h2>Aligned overlay</h2><label><input type="checkbox" id="marks" checked>Points</label></div>
+<canvas aria-label="Aligned pose difference"></canvas>
+<footer><label for="blend">Candidate</label><input id="blend" type="range" value="50"><output for="blend">50%</output></footer></article>
+</div>
+<section class="sheet">
+<div class="bar"><h2>Landmark offsets</h2><span id="span"></span></div>
+<table>
+<thead><tr><th>Feature</th><th>Δx (px)</th><th>Δy (px)</th><th>Gap (px)</th><th>% of span</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="note" id="empty">Add a matching feature pair after anchors A and B.</p>
+<p class="note">Offsets run from reference to aligned candidate in reference pixels. Right and down are positive. The gap is the straight-line distance, also shown as a percentage of the reference A–B span.</p>
+</section>
+<p class="note">The overlay matches position, rotation and uniform scale. It cannot correct perspective or a different camera angle. Repeat for each view.</p>
+<p class="note">Local PNG, JPEG or WebP only. Replacing either still clears all points. Reloading closes local files.</p>
+</main>
+<script id="geometry">
+"use strict";
+// Coordinates stay in original image pixels until the final canvas transform.
+function alignment(reference, candidate) {
+  if (reference.length < 2 || candidate.length < 2) return null;
+  const [p,q] = reference, [r,s] = candidate;
+  const x = q.x-p.x, y = q.y-p.y, u = s.x-r.x, v = s.y-r.y;
+  const span = Math.hypot(x,y), d = u*u+v*v;
+  if (!(span > 0 && d > 0)) throw new RangeError("Anchors must be distinct");
+  const a = (x*u+y*v)/d, b = (y*u-x*v)/d;
+  return {span, matrix:[a,b,-b,a,p.x-a*r.x+b*r.y,p.y-b*r.x-a*r.y]};
+}
+function project([a,b,c,d,e,f], {x,y}) {
+  return {x:a*x+c*y+e, y:b*x+d*y+f};
+}
+function offsets(t, reference, candidate) {
+  const p = project(t.matrix,candidate);
+  const dx = p.x-reference.x, dy = p.y-reference.y, gap = Math.hypot(dx,dy);
+  return {dx,dy,gap,percent:100*gap/t.span};
+}
+function fit(image,w,h) {
+  const k = Math.min(w/image.width,h/image.height);
+  return [k,0,0,k,(w-k*image.width)/2,(h-k*image.height)/2];
+}
+function unfit(image,w,h,x,y) {
+  const [k,,,,left,top] = fit(image,w,h);
+  x = (x-left)/k;
+  y = (y-top)/k;
+  if (x<0 || x>image.width || y<0 || y>image.height) return null;
+  return {x,y};
+}
+</script>
+<script>
+"use strict";
+const $ = q => document.querySelector(q);
+const canvases = [...document.querySelectorAll("canvas")];
+const requests = [0,0];
+const fields = [...document.querySelectorAll('input[type=file]')];
+const colors = ["#007865","#c44621"];
+const blend = $("#blend"), marks = $("#marks");
+let stills, points, names, historySides, isDemo, generation = 0;
+const tag = i => i < 2 ? "AB"[i] : String(i-1);
+const count = () => Math.min(points[0].length,points[1].length);
+const message = s => $("#step").textContent = s;
+
+function redraw() {
+  const t = alignment(...points);
+  canvases.forEach((canvas,i) => {
+    const ctx = canvas.getContext("2d"), {width:w,height:h} = canvas.getBoundingClientRect();
+    if (!w || !h) return;
+    canvas.width = Math.round(w*devicePixelRatio);
+    canvas.height = Math.round(h*devicePixelRatio);
+    ctx.scale(canvas.width/w,canvas.height/h);
+    const overlay = i===2;
+    if (overlay ? !t : !stills[i]) {
+      ctx.fillStyle="#635f75";
+      ctx.font="14px system-ui";
+      ctx.textAlign="center";
+      ctx.fillText(overlay ? "Match anchors A and B" : "Open a still",w/2,h/2);
+      return;
+    }
+    const image = stills[overlay ? 0 : i].image;
+    const frame = fit(image,w,h);
+    ctx.save();
+    ctx.transform(...frame);
+    ctx.beginPath();
+    ctx.rect(0,0,image.width,image.height);
+    ctx.clip();
+    ctx.drawImage(image,0,0);
+    if (overlay) {
+      ctx.globalAlpha = blend.valueAsNumber/100;
+      ctx.transform(...t.matrix);
+      ctx.drawImage(stills[1].image,0,0);
+    }
+    ctx.restore();
+    if (overlay && !marks.checked) return;
+    function dot(p,color,label="") {
+      const {x,y} = project(frame,p);
+      ctx.fillStyle=color;
+      ctx.strokeStyle="white";
+      ctx.lineWidth=1.4;
+      ctx.beginPath();
+      ctx.arc(x,y,3.6,0,Math.PI*2);
+      ctx.fill();
+      ctx.stroke();
+      if (!label) return;
+      const below = label==="A" || label==="B";
+      const tx=x+(x>w-31?-15:15), ty=y+(y<25 || (below && y<h-25) ? 13 : -13);
+      ctx.beginPath();
+      ctx.arc(tx,ty,10,0,Math.PI*2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle="white";
+      ctx.textBaseline="middle";
+      ctx.textAlign="center";
+      ctx.font="bold 11px system-ui";
+      ctx.fillText(label,tx,ty);
+    }
+    if (!overlay) points[i].forEach((p,j)=>dot(p,colors[i],tag(j)));
+    else for (let j=2;j<count();j++) {
+      const a = points[0][j], b = project(t.matrix,points[1][j]);
+      const p=project(frame,a), q=project(frame,b);
+      ctx.strokeStyle="#232239";
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(p.x,p.y);
+      ctx.lineTo(q.x,q.y);
+      ctx.stroke();
+      dot(a,colors[0],tag(j));
+      dot(b,colors[1]);
+    }
+  });
+}
+function update() {
+  const t = alignment(...points), n = count();
+  const next = points[0].length === points[1].length ? "both stills" :
+               points[0].length > points[1].length ? "the candidate" : "the reference";
+  const kind = n<2 ? "anchor" : "feature";
+  const missing = stills.indexOf(null);
+  message(missing !== -1 ? "Open the "+(missing ? "candidate" : "reference")+" still to begin." :
+    (isDemo ? "Demo · " : "")+"Mark "+kind+" "+tag(n)+" on "+next+".");
+  $("#undo").disabled = $("#clear").disabled = !historySides.length;
+  blend.disabled = marks.disabled = !t;
+  stills.forEach((s,i)=>{
+    const footer = canvases[i].nextElementSibling;
+    footer.firstElementChild.textContent = s ? s.name : "No still";
+    footer.lastElementChild.textContent = s ? s.image.width+" × "+s.image.height : "";
+  });
+  $("#span").textContent = t ? "A–B "+t.span.toFixed(1)+" px" : "A–B —";
+  $("#empty").hidden = n>2;
+  const body = $("tbody");
+  body.replaceChildren();
+  for (let j=2;j<n;j++) {
+    const row = body.insertRow();
+    const cell = row.insertCell();
+    cell.textContent = tag(j)+" ";
+    const label = document.createElement("input");
+    label.value = names[j] ?? "";
+    label.placeholder = "Name feature";
+    label.setAttribute("aria-label","Feature "+tag(j)+" name");
+    label.oninput = () => names[j] = label.value;
+    cell.append(label);
+    const {dx,dy,gap,percent} = offsets(t,points[0][j],points[1][j]);
+    for (const v of [dx,dy,gap]) row.insertCell().textContent = (Math.abs(v)<.005 ? 0 : v).toFixed(2);
+    row.insertCell().textContent = percent.toFixed(2)+"%";
+  }
+  redraw();
+}
+function reset() {
+  points=[[],[]];
+  names=[];
+  historySides=[];
+  update();
+}
+function mark(i,event) {
+  if (stills.includes(null)) return;
+  const side=points[i], n=count();
+  if (side.length>n) {
+    message("Match "+tag(n)+" on the other still first.");
+    return;
+  }
+  const r=canvases[i].getBoundingClientRect();
+  const p=unfit(stills[i].image,r.width,r.height,event.clientX-r.left,event.clientY-r.top);
+  if (!p) return message("Click inside the still.");
+  if (n===1 && Math.hypot(p.x-side[0].x,p.y-side[0].y)<1)
+    return message("Choose a second anchor farther from A.");
+  side.push(p);
+  historySides.push(i);
+  update();
+}
+fields.forEach((field,i)=>{
+  canvases[i].onclick = event => mark(i,event);
+  field.onchange = async () => {
+    const file = field.files[0];
+    if (!file) return;
+    field.value="";
+    const ticket=generation, request=++requests[i];
+    if (!["image/png","image/jpeg","image/webp"].includes(file.type))
+      return message("Choose a PNG, JPEG or WebP still.");
+    try {
+      // A frozen bitmap keeps animated formats stationary between redraws.
+      const image = await createImageBitmap(file);
+      if (ticket!==generation || request!==requests[i]) {
+        image.close();
+        return;
+      }
+      if (isDemo) stills=[null,null];
+      isDemo=false;
+      stills[i]?.image.close();
+      stills[i]={image,name:file.name};
+      reset();
+    } catch {
+      if (ticket===generation && request===requests[i]) message("Could not read that still. Try a PNG, JPEG or WebP.");
+    }
+  };
+});
+$("#undo").onclick = () => {
+  const side = historySides.pop();
+  if (side===undefined) return;
+  points[side].pop();
+  names.length = Math.max(points[0].length,points[1].length);
+  update();
+};
+$("#clear").onclick = reset;
+blend.oninput = () => {
+  $("output").value=blend.value+"%";
+  redraw();
+};
+marks.onchange = redraw;
+const observer = new ResizeObserver(redraw);
+canvases.forEach(canvas=>observer.observe(canvas));
+
+// Original cel portrait. The earring centers stay fixed in face space.
+// The second take changes the gaze and smile before the whole head tilts.
+function portrait(tilted) {
+  const image=document.createElement("canvas");
+  image.width=tilted ? 920 : 800;
+  image.height=800;
+  const c=image.getContext("2d");
+  c.scale(2,2);
+  c.fillStyle=tilted ? "#f6dfda" : "#dfece9";
+  c.fillRect(0,0,460,400);
+  const transform=tilted ? [.94,.16,-.16,.94,73,-20] : [1,0,0,1,0,0];
+  c.transform(...transform);
+  c.lineJoin=c.lineCap="round";
+  const ink="#302646", skin="#ffe2ce", shade="#efa99f", hair="#514270", light="#74639c";
+  function paint(path,fill,stroke=ink,width=2.6) {
+    const p=new Path2D(path);
+    if (fill) { c.fillStyle=fill; c.fill(p); }
+    if (stroke) { c.strokeStyle=stroke; c.lineWidth=width; c.stroke(p); }
+  }
+  function oval(x,y,w,h,color) {
+    c.fillStyle=color;
+    c.beginPath();
+    c.ellipse(x,y,w,h,0,0,Math.PI*2);
+    c.fill();
+  }
+  // Hair silhouette, neck and jacket
+  paint("M61 246 Q14 8 211 17 Q365 19 339 248 Q334 300 370 323 Q344 332 326 312 L329 333 Q196 379 69 330 L77 306 Q60 331 29 322 Q62 301 61 246",hair);
+  paint("M69 164 Q156 89 321 176 L309 318 Q204 362 96 318Z",ink);
+  paint("M164 269 L234 269 Q223 337 256 333 L195 390 L136 335 Q175 336 164 269",skin);
+  paint("M164 275 L233 275 L232 309 L166 328Z",shade,null);
+  paint("M-23 510 Q16 333 129 345 L148 314 L197 371 L257 315 L274 340 Q409 334 459 480Z","#424063");
+  paint("M83 344 L146 316 L193 375 L161 410Z M256 315 L320 344 L232 407 L206 375Z","#faf6ff");
+  paint("M175 386 L196 365 L220 386 L214 412 L187 412Z","#fb9c63");
+  // Jaw and ears
+  paint("M91 166 Q78 269 186 303 Q199 309 214 303 Q318 261 309 158 L286 84 L106 87Z",skin);
+  paint("M95 205 L95 118 L257 78 L299 127 L302 175 L268 137 L273 164 L221 125 L231 164 L186 116 Q179 160 124 154Z",shade,null);
+  const gazeX=tilted ? 9 : 0, gazeY=tilted ? -5 : 0;
+  for (const sign of [-1,1]) {
+    c.save();
+    c.translate(200,0);
+    c.scale(sign,1);
+    paint("M102 201 Q130 185 124 220 Q118 244 99 238",skin);
+    paint("M115 210 Q104 209 107 224",null,shade,4);
+    paint("M25 165 Q56 145 79 165 Q56 155 25 169",hair,hair,1);
+    oval(67,228,23,8,"#ffc1b0");
+    for(let j=0;j<3;j++) paint("M"+(53+8*j)+" 230 l4 -6",null,"#eb9c91",1.7);
+    paint("M23 201 Q32 168 82 185 Q86 219 51 218 Q28 216 23 201","#fffdf8",null);
+    const x=53+sign*gazeX, y=198+gazeY;
+    oval(x,y,17,20,ink);
+    oval(x,y+4,14,14,"#398f93");
+    oval(x,y,8,13,ink);
+    oval(x,y+12,9,4,"#86ded3");
+    oval(x-6*sign,y-6,5,5,"white");
+    oval(x+8*sign,y+5,2,2,"white");
+    paint("M22 201 Q31 166 78 178 L92 172 L85 184 L92 183 L78 194 Q51 167 22 201",ink,ink,1);
+    paint("M64 218 Q78 216 81 206",null,ink,1.5);
+    // Studs are landmarks A and B
+    paint("M108 226 l8 8 -8 8 -8 -8Z M108 246 l6 14 -6 14 -6 -14Z","#ffbc72");
+    oval(108,234,2,2,"white");
+    c.restore();
+  }
+  paint("M197 223 l-3 5 6 2",null,"#ca786c",2);
+  const mouth=tilted ? {x:228,y:247} : {x:223,y:258};
+  paint("M177 258 Q198 269 "+mouth.x+" "+mouth.y,null,"#803940",3);
+  paint("M196 270 l10 -1",null,"white",2);
+  // Swooping fringe, light and pins
+  paint("M72 219 Q33 58 162 25 Q245 5 296 57 Q353 116 324 215 L297 183 L299 237 Q262 184 266 119 Q244 110 226 81 Q228 122 256 148 Q216 138 188 100 Q181 134 123 162 L147 124 Q108 148 97 218 L89 178Z",hair);
+  paint("M75 139 Q124 18 227 42 Q183 54 147 88 L144 77 L114 110 L115 96Z M234 43 Q303 51 319 132 L293 96 L293 110 Q275 69 234 43",light,null);
+  paint("M90 107 L111 81 M119 77 L139 63 M289 89 L296 101",null,"#c1ade5",4);
+  paint("M280 139 l29 -17 M283 151 l30 -16",null,"#ffbf79",5);
+  const locations=[{x:92,y:234},{x:308,y:234},{x:147+gazeX,y:198+gazeY},mouth];
+  return {image,name:tilted ? "Demo · Shifted gaze" : "Demo · Rest pose",
+          locations:locations.map(p=>project(transform,p)).map(p=>({x:p.x*2,y:p.y*2}))};
+}
+function loadDemo() {
+  generation++;
+  stills?.forEach(s=>s?.image.close?.());
+  isDemo=true;
+  stills=[portrait(false),portrait(true)];
+  points=stills.map(s=>s.locations);
+  names=["","","Iris center","Lip corner"];
+  historySides=[0,1,0,1,0,1,0,1];
+  blend.value=50;
+  marks.checked=true;
+  blend.oninput();
+  update();
+}
+$("#demo").onclick=loadDemo;
+loadDemo();
+</script>
+</html>

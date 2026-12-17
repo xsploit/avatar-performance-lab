@@ -10,6 +10,14 @@ This is the working method behind Hikari and Riko. The book follows the drawings
 
 **[Download the release](https://github.com/xsploit/avatar-performance-lab/releases/latest)** · [Offline guide](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/field-guide.html) · [Installable skill](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/inochi-25d-rigging.zip) · [Editable Pip example](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/Pip-editable.zip)
 
+## Moving a drawn character into 3D
+
+The companion [Anime Avatar Transfer skill](skills/anime-avatar-transfer/SKILL.md) follows a performance from the original controls to a VRM and its animation. [Build the actor](skills/anime-avatar-transfer/references/actor.md), [probe the motion](skills/anime-avatar-transfer/references/performance.md) or read [the Hikari and Riko experiments](skills/anime-avatar-transfer/references/cases.md). The original rigging skill stays independent.
+
+Open the [research library](skills/anime-avatar-transfer/references/catalog.html) from a local download to search the references and rig records. The [pose comparison](skills/anime-avatar-transfer/references/compare.html) aligns pairs of local stills. Both tools run offline. For a web preview read the [annotated source list](skills/anime-avatar-transfer/references/research.md) and [video notebook](skills/inochi-25d-rigging/references/watch.md).
+
+Copy `skills/anime-avatar-transfer` into your skills directory. To exercise it in this checkout, run `node skills/anime-avatar-transfer/scripts/probe.mjs --demo`. To update the library, add inline HTTPS links to the Markdown source list, run `python tools/build_catalog.py`, then `python tests/check_transfer.py`. Use Python 3.10+ and Node 18+. The historical control records are a static snapshot. Run `python tools/package_transfer.py` to build the installable zip.
+
 ## The floating hair problem
 
 Turn a head to the right. If the pupil dives under the fringe while the bow hangs still, the hair and the eye are following different surfaces. In the Neuro study, a turn with no inverted triangles still hid over a quarter of the iris. The revised projection kept about 92% visible in the same tilted pose.

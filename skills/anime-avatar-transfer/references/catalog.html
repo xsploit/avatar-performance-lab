@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Avatar Performance Lab · Research library</title>
+<style>
+:root{color-scheme:light;--ink:#24243e;--plum:#5037da;--edge:#d7d7e8;--muted:#5b617c;--paper:#f8f8fc}
+*{box-sizing:border-box}
+body{background:var(--paper);margin:0 auto;color:var(--ink);font:16px/1.54 system-ui,sans-serif;padding:0 clamp(16px,5vw,68px) 4em;max-width:1420px}
+header,.mark,.actions,nav,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:25px 0 20px;border-bottom:1px solid var(--edge);font-size:.88em}
+.mark{font-weight:700}.icon,.icon:after{display:block;width:20px;height:20px;border:2px solid var(--plum);border-radius:5px;transform:rotate(-14deg)}
+.icon:after{content:"";transform:translate(5px,4px);background:#674aed35;box-sizing:border-box}
+h1{font:normal clamp(40px,6vw,74px)/1.08 Georgia,serif;letter-spacing:-.05em;margin:36px 0 12px}
+p{max-width:82ch;margin:0 0 18px}p,small,.meta{color:var(--muted)}
+a{color:var(--plum);text-underline-offset:3px}button,input,select{border:1px solid #c7c8e1;background:white;font:inherit;color:inherit;padding:10px 13px;border-radius:8px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--plum)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button span{opacity:.77;font-weight:400;margin-left:7px}
+nav{gap:6px;margin:22px 0 14px;font-weight:600;font-size:.95em}
+.tools{gap:8px}.tools input{flex:1 1 240px}.tools select{flex:0 1 230px}
+.row{justify-content:space-between;margin:13px 0;font-size:.87em}
+.meta{font-size:.8em;overflow-wrap:anywhere}
+details{margin:10px 0 18px;font-size:.9em;color:var(--muted)}
+details p{margin:8px 0}summary{cursor:pointer;color:var(--plum)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:13px}
+article{min-width:0;background:white;border-radius:14px;border:1px solid var(--edge);padding:21px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+article p{font-size:.925em;margin:0;flex:1}h2{font-size:1.14em;line-height:1.32;letter-spacing:-.02em;margin:0}
+h2 a{color:var(--ink);text-decoration:none}h2 a:hover{text-decoration:underline;color:var(--plum)}
+article .row{margin:0;gap:7px}article a:after{content:" ↗";color:var(--plum)}
+b{background:#efecff;padding:3px 8px;border-radius:5px;color:#4831ad;font-size:.89em;font-weight:650}
+.warn{color:#913d21;background:#fff0e1}#more{margin:22px auto}#more:not([hidden]){display:block}
+@media(max-width:630px){header{padding-top:15px}h1{margin-top:23px}.tools input{flex-basis:100%}.tools select{flex:1 1 42%}button{font-size:.9em}article{padding:15px}nav button{flex:1 1 auto}.tools button{width:100%}}
+</style>
+<header><div class="mark"><i class="icon"></i>Avatar Performance Lab</div><div class="actions"><a id="compare" href="compare.html">Compare poses</a></div></header>
+<main>
+<h1>Research library</h1>
+<p>Find a head turn, inspect a blink or follow a control from the original performance to its 3D result. All notes are local. Links open the original sources.</p>
+<nav aria-label="Collection"><button id="resources" aria-pressed="true">Sources <span></span></button><button id="rig" aria-pressed="false">Rig records <span></span></button></nav>
+<div class="tools"><input type="search" id="q" aria-label="Search this collection" placeholder="Search titles, notes or links"><select id="topic" aria-label="Topic"></select><select id="type" aria-label="Evidence"></select><button id="clear">Clear</button></div>
+<div class="row"><strong id="count" role="status"></strong><span id="origin"></span></div>
+<details><summary>How to read these records</summary>
+<p>Sample means selected frames or sections were studied. Creator means a reported method. A guide, reference or lead suggests something to inspect. A field note comes from project work. Performance and output refer to acting studies and finished cuts. Timestamped links are separate entries, so one video may appear more than once.</p>
+<p>Archive entries summarize Acting Atlas 07. Proposed routes describe work to try. Historical expression, mood, physics and speech settings belong to one character. Live emotes list up to six of the largest deltas in unlike units. Replay entries are a separate test on Performance 06. They measure changes in mapper outputs when a control is held at its first sample for 18,620 frames. Player-only effects may have other routes.</p>
+<p>Link check on 16 December 2026 used public pages, indexed documentation and video or post metadata. An accessible response does not verify a technique. Unresolved entries are retained for provenance.</p>
+</details>
+<div id="cards"></div><button id="more" hidden>Show more</button>
+<noscript>Enable JavaScript to search locally. The Markdown notes are also readable directly.</noscript>
+</main>
+<script src="catalog-data.js"></script>
+<script src="controls.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const unresolved = new Set(['https://www.youtube.com/shorts/D9R6GCygj7I','https://github.com/Inochi2D/mint']);
+const missing = url => unresolved.has(url) || url.startsWith('https://github.com/Ariakage/live2d-agent-kit');
+const make=(tag,value,cls='')=>{const el=document.createElement(tag);el.textContent=value;el.className=cls;return el};
+let bank,filtered,limit;
+function options(id,first,fields){
+  $(id).replaceChildren(new Option(first,''),...Array.from(new Set(fields)).sort().map(s=>new Option(s,s)));
+}
+function change(rig){
+  bank=rig?controls:sources;
+  $('resources').setAttribute('aria-pressed',String(!rig));
+  $('rig').setAttribute('aria-pressed',String(rig));
+  $('origin').textContent=rig?'Acting Atlas 07  /  Performance 06':'Checked 16 Dec 2026  ·  '+sources.filter(r=>missing(r.url)).length+' unresolved';
+  options('topic','All topics',bank.map(r=>r.topic));
+  options('type','All evidence',bank.map(r=>r.evidence));
+  if(!rig)$('type').add(new Option('Unresolved','missing'));
+  $('q').value='';search();
+}
+function search(){
+  const terms=$('q').value.toLowerCase().trim().split(/\s+/), t=$('type').value, k=$('topic').value;
+  filtered=bank.filter(r=>(!k||k===r.topic)&&(!t||(t==='missing'?missing(r.url):r.evidence===t))
+    && terms.every(term=>Object.values(r).join(' ').toLowerCase().includes(term)));
+  limit=0;$('cards').replaceChildren();draw();
+}
+function draw(){
+  const first=limit;limit=Math.min(limit+24,filtered.length);
+  for(const r of filtered.slice(first,limit)){
+    const card=make('article',''), top=make('div','','row'), name=make('h2','');
+    top.append(make('b',r.evidence),make('span',r.topic,'meta'));
+    if(r.url){
+      const link=make('a',r.title);link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';name.append(link);
+      if(missing(r.url))top.append(make('b','Unresolved','warn'));
+    }else name.textContent=r.title;
+    card.append(top,name,make('p',r.note),make('div',r.url?new URL(r.url).hostname.replace(/^www\./,'')+' · '+r.source:r.source,'meta'));
+    $('cards').append(card);
+  }
+  $('count').textContent=filtered.length?limit+' of '+filtered.length+' results':'No matches. Try fewer words or clear filters.';
+  $('more').hidden=limit===filtered.length;
+}
+$('more').onclick=draw;
+$('resources').onclick=()=>change(false);$('rig').onclick=()=>change(true);
+$('clear').onclick=()=>change(bank===controls);
+$('q').oninput=search;$('topic').onchange=search;$('type').onchange=search;
+$('resources').querySelector('span').textContent=sources.length;$('rig').querySelector('span').textContent=controls.length;
+change(false);
+</script>
+</html>
