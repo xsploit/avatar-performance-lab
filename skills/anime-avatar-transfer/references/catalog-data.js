@@ -160,6 +160,86 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/christofsalis/status/2133110248026386445",
+    "title": "Christof Salis · HumanOrbit Expression Studio",
+    "evidence": "Sample",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "The creator credits Astra with assistance. Watch the squint at 4 s, brow raise at 8 s and gaze control at 24 s. At 39–42 s he toggles between the portrait and the gray GNM v3 rig while holding a puckered mouth. The interface labels the portrait 3DGS.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/christofsalis/status/2133134131261259981",
+    "title": "Salis · second portrait",
+    "evidence": "Sample",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "Watch the brow and cheek change at a three-quarter view around 10–15 s. Follow the smile through the turn back to center. Test the same expression on multiple identities.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/christofsalis/status/2133286476389790157",
+    "title": "Salis · performance transfer and editing",
+    "evidence": "Sample",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "At 5 s check how eyelid closure, cheeks and nose move together. At 15–20 s the source stays on frame 812 while jaw, smile and camera angle change. This demonstrates editable playback. Capture latency and sustained live frame rate remain unmeasured.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/christofsalis/status/2133285671229911380",
+    "title": "Salis · fitting the base head",
+    "evidence": "Creator",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "Salis reports fitting an existing head to a synthetic portrait using his own trained facial landmark predictor. Reproduction would need a similar fitting step.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/christofsalis/status/2133230402492142065",
+    "title": "Salis · starting points",
+    "evidence": "Creator",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "He suggests fitting a parametric head such as GNM or FLAME to landmarks. Check the target eye shape and jaw silhouette before transferring human proportions to a drawing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/christofsalis/status/2133203514146898191",
+    "title": "Salis · lighting limitation",
+    "evidence": "Creator",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "At the time of the demo the author said the portrait could not be relit. Test lighting separately before using the technique in a moving scene.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://huggingface.co/google/gnm-v3",
+    "title": "Google · GNM v3",
+    "evidence": "Reference",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "Public parametric human head model. The model card documents what the weights provide. The creator's portrait fitting and appearance renderer are separate steps.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://shenhanqian.github.io/gaussian-avatars",
+    "title": "Qian et al. · GaussianAvatars",
+    "evidence": "Reference",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "Published approach that attaches small colored 3D elements to individual mesh triangles. Use it to study how surface detail follows a moving mesh. Salis has not confirmed an identical implementation.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/barkmeta/status/2133268645539106935",
+    "title": "Bark · paired facial animation",
+    "evidence": "Sample",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "Watch the gaze and blink around 18.5–19.5 s. Paired footage alone leaves the source rig, rendering method and direction of transfer unresolved.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/sshadmand/status/2133321548467732483",
+    "title": "Sean Shadmand · question about motion transfer",
+    "evidence": "Lead",
+    "topic": "Rigged portraits and Gaussian splatting",
+    "note": "Could a rig be driving a photo? Freeze the source, edit the jaw, turn the camera, then toggle mesh and final render at the same pose. This distinguishes editable controls from a synchronized video comparison.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/manaimovie/status/2133180966571258316",
     "title": "Mankyu · 24-second Live2D-style reel",
     "evidence": "Sample",

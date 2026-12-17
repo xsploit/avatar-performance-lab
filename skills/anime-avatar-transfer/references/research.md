@@ -27,6 +27,23 @@ The [searchable catalog](catalog.html) also includes every linked study from the
 | [0xCodder · scope](https://x.com/0xCodder/status/2132621625984266614) | Creator | This example starts with a 3D reference. Single-view reconstruction is a different problem. |
 | [hajimetwi3 · four views](https://x.com/hajimetwi3/status/2131734608668700809) | Creator | Make a turnaround and check identity across generated views before modeling. |
 
+## Rigged portraits and Gaussian splatting
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Christof Salis · HumanOrbit Expression Studio](https://x.com/christofsalis/status/2133110248026386445) | Sample | The creator credits Astra with assistance. Watch the squint at 4 s, brow raise at 8 s and gaze control at 24 s. At 39–42 s he toggles between the portrait and the gray GNM v3 rig while holding a puckered mouth. The interface labels the portrait 3DGS. |
+| [Salis · second portrait](https://x.com/christofsalis/status/2133134131261259981) | Sample | Watch the brow and cheek change at a three-quarter view around 10–15 s. Follow the smile through the turn back to center. Test the same expression on multiple identities. |
+| [Salis · performance transfer and editing](https://x.com/christofsalis/status/2133286476389790157) | Sample | At 5 s check how eyelid closure, cheeks and nose move together. At 15–20 s the source stays on frame 812 while jaw, smile and camera angle change. This demonstrates editable playback. Capture latency and sustained live frame rate remain unmeasured. |
+| [Salis · fitting the base head](https://x.com/christofsalis/status/2133285671229911380) | Creator | Salis reports fitting an existing head to a synthetic portrait using his own trained facial landmark predictor. Reproduction would need a similar fitting step. |
+| [Salis · starting points](https://x.com/christofsalis/status/2133230402492142065) | Creator | He suggests fitting a parametric head such as GNM or FLAME to landmarks. Check the target eye shape and jaw silhouette before transferring human proportions to a drawing. |
+| [Salis · lighting limitation](https://x.com/christofsalis/status/2133203514146898191) | Creator | At the time of the demo the author said the portrait could not be relit. Test lighting separately before using the technique in a moving scene. |
+| [Google · GNM v3](https://huggingface.co/google/gnm-v3) | Reference | Public parametric human head model. The model card documents what the weights provide. The creator's portrait fitting and appearance renderer are separate steps. |
+| [Qian et al. · GaussianAvatars](https://shenhanqian.github.io/gaussian-avatars) | Reference | Published approach that attaches small colored 3D elements to individual mesh triangles. Use it to study how surface detail follows a moving mesh. Salis has not confirmed an identical implementation. |
+| [Bark · paired facial animation](https://x.com/barkmeta/status/2133268645539106935) | Sample | Watch the gaze and blink around 18.5–19.5 s. Paired footage alone leaves the source rig, rendering method and direction of transfer unresolved. |
+| [Sean Shadmand · question about motion transfer](https://x.com/sshadmand/status/2133321548467732483) | Lead | Could a rig be driving a photo? Freeze the source, edit the jaw, turn the camera, then toggle mesh and final render at the same pose. This distinguishes editable controls from a synchronized video comparison. |
+
+For an illustrated actor, start with the existing head and a short recorded blink, smile and surprised reaction. Pose the mesh from the original controls. Compare the mesh and the detail layer at the same frame from the front and both three-quarter views. Track lid margins, iris occlusion, cheek lift and hairline slip. Keep the 3D body and evaluate any custom face renderer separately from standard VRM playback.
+
 ## Performance and illustration
 
 | Source | Evidence | What to look for |
