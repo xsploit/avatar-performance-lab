@@ -1104,6 +1104,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://www.tripo3d.ai/product-doc/studio/ai-3d-models/h-series-hd-model",
+    "title": "Tripo · H Series",
+    "evidence": "Reference",
+    "topic": "Choosing a Tripo experiment",
+    "note": "H3.5 creates triangles. A dense sculpt can serve as the visual reference for a lighter deforming mesh.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/ai-3d-models/p-series-smart-mesh",
+    "title": "Tripo · P Series",
+    "evidence": "Reference",
+    "topic": "Choosing a Tripo experiment",
+    "note": "Compare quad flow near eyelids, mouth corners and shoulders at the same pose. Count the faces on the result.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/module-post-processing/segmentation",
+    "title": "Tripo · segmentation",
+    "evidence": "Reference",
+    "topic": "Choosing a Tripo experiment",
+    "note": "Compare generating parts up front with segmenting a finished model. Inspect the surface underneath each removable piece.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/getting-started/pricing-credits",
+    "title": "Tripo · Studio credits",
+    "evidence": "Reference",
+    "topic": "Choosing a Tripo experiment",
+    "note": "Price one mesh separately from the complete avatar. Review the cost of each follow-up job.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/mdj128/facial-animation",
+    "title": "Facial Animation · Blender and Unity",
+    "evidence": "Project",
+    "topic": "Choosing a Tripo experiment",
+    "note": "An alternative for testing a prepared speaking head before manually attaching it to a rigged body. Inspect mouth depth and dental placement before judging lip sync.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/iskunzhenbai/status/2133450247531794681",
     "title": "Isk真白 · Charakuru overview",
     "evidence": "Lead",
@@ -1220,7 +1260,7 @@ const sources = [
     "title": "Tripo · game character workflow",
     "evidence": "Guide",
     "topic": "Production tools and case studies",
-    "note": "Compare topology, materials and editable export separately. Record actual settings and credits.",
+    "note": "Steps 3–5 compare head meshes and repair a bow locally. Steps 6–10 cover UVs, materials, automatic rigging and motion tests. Check whether another view reveals a defect after a texture repair.",
     "source": "research.md"
   },
   {

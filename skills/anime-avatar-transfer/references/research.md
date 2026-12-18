@@ -192,6 +192,35 @@ For an illustrated actor, start with the existing head and a short recorded blin
 | [shmopixbzn · pipeline](https://x.com/shmopixbzn/status/2132583075552878937) | Creator | Identify the generation, conversion and display stages separately. |
 | [shmopixbzn · surface detail](https://x.com/shmopixbzn/status/2132583234688909417) | Creator | Baked fur illustrates why a texture cannot prove strand dynamics. |
 
+## Choosing a Tripo experiment
+
+**Two ways to build the same actor.** Tripo’s game character tutorial and Charakuru both generate the head and body separately. This gives the face its own detail budget. In Tripo’s tutorial the artist compares several P2 heads, repairs just the bow with Edit Mesh, assembles the parts outside Studio and brings them back for automatic body rigging. Charakuru guides the artist through reference checks, mesh approval, fitting and a VRM export with facial expressions and eye controls.
+
+**How to compare them.** Save each first export before touching up the face. Use the same lens and the same recorded blink, glance and spoken line. Check which controls actually move the eyes. In the [Hikari playback study](cases.md), the first minute carried gaze through expression tracks even though the model had weighted eye bones. Test automatic camera gaze separately so it cannot mask a missed glance.
+
+What do you want to find out about the character? Use the approved drawing as the identity reference. When possible, reserve an independent three-quarter view and a short performance for evaluation. If the drawing is the only available reference, label the generated views as inferred.
+
+| Question | Route to try | What could fool you |
+| --- | --- | --- |
+| Do the proportions read in 3D? | Start from a description or a single full-body image. Inspect the bare mesh from behind. | A convincing front can hide an invented hairstyle or an unfinished costume. |
+| Do extra views help? | Supply two to four matching views. If starting from one picture, review the generated sides and back before requesting geometry. | A model may faithfully reproduce inconsistent reference sheets. |
+| Is the face actually sculpted? | Compare a high-detail H3.5 head against a P2 head using the same references, scale, lens and flat material. | A projected nose or mouth may look convincing until the color is disabled. |
+| Can it act? | Test a full-body P2 mesh with a motion clip, or use Charakuru’s separate head and body approach below for a VRM. | A humanoid skeleton can pass a walk test even if the eyes and mouth barely move. |
+| Can we preserve an approved performance? | Try a new hairpiece or costume on a copy of the existing rig. Check attachment points, weights and collisions in Blender. | A replacement mesh does not automatically inherit the old vertex order or expression bindings. |
+| Is an existing asset salvageable? | Import a copy, isolate parts, repair hidden surfaces, simplify or retexture only where needed, then recheck the export. | A texture upgrade cannot repair a broken silhouette. Segmentation can expose holes. |
+
+**Compare costs at the same stage.** In the December 2026 Studio price table, H3.5 costs 30 base credits per generation and P2 costs 100. A pair of P2 meshes therefore starts at 200 for geometry alone. Image creation, UVs, materials, rigging and retries can change the total. Studio MCP shares Studio credits. Its documentation excludes web trials and free retries. Check current pricing and usage before budgeting a run.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Tripo · H Series](https://www.tripo3d.ai/product-doc/studio/ai-3d-models/h-series-hd-model) | Reference | H3.5 creates triangles. A dense sculpt can serve as the visual reference for a lighter deforming mesh. |
+| [Tripo · P Series](https://www.tripo3d.ai/product-doc/studio/ai-3d-models/p-series-smart-mesh) | Reference | Compare quad flow near eyelids, mouth corners and shoulders at the same pose. Count the faces on the result. |
+| [Tripo · segmentation](https://www.tripo3d.ai/product-doc/studio/module-post-processing/segmentation) | Reference | Compare generating parts up front with segmenting a finished model. Inspect the surface underneath each removable piece. |
+| [Tripo · Studio credits](https://www.tripo3d.ai/product-doc/studio/getting-started/pricing-credits) | Reference | Price one mesh separately from the complete avatar. Review the cost of each follow-up job. |
+| [Facial Animation · Blender and Unity](https://github.com/mdj128/facial-animation) | Project | An alternative for testing a prepared speaking head before manually attaching it to a rigged body. Inspect mouth depth and dental placement before judging lip sync. |
+
+Search the [library](catalog.html) for “Tripo” to find the separate multiview, rigging and Studio MCP references.
+
 ## Charakuru 2.0 and camera gaze
 
 Can an exported character track the camera without overriding a recorded glance? Separate the generated mesh, the controls stored in the VRM and the application choosing a target. Compare the [Hikari playback measurements](cases.md) before adding another eye controller.
@@ -207,6 +236,8 @@ Can an exported character track the camera without overriding a recorded glance?
 
 **What we inspected.** The release archive matched GitHub’s published SHA-256 digest `bfc440780d2ba1010171309bfbc43f7e2499c61e6bcd115a6d33e9c74cf9ba57`. This was a source inspection. We did not run a timed generation or evaluate a finished Charakuru avatar.
 
+- **Geometry and materials.** The release ZIP’s `public/production.mjs` sets one P2 candidate per part, head and body, each targeting 20,000 quad faces. It requests 4096-pixel textures for up to five groups covering hair, face, upper body, lower body and accessories. The groups are independent of spring assignments. In `scripts/tripo-project.mjs`, a smaller texture can trigger a warning and still pass. Inspect the exported maps.
+- **Revisions.** The tutorial allows a head or body retry before finishing. Later, `scripts/requests/remake.mjs` supports restarting a copy at several stages, including rigging or expressions. Keep the approved branch for comparison.
 - **Rig.** In the release ZIP, `scripts/expression-gaze.py` assigns the selected iris, pupil and glint geometry to the eye bones. Lids stay independent. Default travel is roughly 12° outward, 8° inward and 8° vertically. Refit these limits to the visible opening on your character.
 - **Viewer.** In `public/app/three/stage.mjs` the active camera supplies the gaze target. The animation preview in `public/preview-avatar.mjs` disables automatic targeting and creates a rotation proxy for the clip. An exported rig still needs a viewer or animation to decide where to look.
 - **Verification.** `scripts/verify-gaze.mjs` checks for weighted vertices and measures both bone rotations in four directions. A passing result can still leave a glint behind or a pupil visible through a closed lid. Inspect both eyes in motion.
@@ -223,7 +254,7 @@ Can an exported character track the camera without overriding a recorded glance?
 | [live2d-from-image](https://github.com/shino369/live2d-from-image) | Lead | Check whether output is editable and test closure and hair masks. |
 | [live2d-from-image demo](https://shino369.github.io/live2d-from-image/) | Lead | Compare the sample and a fresh input using the same head turn. |
 | [mvrks · image-to-live2d](https://github.com/mvrks-inc/image-to-live2d) | Lead | Trace the art, rig and runtime boundaries. |
-| [Tripo · game character workflow](https://www.tripo3d.ai/tutorials/mesh-game-character-p-2) | Guide | Compare topology, materials and editable export separately. Record actual settings and credits. |
+| [Tripo · game character workflow](https://www.tripo3d.ai/tutorials/mesh-game-character-p-2) | Guide | Steps 3–5 compare head meshes and repair a bow locally. Steps 6–10 cover UVs, materials, automatic rigging and motion tests. Check whether another view reveals a defect after a texture repair. |
 | [Sorceress · studio entry](https://sorceress.games/3d-studio) | Lead | Compare joint editing, rest pose and twist behavior. |
 | [Sorceress · historical client 1](https://sorceress.games/_next/static/chunks/2hm5m3a12axrq.js) | Lead | Versioned browser reference. Bundles can expire. See the studio entry for current behavior. |
 | [Sorceress · historical client 2](https://sorceress.games/_next/static/chunks/2kt8oewf37bme.js) | Lead | Historical joint editing reference only. No third-party code is bundled. |
