@@ -1104,6 +1104,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/iskunzhenbai/status/2133450247531794681",
+    "title": "Isk真白 · Charakuru overview",
+    "evidence": "Lead",
+    "topic": "Charakuru 2.0 and camera gaze",
+    "note": "The translated post describes a 90-minute build and camera gaze. Trace the timing to the release notes and the gaze behavior to the viewer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru",
+    "title": "Charakuru · project",
+    "evidence": "Project",
+    "topic": "Charakuru 2.0 and camera gaze",
+    "note": "Claude Code or Codex follows the authoring procedures. The user reviews intermediate results. Tripo Studio spends credits to generate the meshes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru/releases/tag/v2.0.0",
+    "title": "Nano · v2.0.0 release and download",
+    "evidence": "Creator",
+    "topic": "Charakuru 2.0 and camera gaze",
+    "note": "The author timed one full run at 1.5 hours. The earlier five-hour figure was an estimate. The notes give no comparative token counts.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru/blob/v2.0.0/docs/tutorial.md",
+    "title": "Charakuru · illustrated tutorial",
+    "evidence": "Guide",
+    "topic": "Charakuru 2.0 and camera gaze",
+    "note": "The agent prepares four views each of the head with hair and the T-posed body. Inspect both meshes separately, then check scale, shoulder motion, expressions and a recorded clip.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru/blob/v2.0.0/docs/vrm-expression-integration.md",
+    "title": "Charakuru · VRM expression mapping",
+    "evidence": "Reference",
+    "topic": "Charakuru 2.0 and camera gaze",
+    "note": "The guide maps 26 authored keys to 13 preset and 18 custom expressions. A compound emotion can reuse the same shapes as its components. Inspect overrides when blink, gaze or speech disappears.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru/blob/v2.0.0/LICENSE",
+    "title": "Charakuru · license for v2.0.0",
+    "evidence": "Reference",
+    "topic": "Charakuru 2.0 and camera gaze",
+    "note": "Nano describes the kit as source-available. Sections 2–4 cover usage and redistribution. Section 6 addresses outputs separately. Use the upstream download for the kit.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/xsploit/hikari-studio",
     "title": "Hikari Studio",
     "evidence": "Project",
@@ -1141,14 +1189,6 @@ const sources = [
     "evidence": "Guide",
     "topic": "Production tools and case studies",
     "note": "Compare signed turns and partial occlusions.",
-    "source": "research.md"
-  },
-  {
-    "url": "https://github.com/nanocle/Charakuru",
-    "title": "Charakuru",
-    "evidence": "Lead",
-    "topic": "Production tools and case studies",
-    "note": "Check export formats and eye movement in the target viewer.",
     "source": "research.md"
   },
   {

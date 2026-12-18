@@ -192,6 +192,25 @@ For an illustrated actor, start with the existing head and a short recorded blin
 | [shmopixbzn · pipeline](https://x.com/shmopixbzn/status/2132583075552878937) | Creator | Identify the generation, conversion and display stages separately. |
 | [shmopixbzn · surface detail](https://x.com/shmopixbzn/status/2132583234688909417) | Creator | Baked fur illustrates why a texture cannot prove strand dynamics. |
 
+## Charakuru 2.0 and camera gaze
+
+Can an exported character track the camera without overriding a recorded glance? Separate the generated mesh, the controls stored in the VRM and the application choosing a target. Compare the [Hikari playback measurements](cases.md) before adding another eye controller.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Isk真白 · Charakuru overview](https://x.com/iskunzhenbai/status/2133450247531794681) | Lead | The translated post describes a 90-minute build and camera gaze. Trace the timing to the release notes and the gaze behavior to the viewer. |
+| [Charakuru · project](https://github.com/nanocle/Charakuru) | Project | Claude Code or Codex follows the authoring procedures. The user reviews intermediate results. Tripo Studio spends credits to generate the meshes. |
+| [Nano · v2.0.0 release and download](https://github.com/nanocle/Charakuru/releases/tag/v2.0.0) | Creator | The author timed one full run at 1.5 hours. The earlier five-hour figure was an estimate. The notes give no comparative token counts. |
+| [Charakuru · illustrated tutorial](https://github.com/nanocle/Charakuru/blob/v2.0.0/docs/tutorial.md) | Guide | The agent prepares four views each of the head with hair and the T-posed body. Inspect both meshes separately, then check scale, shoulder motion, expressions and a recorded clip. |
+| [Charakuru · VRM expression mapping](https://github.com/nanocle/Charakuru/blob/v2.0.0/docs/vrm-expression-integration.md) | Reference | The guide maps 26 authored keys to 13 preset and 18 custom expressions. A compound emotion can reuse the same shapes as its components. Inspect overrides when blink, gaze or speech disappears. |
+| [Charakuru · license for v2.0.0](https://github.com/nanocle/Charakuru/blob/v2.0.0/LICENSE) | Reference | Nano describes the kit as source-available. Sections 2–4 cover usage and redistribution. Section 6 addresses outputs separately. Use the upstream download for the kit. |
+
+**What we inspected.** The release archive matched GitHub’s published SHA-256 digest `bfc440780d2ba1010171309bfbc43f7e2499c61e6bcd115a6d33e9c74cf9ba57`. This was a source inspection. We did not run a timed generation or evaluate a finished Charakuru avatar.
+
+- **Rig.** In the release ZIP, `scripts/expression-gaze.py` assigns the selected iris, pupil and glint geometry to the eye bones. Lids stay independent. Default travel is roughly 12° outward, 8° inward and 8° vertically. Refit these limits to the visible opening on your character.
+- **Viewer.** In `public/app/three/stage.mjs` the active camera supplies the gaze target. The animation preview in `public/preview-avatar.mjs` disables automatic targeting and creates a rotation proxy for the clip. An exported rig still needs a viewer or animation to decide where to look.
+- **Verification.** `scripts/verify-gaze.mjs` checks for weighted vertices and measures both bone rotations in four directions. A passing result can still leave a glint behind or a pupil visible through a closed lid. Inspect both eyes in motion.
+
 ## Production tools and case studies
 
 | Source | Evidence | What to look for |
@@ -201,7 +220,6 @@ For an illustrated actor, start with the existing head and a short recorded blin
 | [LangCore preview](https://langcore-live2d-studio.togetherconsider.workers.dev) | Lead | Check that the deployed preview corresponds to the source revision studied. |
 | [LangCore · splitting](https://github.com/Misakago/langcore-live2d-studio/blob/main/.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md) | Guide | Build parts with underpaint for motion. |
 | [LangCore · turning](https://github.com/Misakago/langcore-live2d-studio/blob/main/docs/FACE_TURN.md) | Guide | Compare signed turns and partial occlusions. |
-| [Charakuru](https://github.com/nanocle/Charakuru) | Lead | Check export formats and eye movement in the target viewer. |
 | [live2d-from-image](https://github.com/shino369/live2d-from-image) | Lead | Check whether output is editable and test closure and hair masks. |
 | [live2d-from-image demo](https://shino369.github.io/live2d-from-image/) | Lead | Compare the sample and a fresh input using the same head turn. |
 | [mvrks · image-to-live2d](https://github.com/mvrks-inc/image-to-live2d) | Lead | Trace the art, rig and runtime boundaries. |

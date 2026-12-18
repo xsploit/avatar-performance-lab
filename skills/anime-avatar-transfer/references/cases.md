@@ -31,6 +31,23 @@ Cel 08 had a smaller median in 50 frames. Cel 07 was closer in **861, 862, 863, 
 
 **Check the evaluated Blender curves.** A one-second test started at 14.20 s with 60 samples and one boundary key. Sum the weighted expression contributions per mesh and shape, clamp to the supported range and compare against the evaluated keys. All 557 tested shape values matched expectations at each of the 61 samples and 491 keys varied. This check covered the Blender import. The original runtime supplied additional lighting and effects.
 
+## Who controls the gaze?
+
+An actor can have eye bones while the performance moves the iris through shape keys. Check both routes before adding automatic eye contact. The [Charakuru review](research.md) shows how two viewers can assign different targets to the same rig.
+
+**Hikari Director 01.** On the Cel 09 face, each eye bone had full weight on 361 of the 722 iris vertices. We inspected the first minute of the Real Talk source animation and the Director export. Each had 3,601 samples including the end key at 60 seconds. Neither clip contained an eye-bone rotation track. In both clips, eight `EyeLook` and eight `GazeFine` expression tracks varied. Each mapped to a shape with nonzero position changes on 361 iris vertices. These checks establish which data is present. They do not measure screen-space eye contact or prove a double movement occurred.
+
+**Try this on your own actor.** Pick a glance away from camera, a hold and a blink. Keep the head pose, light and framing fixed. Record the same moment with the following settings.
+
+| Recorded gaze | Camera targeting | What to inspect |
+| --- | --- | --- |
+| Off | Off | Establish pupil centers relative to the eye corners. Keep blink and lid controls active. |
+| On | Off | Verify that the glance reaches the intended partner and the return happens on cue. |
+| Off | On | Move the target and check the iris, glint, lid intersection and convergence in both eyes. |
+| On | On | Look for a larger excursion, a canceled glance or an abrupt snap during the handoff. |
+
+If the last test loses the intended performance, let the recording direct gaze during dialogue and blend toward a camera target only on an explicit cue. Repeat in the delivery viewer. A player that ignores custom expressions may need a different export.
+
 ## Three different measurements
 
 **Historical inventory.** Atlas 07 covered 51,979 frames at 60 Hz, 227 beats including 118 Hikari speaking beats, and 22 moods. The source had 132 parameters across 142 scalar axes and 33 physics drivers. The [library](catalog.html) includes those axes and drivers, the 108 Atelier expression studies, 22 mood rows, 22 live emote summaries, nine speech cues and 49 pose measurements. A live emote and a mood are different records. The emote summaries pick up to six large deltas per emote. Different units make them unsuitable for ranking perceptual importance.
