@@ -1,5 +1,733 @@
 const sources = [
   {
+    "url": "https://x.com/slot_asuna_ai/status/2133557607961133330",
+    "title": "Asuna · contour extraction",
+    "evidence": "Sample",
+    "topic": "Face shape through a turn",
+    "note": "In the eight-second turn, compare the source, the 50% foreground contour and the 8-bit mask. The prompt proposes fitting the existing mesh and downweighting inconsistent views. The clip demonstrates extraction. Final mesh accuracy remains open.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/slot_asuna_ai/status/2133552122608427289",
+    "title": "Asuna · first silhouette check",
+    "evidence": "Sample",
+    "topic": "Face shape through a turn",
+    "note": "Compare the bare head in matching before and after masks at fixed angles. Mark the pinched outline in a still, then replay the turn to catch a pop.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://people.inf.ethz.ch/pomarc/pubs/SinhaICCV05.pdf",
+    "title": "Silhouette constraints · ICCV 2005",
+    "evidence": "Reference",
+    "topic": "Face shape through a turn",
+    "note": "A silhouette constrains the exterior. Measure internal features such as the eyelid recess or lip seam with separate landmarks and side views.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/LidaMidorin/status/2133550404466020353",
+    "title": "Lida · head-relative corrections",
+    "evidence": "Sample",
+    "topic": "Face shape through a turn",
+    "note": "Check both signs at 30°, 45°, 60° and 90°. Inspect lash and lid changes with the hair hidden. The example also adjusts the chin for elevation. Its 1.05 mm offset belongs to that head.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeStudio",
+    "title": "Lida · Studio",
+    "evidence": "Project",
+    "topic": "Face shape through a turn",
+    "note": "Find the camera and head transforms before reproducing a correction in a new viewer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida",
+    "title": "Lida · workflow collection",
+    "evidence": "Guide",
+    "topic": "Face shape through a turn",
+    "note": "Check the source basis and the exported viewer before porting a driver.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/eye-modeling.md",
+    "title": "Lida · eye geometry",
+    "evidence": "Guide",
+    "topic": "Face shape through a turn",
+    "note": "Track the far canthus, lid margin and iris exposure separately through a turn.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/mouth-shapes.md",
+    "title": "Lida · mouth shapes",
+    "evidence": "Guide",
+    "topic": "Face shape through a turn",
+    "note": "Keep a profile view beside the front view while changing lip depth.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/expression-adjustment.md",
+    "title": "Lida · expression adjustment",
+    "evidence": "Guide",
+    "topic": "Face shape through a turn",
+    "note": "Test a blink while crossing between neighboring correction angles.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/automated-checks.md",
+    "title": "Lida · automation",
+    "evidence": "Guide",
+    "topic": "Face shape through a turn",
+    "note": "Save the failure frame and its two neighbors beside the check result.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ignattoo/status/2133351104792416732",
+    "title": "Ignat · shape versus texture",
+    "evidence": "Sample",
+    "topic": "Face shape through a turn",
+    "note": "Freeze a profile before projecting face color. Look for a real nose, lip and chin boundary in the untextured view.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ignattoo/status/2133351536549843444",
+    "title": "Ignat · setup",
+    "evidence": "Creator",
+    "topic": "Face shape through a turn",
+    "note": "Five reference renders, height measurements, landmarks, depth and face projection were reported. Keep one more camera as a blind check.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ruutaq/status/2133528608690086153",
+    "title": "Ruutaq · passes 27 and 97",
+    "evidence": "Creator",
+    "topic": "Face shape through a turn",
+    "note": "Compare the same landmark at the same angle in both passes. The author reports 420 revisions. Save a checkpoint when an observable fault disappears.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/dycwjb5992363/status/2133472721027916073",
+    "title": "TY · Blender demonstration",
+    "evidence": "Lead",
+    "topic": "Face shape through a turn",
+    "note": "Check how the far eye and jaw share the contour in a turned pose.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ycwdjb599-hub/anime-character-studio/blob/main/skills/anime-character-studio/references/quality.md",
+    "title": "TY · quality checks",
+    "evidence": "Guide",
+    "topic": "Face shape through a turn",
+    "note": "Write one failing view and one view to protect before editing the mesh.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ycwdjb599-hub/anime-character-studio",
+    "title": "TY · Anime Character Studio",
+    "evidence": "Project",
+    "topic": "Face shape through a turn",
+    "note": "Use the view checklist to audit a new character rather than copying face-specific corrections.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://trimesh.org/section.html",
+    "title": "Trimesh · plane sections",
+    "evidence": "Reference",
+    "topic": "Face shape through a turn",
+    "note": "Compare both meshes in the same rest coordinates. Preserve gaps where the skin is open. See the 66-section jaw study in the production records.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.open3d.org/docs/release/tutorial/geometry/distance_queries.html",
+    "title": "Open3D · surface distance queries",
+    "evidence": "Reference",
+    "topic": "Face shape through a turn",
+    "note": "With an independent 3D reference, check surface distances after registration. A second render of the same candidate cannot establish ground truth.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/dextune/status/2133426968519475562",
+    "title": "Dextune · split a drawing",
+    "evidence": "Creator",
+    "topic": "Painted parts, hair and movement",
+    "note": "The linked tool describes 38 RGBA parts. Inspect underpaint at cheek, neck and shoulder seams. Check mask order again after import.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Return7-T/nano-live2d-studio/blob/main/README.en.md",
+    "title": "NanoLive2D Studio · guide",
+    "evidence": "Guide",
+    "topic": "Painted parts, hair and movement",
+    "note": "Check the deliverable type and editable layers before planning a route from the PSD or runtime ZIP into your rig.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/eta1ia/status/2133532131313995939",
+    "title": "Eta1ia · HairDeck example",
+    "evidence": "Lead",
+    "topic": "Painted parts, hair and movement",
+    "note": "Try the side locks on a duplicate head. Preserve the painted fringe while testing clearance at temple, crown and collar.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://huggingface.co/hyz317/HairDeck",
+    "title": "HairDeck · model card",
+    "evidence": "Reference",
+    "topic": "Painted parts, hair and movement",
+    "note": "Inspect hair strips, colors and spring chains as separate outputs. Compare both sides of an asymmetric part.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/hyz317/HairDeck",
+    "title": "HairDeck · code",
+    "evidence": "Project",
+    "topic": "Painted parts, hair and movement",
+    "note": "The documented avatar route uses a supplied body and VRM 0.x. For a VRM 1.0 actor, verify the hair weights and secondary motion after transfer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/secondary-motion.md",
+    "title": "Lida · secondary motion",
+    "evidence": "Guide",
+    "topic": "Painted parts, hair and movement",
+    "note": "Hold the skull still and test the fringe. Repeat after enabling the destination spring solver.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ai_shacho_ceo/status/2133597146318565659",
+    "title": "Nagi · separate head and body sheets",
+    "evidence": "Creator",
+    "topic": "Painted parts, hair and movement",
+    "note": "Four views of the haired head and four of the outfit expose details hidden under the hair. Match the neck landmarks and scale when joining them in Blender.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ai_shacho_ceo/status/2133543658523935063",
+    "title": "Nagi · dance timing",
+    "evidence": "Sample",
+    "topic": "Painted parts, hair and movement",
+    "note": "Watch the mouth corner during the wink. Replay the phrase with a still camera to distinguish character motion from framing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/Stefan_3D_AI/status/2132073866931712415",
+    "title": "Stefan · game and art tool directory",
+    "evidence": "Lead",
+    "topic": "Tool-assisted production",
+    "note": "Start with one modeling or inspection task. The list mixes editors, integrations and collections with different dependencies.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/theo/status/2132728018254930356",
+    "title": "Theo · earlier discussion",
+    "evidence": "Lead",
+    "topic": "Tool-assisted production",
+    "note": "Archived link from the research discussion. No modeling claim here depends on its content.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ziwenxu_/status/2133468243016749331",
+    "title": "Ziwen Xu · modeling workflow",
+    "evidence": "Lead",
+    "topic": "Tool-assisted production",
+    "note": "Try the workflow on a rigid prop with known dimensions before adapting it to a moving character.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/duolahypercho/z-stack/blob/main/plugins/z-stack/skills/car/SKILL.md",
+    "title": "Z-stack · vehicle skill",
+    "evidence": "Guide",
+    "topic": "Tool-assisted production",
+    "note": "Plan aligned front, back and side views. Keep a three-quarter view for validation.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/duolahypercho/z-stack/blob/main/plugins/z-stack/skills/car/references/game-workshop.md",
+    "title": "Z-stack · game workshop",
+    "evidence": "Guide",
+    "topic": "Tool-assisted production",
+    "note": "Inspect inner surfaces and pivots separately. Freeze UVs before baking from the high detail master.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://developers.tripo3d.ai/en/docs/h35-model",
+    "title": "Tripo · H3.5",
+    "evidence": "Reference",
+    "topic": "Tool-assisted production",
+    "note": "The project prepared a multiview dry run. No output quality claim follows from a request template.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://developers.tripo3d.ai/en/pricing",
+    "title": "Tripo · API pricing",
+    "evidence": "Reference",
+    "topic": "Tool-assisted production",
+    "note": "Confirm the relevant account, current quote and number of variants before running a paid batch.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/EL4CTEO/blender-skills/tree/164b01d081a3a45920402b527c0dddb4b02a3b14",
+    "title": "Blender Skills · tested revision",
+    "evidence": "Field note",
+    "topic": "Tool-assisted production",
+    "note": "Camera framing was exercised on the actor. Clothing, hair and shader exercises used separate sample meshes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/saturday06/VRM-Addon-for-Blender/releases/tag/v4.10.5",
+    "title": "VRM Add-on for Blender · 4.10.5",
+    "evidence": "Field note",
+    "topic": "Tool-assisted production",
+    "note": "The camera study used Blender 5.2. Compare the actual evaluated shape keys against weighted expression bindings.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CoplayDev/unity-mcp/releases/tag/v10.3.0",
+    "title": "Unity MCP · 10.3.0",
+    "evidence": "Field note",
+    "topic": "Tool-assisted production",
+    "note": "The bridge was exercised in an isolated Unity 6000.2.6f2 project. Recheck the rig in the actual target project.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/m4lkxx/status/2133447448286613669",
+    "title": "m4lka · 20 repositories",
+    "evidence": "Sample",
+    "topic": "Tools from the two 3D roundups",
+    "note": "The links resolved at review. The montage gives no accuracy benchmark. Trimesh was used for jaw sections.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/Y0urDumble/status/2133611052323541323",
+    "title": "Dumble · 17 repositories",
+    "evidence": "Sample",
+    "topic": "Tools from the two 3D roundups",
+    "note": "The links resolved at review. The footage alone does not identify the tool used for each shot.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ahujasid/mcp-for-blender",
+    "title": "mcp-for-blender · m4lka and Dumble",
+    "evidence": "Field note",
+    "topic": "Tools from the two 3D roundups",
+    "note": "The MCP for Blender 2.6.7 bridge was used for scene inspection. Keep a script that can repeat the check offline.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/FreeCAD/FreeCAD",
+    "title": "FreeCAD · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Mechanical drawings for set pieces.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/openscad/openscad",
+    "title": "openscad · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Parametric solids.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CadQuery/cadquery",
+    "title": "cadquery · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Model a mic mount in Python.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/elalish/manifold",
+    "title": "manifold · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Boolean operations on solids.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+    "title": "gaussian-splatting · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Capture a real location.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+    "title": "Hunyuan3D-2 · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Textured prop generation.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/microsoft/TRELLIS",
+    "title": "TRELLIS · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Image-based 3D drafts.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nerfstudio-project/nerfstudio",
+    "title": "nerfstudio · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Reconstruct scenes from photographs.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/VAST-AI-Research/TripoSR",
+    "title": "TripoSR · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Rough prop from a photo.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/mrdoob/three.js",
+    "title": "three.js · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Custom browser stage.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/playcanvas/supersplat",
+    "title": "supersplat · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Inspect a reconstructed set.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/google/model-viewer",
+    "title": "model-viewer · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Quick GLB previews.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nerfstudio-project/gsplat",
+    "title": "gsplat · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "GPU splat rendering.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/patriciogonzalezvivo/lygia",
+    "title": "lygia · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "WGSL material experiments.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/KlingAIResearch/LivePortrait",
+    "title": "LivePortrait · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Portrait animation reference.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/isl-org/Open3D",
+    "title": "Open3D · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Surface distances after alignment.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/cnr-isti-vclab/meshlab",
+    "title": "meshlab · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Inspect and clean meshes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/TencentARC/InstantMesh",
+    "title": "InstantMesh · m4lka",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Alternate views for prop drafts.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/mikedh/trimesh",
+    "title": "trimesh · m4lka",
+    "evidence": "Field note",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Cut matched horizontal sections of two unposed heads with the same world transform.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/chongdashu/unreal-mcp",
+    "title": "unreal-mcp · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Unreal scene controls.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/heygen-com/hyperframes",
+    "title": "hyperframes · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "HTML video graphics.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/remotion-dev/remotion",
+    "title": "remotion · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "React video graphics.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/FFmpeg/FFmpeg",
+    "title": "FFmpeg · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Encode and inspect takes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Doubiiu/ToonCrafter",
+    "title": "ToonCrafter · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Illustrated in-betweens.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/opentoonz/opentoonz",
+    "title": "opentoonz · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Draw and time 2D shots.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/dimforge/rapier",
+    "title": "rapier · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Rigid-body prop tests.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/BabylonJS/Babylon.js",
+    "title": "Babylon.js · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Browser 3D scenes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/DepthAnything/Depth-Anything-V2",
+    "title": "Depth-Anything-V2 · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Estimate depth from a still.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sparkjsdev/spark",
+    "title": "spark · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Display Gaussian splats.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/roboflow/supervision",
+    "title": "supervision · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Track detections in video.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/google-ai-edge/mediapipe",
+    "title": "mediapipe · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Face, hand and pose landmarks.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Coding-Solo/godot-mcp",
+    "title": "godot-mcp · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Godot editor controls.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/RodZill4/material-maker",
+    "title": "material-maker · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Surface materials for sets.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/hkchengrex/MMAudio",
+    "title": "MMAudio · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Generate sound against a shot.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ACE-Music/ACE-Step",
+    "title": "ACE-Step · Dumble",
+    "evidence": "Lead",
+    "topic": "Tools from the two 3D roundups",
+    "note": "Music experiments.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+    "title": "Claude-Code-Game-Studios",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Separate the art brief, rig change and review. Give reviewers the protected pose.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "title": "awesome-gamedev-agent-skills",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Pick the skill for the actual editor. Start from a copy of the project.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/majidmanzarpour/threejs-game-skills",
+    "title": "threejs-game-skills",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Try a small browser scene for testing camera direction and timing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "title": "blender-skills",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Inspect the camera and freeze a pose before changing the sculpt. See the pinned revision for the tested scripts.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CoplayDev/unity-mcp",
+    "title": "unity-mcp",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Use an isolated project to inspect imported materials and animations.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/godotengine/godot",
+    "title": "godot",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Build a simple scene with one light and a known camera.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/phaserjs/phaser",
+    "title": "phaser",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Test timing for a sprite-based dialogue scene.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bevyengine/bevy",
+    "title": "bevy",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Compare a custom shader against a fixed unlit reference in Rust.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Comfy-Org/ComfyUI",
+    "title": "ComfyUI",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Keep the generation graph and inputs with a new set of painted plates.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/microsoft/TRELLIS.2",
+    "title": "TRELLIS.2",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Compare a rigid prop draft with a held-out view. Check the renderer and model terms separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/chr15m/jsfxr",
+    "title": "jsfxr",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Generate a temporary cue to test visual timing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/mapeditor/tiled",
+    "title": "tiled",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Plan 2D blocking around chairs and props.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/deepnight/ldtk",
+    "title": "ldtk",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Block scene entrances and character positions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Yuan-ManX/ai-game-devtools",
+    "title": "ai-game-devtools",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Look for a specific missing operation before adding another tool.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ellisonleao/magictools",
+    "title": "magictools",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Find alternate exporters and verify their current support.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/devanshutak25/3d-resources",
+    "title": "3d-resources",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Check each asset’s source and usage terms before including a prop.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Calinou/awesome-gamedev",
+    "title": "awesome-gamedev",
+    "evidence": "Lead",
+    "topic": "Editors and production tools from Stefan’s list",
+    "note": "Cross-check software options for a portable sample scene.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/4komaAI/status/2133018943942217925",
     "title": "4komaAI · versions 1, 3 and 5",
     "evidence": "Sample",

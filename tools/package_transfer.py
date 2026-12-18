@@ -7,7 +7,8 @@ NAME = "anime-avatar-transfer"
 BASE = ROOT / "skills" / NAME
 FILES = (
     "SKILL.md", "agents/openai.yaml",
-    "scripts/check_bindings.py", "scripts/probe.mjs",
+    "scripts/check_bindings.py", "scripts/probe.mjs", "scripts/outline.py",
+    "references/working-with-ai.md", "references/outline.md",
     "references/actor.md", "references/performance.md", "references/cases.md",
     "references/research.md", "references/catalog.html", "references/compare.html",
     "references/controls.js", "references/catalog-data.js",

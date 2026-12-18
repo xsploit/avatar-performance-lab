@@ -2,6 +2,132 @@
 
 The [searchable catalog](catalog.html) also includes every linked study from the earlier rigging chapters. The notes below separate observations from creator descriptions, suggestions and leads. Dates, availability and product behavior can change. A link records provenance, not a license to redistribute a model.
 
+## Face shape through a turn
+
+Start with the [matched jaw and camera studies](cases.md). Hold the pose and move the camera, then reverse the test. Protect a view the modeler has never used for fitting.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Asuna · contour extraction](https://x.com/slot_asuna_ai/status/2133557607961133330) | Sample | In the eight-second turn, compare the source, the 50% foreground contour and the 8-bit mask. The prompt proposes fitting the existing mesh and downweighting inconsistent views. The clip demonstrates extraction. Final mesh accuracy remains open. |
+| [Asuna · first silhouette check](https://x.com/slot_asuna_ai/status/2133552122608427289) | Sample | Compare the bare head in matching before and after masks at fixed angles. Mark the pinched outline in a still, then replay the turn to catch a pop. |
+| [Silhouette constraints · ICCV 2005](https://people.inf.ethz.ch/pomarc/pubs/SinhaICCV05.pdf) | Reference | A silhouette constrains the exterior. Measure internal features such as the eyelid recess or lip seam with separate landmarks and side views. |
+| [Lida · head-relative corrections](https://x.com/LidaMidorin/status/2133550404466020353) | Sample | Check both signs at 30°, 45°, 60° and 90°. Inspect lash and lid changes with the hair hidden. The example also adjusts the chin for elevation. Its 1.05 mm offset belongs to that head. |
+| [Lida · Studio](https://github.com/Lida-V/3DCharaMakeStudio) | Project | Find the camera and head transforms before reproducing a correction in a new viewer. |
+| [Lida · workflow collection](https://github.com/Lida-V/3DCharaMakeSkills-Lida) | Guide | Check the source basis and the exported viewer before porting a driver. |
+| [Lida · eye geometry](https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/eye-modeling.md) | Guide | Track the far canthus, lid margin and iris exposure separately through a turn. |
+| [Lida · mouth shapes](https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/mouth-shapes.md) | Guide | Keep a profile view beside the front view while changing lip depth. |
+| [Lida · expression adjustment](https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/expression-adjustment.md) | Guide | Test a blink while crossing between neighboring correction angles. |
+| [Lida · automation](https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/automated-checks.md) | Guide | Save the failure frame and its two neighbors beside the check result. |
+| [Ignat · shape versus texture](https://x.com/ignattoo/status/2133351104792416732) | Sample | Freeze a profile before projecting face color. Look for a real nose, lip and chin boundary in the untextured view. |
+| [Ignat · setup](https://x.com/ignattoo/status/2133351536549843444) | Creator | Five reference renders, height measurements, landmarks, depth and face projection were reported. Keep one more camera as a blind check. |
+| [Ruutaq · passes 27 and 97](https://x.com/ruutaq/status/2133528608690086153) | Creator | Compare the same landmark at the same angle in both passes. The author reports 420 revisions. Save a checkpoint when an observable fault disappears. |
+| [TY · Blender demonstration](https://x.com/dycwjb5992363/status/2133472721027916073) | Lead | Check how the far eye and jaw share the contour in a turned pose. |
+| [TY · quality checks](https://github.com/ycwdjb599-hub/anime-character-studio/blob/main/skills/anime-character-studio/references/quality.md) | Guide | Write one failing view and one view to protect before editing the mesh. |
+| [TY · Anime Character Studio](https://github.com/ycwdjb599-hub/anime-character-studio) | Project | Use the view checklist to audit a new character rather than copying face-specific corrections. |
+| [Trimesh · plane sections](https://trimesh.org/section.html) | Reference | Compare both meshes in the same rest coordinates. Preserve gaps where the skin is open. See the 66-section jaw study in the production records. |
+| [Open3D · surface distance queries](https://www.open3d.org/docs/release/tutorial/geometry/distance_queries.html) | Reference | With an independent 3D reference, check surface distances after registration. A second render of the same candidate cannot establish ground truth. |
+
+## Painted parts, hair and movement
+
+Use one turned blink to test the hair, cheek and lid together before making an entire cast.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Dextune · split a drawing](https://x.com/dextune/status/2133426968519475562) | Creator | The linked tool describes 38 RGBA parts. Inspect underpaint at cheek, neck and shoulder seams. Check mask order again after import. |
+| [NanoLive2D Studio · guide](https://github.com/Return7-T/nano-live2d-studio/blob/main/README.en.md) | Guide | Check the deliverable type and editable layers before planning a route from the PSD or runtime ZIP into your rig. |
+| [Eta1ia · HairDeck example](https://x.com/eta1ia/status/2133532131313995939) | Lead | Try the side locks on a duplicate head. Preserve the painted fringe while testing clearance at temple, crown and collar. |
+| [HairDeck · model card](https://huggingface.co/hyz317/HairDeck) | Reference | Inspect hair strips, colors and spring chains as separate outputs. Compare both sides of an asymmetric part. |
+| [HairDeck · code](https://github.com/hyz317/HairDeck) | Project | The documented avatar route uses a supplied body and VRM 0.x. For a VRM 1.0 actor, verify the hair weights and secondary motion after transfer. |
+| [Lida · secondary motion](https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/secondary-motion.md) | Guide | Hold the skull still and test the fringe. Repeat after enabling the destination spring solver. |
+| [Nagi · separate head and body sheets](https://x.com/ai_shacho_ceo/status/2133597146318565659) | Creator | Four views of the haired head and four of the outfit expose details hidden under the hair. Match the neck landmarks and scale when joining them in Blender. |
+| [Nagi · dance timing](https://x.com/ai_shacho_ceo/status/2133543658523935063) | Sample | Watch the mouth corner during the wink. Replay the phrase with a still camera to distinguish character motion from framing. |
+
+## Tool-assisted production
+
+These are starting points for an assistant working with an artist. Tool access, outputs and check results should be recorded separately.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Stefan · game and art tool directory](https://x.com/Stefan_3D_AI/status/2132073866931712415) | Lead | Start with one modeling or inspection task. The list mixes editors, integrations and collections with different dependencies. |
+| [Theo · earlier discussion](https://x.com/theo/status/2132728018254930356) | Lead | Archived link from the research discussion. No modeling claim here depends on its content. |
+| [Ziwen Xu · modeling workflow](https://x.com/ziwenxu_/status/2133468243016749331) | Lead | Try the workflow on a rigid prop with known dimensions before adapting it to a moving character. |
+| [Z-stack · vehicle skill](https://github.com/duolahypercho/z-stack/blob/main/plugins/z-stack/skills/car/SKILL.md) | Guide | Plan aligned front, back and side views. Keep a three-quarter view for validation. |
+| [Z-stack · game workshop](https://github.com/duolahypercho/z-stack/blob/main/plugins/z-stack/skills/car/references/game-workshop.md) | Guide | Inspect inner surfaces and pivots separately. Freeze UVs before baking from the high detail master. |
+| [Tripo · H3.5](https://developers.tripo3d.ai/en/docs/h35-model) | Reference | The project prepared a multiview dry run. No output quality claim follows from a request template. |
+| [Tripo · API pricing](https://developers.tripo3d.ai/en/pricing) | Reference | Confirm the relevant account, current quote and number of variants before running a paid batch. |
+| [Blender Skills · tested revision](https://github.com/EL4CTEO/blender-skills/tree/164b01d081a3a45920402b527c0dddb4b02a3b14) | Field note | Camera framing was exercised on the actor. Clothing, hair and shader exercises used separate sample meshes. |
+| [VRM Add-on for Blender · 4.10.5](https://github.com/saturday06/VRM-Addon-for-Blender/releases/tag/v4.10.5) | Field note | The camera study used Blender 5.2. Compare the actual evaluated shape keys against weighted expression bindings. |
+| [Unity MCP · 10.3.0](https://github.com/CoplayDev/unity-mcp/releases/tag/v10.3.0) | Field note | The bridge was exercised in an isolated Unity 6000.2.6f2 project. Recheck the rig in the actual target project. |
+
+## Tools from the two 3D roundups
+
+The two lists share the Blender bridge. The suggestions below describe possible uses. Only the entries marked as field notes describe local experiments.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [m4lka · 20 repositories](https://x.com/m4lkxx/status/2133447448286613669) | Sample | The links resolved at review. The montage gives no accuracy benchmark. Trimesh was used for jaw sections. |
+| [Dumble · 17 repositories](https://x.com/Y0urDumble/status/2133611052323541323) | Sample | The links resolved at review. The footage alone does not identify the tool used for each shot. |
+| [mcp-for-blender · m4lka and Dumble](https://github.com/ahujasid/mcp-for-blender) | Field note | The MCP for Blender 2.6.7 bridge was used for scene inspection. Keep a script that can repeat the check offline. |
+| [FreeCAD · m4lka](https://github.com/FreeCAD/FreeCAD) | Lead | Mechanical drawings for set pieces. |
+| [openscad · m4lka](https://github.com/openscad/openscad) | Lead | Parametric solids. |
+| [cadquery · m4lka](https://github.com/CadQuery/cadquery) | Lead | Model a mic mount in Python. |
+| [manifold · m4lka](https://github.com/elalish/manifold) | Lead | Boolean operations on solids. |
+| [gaussian-splatting · m4lka](https://github.com/graphdeco-inria/gaussian-splatting) | Lead | Capture a real location. |
+| [Hunyuan3D-2 · m4lka](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | Lead | Textured prop generation. |
+| [TRELLIS · m4lka](https://github.com/microsoft/TRELLIS) | Lead | Image-based 3D drafts. |
+| [nerfstudio · m4lka](https://github.com/nerfstudio-project/nerfstudio) | Lead | Reconstruct scenes from photographs. |
+| [TripoSR · m4lka](https://github.com/VAST-AI-Research/TripoSR) | Lead | Rough prop from a photo. |
+| [three.js · m4lka](https://github.com/mrdoob/three.js) | Lead | Custom browser stage. |
+| [supersplat · m4lka](https://github.com/playcanvas/supersplat) | Lead | Inspect a reconstructed set. |
+| [model-viewer · m4lka](https://github.com/google/model-viewer) | Lead | Quick GLB previews. |
+| [gsplat · m4lka](https://github.com/nerfstudio-project/gsplat) | Lead | GPU splat rendering. |
+| [lygia · m4lka](https://github.com/patriciogonzalezvivo/lygia) | Lead | WGSL material experiments. |
+| [LivePortrait · m4lka](https://github.com/KlingAIResearch/LivePortrait) | Lead | Portrait animation reference. |
+| [Open3D · m4lka](https://github.com/isl-org/Open3D) | Lead | Surface distances after alignment. |
+| [meshlab · m4lka](https://github.com/cnr-isti-vclab/meshlab) | Lead | Inspect and clean meshes. |
+| [InstantMesh · m4lka](https://github.com/TencentARC/InstantMesh) | Lead | Alternate views for prop drafts. |
+| [trimesh · m4lka](https://github.com/mikedh/trimesh) | Field note | Cut matched horizontal sections of two unposed heads with the same world transform. |
+| [unreal-mcp · Dumble](https://github.com/chongdashu/unreal-mcp) | Lead | Unreal scene controls. |
+| [hyperframes · Dumble](https://github.com/heygen-com/hyperframes) | Lead | HTML video graphics. |
+| [remotion · Dumble](https://github.com/remotion-dev/remotion) | Lead | React video graphics. |
+| [FFmpeg · Dumble](https://github.com/FFmpeg/FFmpeg) | Lead | Encode and inspect takes. |
+| [ToonCrafter · Dumble](https://github.com/Doubiiu/ToonCrafter) | Lead | Illustrated in-betweens. |
+| [opentoonz · Dumble](https://github.com/opentoonz/opentoonz) | Lead | Draw and time 2D shots. |
+| [rapier · Dumble](https://github.com/dimforge/rapier) | Lead | Rigid-body prop tests. |
+| [Babylon.js · Dumble](https://github.com/BabylonJS/Babylon.js) | Lead | Browser 3D scenes. |
+| [Depth-Anything-V2 · Dumble](https://github.com/DepthAnything/Depth-Anything-V2) | Lead | Estimate depth from a still. |
+| [spark · Dumble](https://github.com/sparkjsdev/spark) | Lead | Display Gaussian splats. |
+| [supervision · Dumble](https://github.com/roboflow/supervision) | Lead | Track detections in video. |
+| [mediapipe · Dumble](https://github.com/google-ai-edge/mediapipe) | Lead | Face, hand and pose landmarks. |
+| [godot-mcp · Dumble](https://github.com/Coding-Solo/godot-mcp) | Lead | Godot editor controls. |
+| [material-maker · Dumble](https://github.com/RodZill4/material-maker) | Lead | Surface materials for sets. |
+| [MMAudio · Dumble](https://github.com/hkchengrex/MMAudio) | Lead | Generate sound against a shot. |
+| [ACE-Step · Dumble](https://github.com/ACE-Music/ACE-Step) | Lead | Music experiments. |
+
+## Editors and production tools from Stefan’s list
+
+These are the remaining 17 projects from the 20-tool directory. Search the preceding lists for the Blender bridge, three.js and Godot MCP. The repository links resolved at review. These exercises are suggestions.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Lead | Separate the art brief, rig change and review. Give reviewers the protected pose. |
+| [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Lead | Pick the skill for the actual editor. Start from a copy of the project. |
+| [threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | Lead | Try a small browser scene for testing camera direction and timing. |
+| [blender-skills](https://github.com/EL4CTEO/blender-skills) | Lead | Inspect the camera and freeze a pose before changing the sculpt. See the pinned revision for the tested scripts. |
+| [unity-mcp](https://github.com/CoplayDev/unity-mcp) | Lead | Use an isolated project to inspect imported materials and animations. |
+| [godot](https://github.com/godotengine/godot) | Lead | Build a simple scene with one light and a known camera. |
+| [phaser](https://github.com/phaserjs/phaser) | Lead | Test timing for a sprite-based dialogue scene. |
+| [bevy](https://github.com/bevyengine/bevy) | Lead | Compare a custom shader against a fixed unlit reference in Rust. |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Lead | Keep the generation graph and inputs with a new set of painted plates. |
+| [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | Lead | Compare a rigid prop draft with a held-out view. Check the renderer and model terms separately. |
+| [jsfxr](https://github.com/chr15m/jsfxr) | Lead | Generate a temporary cue to test visual timing. |
+| [tiled](https://github.com/mapeditor/tiled) | Lead | Plan 2D blocking around chairs and props. |
+| [ldtk](https://github.com/deepnight/ldtk) | Lead | Block scene entrances and character positions. |
+| [ai-game-devtools](https://github.com/Yuan-ManX/ai-game-devtools) | Lead | Look for a specific missing operation before adding another tool. |
+| [magictools](https://github.com/ellisonleao/magictools) | Lead | Find alternate exporters and verify their current support. |
+| [3d-resources](https://github.com/devanshutak25/3d-resources) | Lead | Check each asset’s source and usage terms before including a prop. |
+| [awesome-gamedev](https://github.com/Calinou/awesome-gamedev) | Lead | Cross-check software options for a portable sample scene. |
+
 ## Matched poses and modeling iterations
 
 | Source | Evidence | What to look for |

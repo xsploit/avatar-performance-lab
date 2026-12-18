@@ -8,7 +8,20 @@ This is the working method behind Hikari and Riko. The book follows the drawings
 
 **[Open the illustrated field guide](skills/inochi-25d-rigging/references/field-guide.html)** after downloading the repository. It is a single offline HTML file. Scrub 68 stills across five studies. In a repository web viewer, read the Markdown chapters below or download the HTML and open it in your browser.
 
-**[Download the release](https://github.com/xsploit/avatar-performance-lab/releases/latest)** · [Offline guide](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/field-guide.html) · [Installable skill](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/inochi-25d-rigging.zip) · [Editable Pip example](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/Pip-editable.zip)
+**[Download the latest source and both skills](https://github.com/xsploit/avatar-performance-lab/archive/refs/heads/main.zip)** · [Packaged 2.5D release](https://github.com/xsploit/avatar-performance-lab/releases/latest) · [Offline guide](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/field-guide.html) · [Inochi2D skill](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/inochi-25d-rigging.zip) · [Editable Pip example](https://github.com/xsploit/avatar-performance-lab/releases/latest/download/Pip-editable.zip)
+
+## Start with your character
+
+**[Using Astra or another AI assistant](skills/anime-avatar-transfer/references/working-with-ai.md)** includes a copyable brief, three small experiments and a way to judge the result. You can follow the same steps by hand. No model subscription is needed for the examples.
+
+| What you have | First experiment | What to watch |
+| --- | --- | --- |
+| One drawing or layered art | [Prepare the plates](skills/inochi-25d-rigging/references/art.md) or [build Pip](skills/inochi-25d-rigging/references/first-rig.md) | Move the fringe and jaw. Is there finished art underneath? |
+| A Live2D Cubism or Inochi2D rig | [Check masks and parameter transfer](skills/inochi-25d-rigging/references/bridge.md) | Pause just before a turned blink closes. Does the iris leak through the lash? |
+| A VRM or Blender model | [Measure the silhouette](skills/anime-avatar-transfer/references/outline.md) and [compare the same pose](skills/anime-avatar-transfer/references/compare.html) | Keep a front view fixed while checking the far eye and lip at both profiles. |
+| A performance that lost its expression | [Follow the recorded movement](skills/anime-avatar-transfer/references/performance.md) | Mute one input and compare the final values, then the rendered pixels. |
+
+Read [the measured outcomes and failed attempts](skills/anime-avatar-transfer/references/cases.md) alongside the [annotated sources](skills/anime-avatar-transfer/references/research.md). The measurements are specific to the tested characters and shots.
 
 ## Moving a drawn character into 3D
 
@@ -16,7 +29,7 @@ The companion [Anime Avatar Transfer skill](skills/anime-avatar-transfer/SKILL.m
 
 Open the [research library](skills/anime-avatar-transfer/references/catalog.html) from a local download to search the references and rig records. The [pose comparison](skills/anime-avatar-transfer/references/compare.html) aligns pairs of local stills. Both tools run offline. For a web preview read the [annotated source list](skills/anime-avatar-transfer/references/research.md) and [video notebook](skills/inochi-25d-rigging/references/watch.md).
 
-Copy `skills/anime-avatar-transfer` into your skills directory. To exercise it in this checkout, run `node skills/anime-avatar-transfer/scripts/probe.mjs --demo`. To update the library, add inline HTTPS links to the Markdown source list, run `python tools/build_catalog.py`, then `python tests/check_transfer.py`. Use Python 3.10+ and Node 18+. The historical control records are a static snapshot. Run `python tools/package_transfer.py` to build the installable zip.
+Copy `skills/anime-avatar-transfer` into your skills directory. To exercise it in this checkout, run `node skills/anime-avatar-transfer/scripts/probe.mjs --demo`. To update the library, add inline HTTPS links to the Markdown source list, run `python tools/build_catalog.py`, then `python tests/check_transfer.py`. Use Python 3.10+, Node 18+ and Pillow for the PNG tests. The historical control records are a static snapshot. Run `python tools/package_transfer.py` to build the installable zip.
 
 ## The floating hair problem
 

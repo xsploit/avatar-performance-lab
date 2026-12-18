@@ -57,6 +57,7 @@ def check():
                 assert resolved.as_posix() in FILES, name
     print(f"{len(urls)} distinct links, {len(controls)} control records. Offline references OK.")
     for cmd in ([sys.executable, "tests/check_bindings_test.py"],
+                [sys.executable, "tests/test_outline.py"],
                 [sys.executable, "tests/check_compare.py"],
                 ["node", "--test", "tests/probe.test.mjs"]):
         subprocess.run(cmd, cwd=ROOT, check=True)
@@ -69,6 +70,8 @@ def check():
             a.extractall(folder)
         result = subprocess.check_output(["node", "scripts/probe.mjs", "--demo"], cwd=folder / NAME)
         assert [c["affectedFrames"] for c in json.loads(result)["controls"]] == [1, 0, 0]
+        report = subprocess.check_output([sys.executable, "scripts/outline.py", "--demo"], cwd=folder / NAME)
+        assert json.loads(report)["worse_frames"] == [3]
         print("Fresh package CLI and file list OK.")
 
 

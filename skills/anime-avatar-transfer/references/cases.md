@@ -15,6 +15,21 @@ Use [Rig records in the library](catalog.html) for the individual controls, driv
 | Seated 01 and After Hours | Chair, pelvis, hand and foot targets, shared audio and eyelines. | Seated drape and baked contacts are pose-specific. |
 | Podcast 03–08 | Original guest artwork, paired materials, shoulders, profiles and fitted depth. | Some corrections are authored for a small set of cameras, with remaining wig and silhouette complaints. |
 | Actor 09 Cel 03–06 and Hair 09 | Alternative with a proper 3D head, smoother tracking, illustrated details and measured shoulder corrections. | The 3D actor, Blender composite and portable VRM do not share every effect. |
+| Cel 07, Cel 08 and Director 01 | Two jaw shapes compared with the source puppet. Director retained the revised face and added controls. | Shape, expression playback and rendering each need their own check. |
+
+## Jaw shape and camera angle
+
+**Which jaw follows the source?** On the same 58 near-front frames of *Real Talk*, compare the Inochi2D jaw with Cel 07 and Cel 08. Each panel was 960 × 1080. At each horizontal offset from 20 to 60 pixels on both sides of the registered center, measure the absolute vertical gap to the original. This gives 82 samples per frame, 4,756 altogether. The pooled median fell from 2.206 to 0.864 pixels. The 90th percentile fell from 5.179 to 2.718 pixels.
+
+Cel 08 had a smaller median in 50 frames. Cel 07 was closer in **861, 862, 863, 877, 881, 882, 883 and 886**. Frame 865 was used for tuning. The three short groups of frames come from one take. They say little about profiles, different camera distances or a different character. See [the outline exercise](outline.md) to run the same calculation with your own measurements.
+
+**Where did the volume change?** Intersect the unposed face skin with 66 horizontal planes, 1 mm apart in the same coordinate system. At 7.5 mm above the lowest vertex the older and newer widths were 41.2 and 38.7 mm. At 40.5 mm they were 139.8 and 141.3 mm. A uniform scale would miss that reversal. Keep open sections open and inspect detached pieces before treating a width as a cheek measurement.
+
+**Did the approved face survive export?** The Director 01 asset labeled Cel 09 matched Cel 08 at all 2,623 face-skin positions, 3,942 triangles and 253 named position-delta arrays in the inspected primitive. It had 48 more shape targets. That check establishes continuity of this mesh. Compare actual expression weights and rendered frames separately.
+
+**Why two nominally symmetric cameras disagreed.** At frame 3473 the head was already turned. Cameras at −42° and +42° saw it at roughly −55.1° and +28.7° relative to the face. Pairing −42° with +68° put both views near 55°. In the 30-render study, compare closed lids at frame 3465, opening at 3468 and wide eyes at 3473. The far iris narrowed near 55°. At a side view the lip line almost disappeared and the fringe join stood out. Preserve the front, then test the far lid and lip depth before adding hair or adjusting light.
+
+**Check the evaluated Blender curves.** A one-second test started at 14.20 s with 60 samples and one boundary key. Sum the weighted expression contributions per mesh and shape, clamp to the supported range and compare against the evaluated keys. All 557 tested shape values matched expectations at each of the 61 samples and 491 keys varied. This check covered the Blender import. The original runtime supplied additional lighting and effects.
 
 ## Three different measurements
 

@@ -16,6 +16,8 @@ Preserve the approved drawing, performance and runtime. Establish which one the 
 
 ## Choose the relevant route
 
+- **Working with an AI assistant or starting from scratch** — [Astra and AI workflow](references/working-with-ai.md) gives a brief and exercises for a drawing, a puppet and a VRM. Select the smallest test for the requested output.
+- **Comparing two revisions to an approved outline** — [Measure a silhouette](references/outline.md) with masked PNGs or a table of sampled edges. Report regressions as well as the overall median.
 - **Art, modeling, rig or shading** — [Build the actor](references/actor.md). Includes multi-view authoring, original and generated parts, procedural heads, hybrid surface fitting, eye and mouth construction, hair roots, shoulders, clothes and seated IK. For a pure 2D build use the layered-art section. The optional sibling skill `inochi-25d-rigging` has the full Pip exercise and INP tools.
 - **Live controls, speech, expressiveness or stutter** — [Transfer the performance](references/performance.md). Trace the controller, physical response, mapper, animation export and viewer separately. Use the local scripts there only for supported inputs.
 - **Face drift or proportions** — open [Pose comparison](references/compare.html) locally. Load matched stills, mark two stable and widely separated anchors in the same order, then mark the features being judged. Check the residuals and the aligned overlay. Inspect depth and unaligned motion separately.
