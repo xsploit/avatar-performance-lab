@@ -17,6 +17,21 @@ from rig_probe import inspect_inp
 from fields import example
 
 
+def check_local_links(file, doc):
+    for target in re.findall(r"\]\(([^)]+)\)", doc):
+        if target.startswith("https://"):
+            continue
+        name, _, fragment = target.partition("#")
+        dest = file.parent / name if name else file
+        assert dest.is_file(), target
+        if fragment:
+            # The research index links to unique, plain Markdown headings.
+            titles = re.findall(r"^#{1,6} +(.+)$", dest.read_text(encoding="utf8"), re.M)
+            anchors = {re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-")
+                       for title in titles}
+            assert fragment in anchors, target
+
+
 def document(file):
     doc = file.read_text(encoding="utf8")
     assert (
@@ -26,9 +41,7 @@ def document(file):
         r"(?i)[a-z]:[\\/](?:users|documents)[\\/]|file://|AIza[\w-]{30}|sk-[\w-]{30}",
         doc,
     ), file
-    for target in re.findall(r"\]\(([^)]+)\)", doc):
-        if not target.startswith("https://"):
-            assert (file.parent / target).is_file(), target
+    check_local_links(file, doc)
     print(file.stem, len(doc.split()), "words")
 
 
@@ -159,9 +172,7 @@ def ship():
     for tag in list(guide.TITLES)[1:]:
         document(refs / (tag + ".md"))
     for fn in [root / "README.md", skill / "SKILL.md"]:
-        for target in re.findall(r"\]\(([^)]+)\)", fn.read_text(encoding="utf8")):
-            if not target.startswith("https://"):
-                assert (fn.parent / target).is_file(), target
+        check_local_links(fn, fn.read_text(encoding="utf8"))
     page = guide.make()
     assert (refs / "field-guide.html").read_text(encoding="utf8") == page
     assert page.count("data:image/webp;base64,") == 68 and "%%" not in page

@@ -1,8 +1,32 @@
 # Avatar Performance Lab
 
-**Make a character that can hold eye contact, turn, speak and carry a tiny wizard frog.**
+**A research library for artists and AI assistants exploring Live2D, Inochi2D and 3D characters in Blender and VRM.**
 
-This is the working method behind Hikari and Riko. The book follows the drawings, Blender shapes, Live2D and Inochi2D rigs, Studio controllers and the five-scene short *Pairing Mode*. You can start with your own VRM, a layered painting or the small robot included here.
+Why does a blink look right head-on and break on a turn? Why can the same performance feel alive in 2D and stiff in 3D? We collected measurements, failed experiments, creator demonstrations and open questions while making Hikari, Riko and the short *Pairing Mode*. The techniques and tools are independent experiments. Pick the ones that help answer your question, in any order.
+
+**[Research notes and original links](skills/anime-avatar-transfer/references/research.md)** · [Video notebook](skills/inochi-25d-rigging/references/watch.md) · [What we tested](skills/anime-avatar-transfer/references/cases.md) · [Try the tools](#start-with-your-character)
+
+## Where to start reading
+
+| Your question | Read first | Compare with |
+| --- | --- | --- |
+| Why does a 2D blink, mouth or shoulder break? | [Riko’s blink and speech](skills/inochi-25d-rigging/references/face.md) or [body deformation](skills/inochi-25d-rigging/references/body.md) | [Painted layers and masks](skills/inochi-25d-rigging/references/art.md) and [Cubism and Inochi2D controls](skills/inochi-25d-rigging/references/bridge.md) |
+| How far can I turn an illustrated head? | [Hybrid head experiments](skills/inochi-25d-rigging/references/hybrid.md) | [Measured turns and eye coverage](skills/inochi-25d-rigging/references/trace.md) |
+| Why does my 3D face look different? | [Hikari’s jaw and camera study](skills/anime-avatar-transfer/references/cases.md#jaw-shape-and-camera-angle) | [Other artists’ approaches](skills/anime-avatar-transfer/references/research.md#face-shape-through-a-turn) and [3D modeling notes](skills/anime-avatar-transfer/references/actor.md) |
+| Where did the acting go during transfer? | [Recorded controls and observed effects](skills/anime-avatar-transfer/references/cases.md#three-different-measurements) | [Motion, physics and export checks](skills/anime-avatar-transfer/references/performance.md) |
+| What can AI help me make or evaluate? | [Experiments with Astra and other assistants](skills/anime-avatar-transfer/references/working-with-ai.md) | [Art generation studies](skills/inochi-25d-rigging/references/generation.md) and [tools we tried](skills/inochi-25d-rigging/references/workshop.md) |
+
+## For Astra and other AI research assistants
+
+Start with the reader’s question. Read the relevant local study and its limitations. For a research request, follow the most relevant original links in the [annotated sources](skills/anime-avatar-transfer/references/research.md) and [video notebook](skills/inochi-25d-rigging/references/watch.md). Inspect the actual footage for a visual claim, the code for an implementation claim, or the current documentation for tool support.
+
+Distinguish **what we measured**, **what a creator reported**, **what you verified** and **what remains a hypothesis**. Cite the file, original URL and useful timestamp or revision. If a source is unavailable, say what you could check. A catalog entry alone does not establish that you watched a clip or reproduced a result.
+
+For example, Hikari’s revised jaw tracked the 2D outline more closely in 50 of 58 near-front frames. The [eight exceptions](skills/anime-avatar-transfer/references/cases.md#jaw-shape-and-camera-angle) matter. A reader asking about side views still needs profile evidence.
+
+**Example research prompt**
+
+> My character’s far eye narrows during a turn. Read the relevant 2D and 3D studies here and inspect the original demonstrations they cite. Which observations could distinguish a mask problem from a camera or mesh problem? Show where the evidence is weak and suggest one comparison I can run before editing the rig.
 
 ![Hikari turns to Bluetooth during the opening exchange](examples/studies/f4.webp)
 
