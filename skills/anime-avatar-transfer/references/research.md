@@ -200,6 +200,26 @@ For an illustrated actor, start with the existing head and a short recorded blin
 | [shmopixbzn · pipeline](https://x.com/shmopixbzn/status/2132583075552878937) | Creator | Identify the generation, conversion and display stages separately. |
 | [shmopixbzn · surface detail](https://x.com/shmopixbzn/status/2132583234688909417) | Creator | Baked fur illustrates why a texture cannot prove strand dynamics. |
 
+## VRoid arm shapes on an existing VRM
+
+When a face, costume and performance already work, try borrowing proportions before replacing the body. In one test, a VRoid export supplied the shape of the upper arms. The target kept its own mesh connectivity, textures, skeleton, weights and face controls. The experiment used two local exports and Blender. The Studio bridge below is an option for authoring more reference shapes.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [VRoid Studio MCP bridge](https://github.com/mcjo79/vroid-mcp) | Project documentation | This community bridge uses a BepInEx plugin in Studio. Check the tested editor version and try a duplicate project before batching edits. We did not run the plugin. |
+| [Bridge tool reference](https://github.com/mcjo79/vroid-mcp/blob/main/docs/REFERENCE.md) | Reference | Inspect the available controls on the open character. Export a neutral body and a single changed slider with identical mesh reduction and visibility settings. Compare the actual vertices and saved dimensions. |
+| [Pixiv · VRM export and editable projects](https://vroid.pixiv.help/hc/en-us/articles/15760756822297-I-want-to-learn-more-about-the-VRM-export-feature) | Reference | Retain the editable .vroid project when exporting. An exported VRM does not reopen as a native Studio character with its original authoring controls. |
+| [Pixiv · Using a VRM in Dress-up](https://vroid.pixiv.help/hc/en-us/articles/39513464329881-What-is-VRM) | Reference | Dress-up can take a VRM as an avatar for fitting outfits. Keep that operation separate from sculpting the underlying body. |
+| [VRoid Hub API and SDK](https://developer.vroid.com/en/api/) | Reference | The documented Hub interface covers avatar access. For local body modeling, check the editor or work from an export. |
+
+**Match arms in bone space.** Start with two straight horizontal T-poses. Locate the upper-arm and elbow pivots from the humanoid bindings and inverse bind matrices. Check handedness using the named bones. In this pair the left arm pointed along opposite X directions, and depth also needed reversing. Use the shoulder-to-elbow distance as one unit. Exclude sleeves, hair and torso intersections from the skin sections.
+
+**Fit the cross sections.** Cut triangles at 70 positions from 0.17 to 1.315 arm lengths. At each cut, record the upper, lower, front and back limits relative to the bone. Smooth the profiles, then blend the center offsets and radius ratios into the target. Limit the gain and fade the effect into the chest and forearm. Apply the same displacement field on the adjoining fabric panel. Transform normals by the inverse transpose of the local deformation gradient. Check for flipped faces and retain a zero-to-one shape key for review.
+
+**What changed in this test.** At nine extra cut positions per side between 0.225 and 1.0, the mean absolute difference across the four limits fell from 11.8 to 5.3 mm after scaling to the target arm length. These samples use the same pair as the fit. They measure agreement with the reference in the rest pose, without establishing anatomical accuracy or better motion. Only the position and normal arrays of the skin and adjoining panel changed. A crease remained at high elevation.
+
+**Check movement separately.** Compare the same frame at rest, horizontal, overhead and during a turn. Initialize both sets of spring bones after positioning the characters. Otherwise hair and clothing can start on opposite trajectories. If a crease appears only on a reach, inspect the bend weights and try a corrective driven by arm elevation before changing the resting silhouette again.
+
 ## Choosing a Tripo experiment
 
 **Two ways to build the same actor.** Tripo’s game character tutorial and Charakuru both generate the head and body separately. This gives the face its own detail budget. In Tripo’s tutorial the artist compares several P2 heads, repairs just the bow with Edit Mesh, assembles the parts outside Studio and brings them back for automatic body rigging. Charakuru guides the artist through reference checks, mesh approval, fitting and a VRM export with facial expressions and eye controls.

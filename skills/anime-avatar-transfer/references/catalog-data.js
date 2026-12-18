@@ -1152,6 +1152,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/mcjo79/vroid-mcp",
+    "title": "VRoid Studio MCP bridge",
+    "evidence": "Project documentation",
+    "topic": "VRoid arm shapes on an existing VRM",
+    "note": "This community bridge uses a BepInEx plugin in Studio. Check the tested editor version and try a duplicate project before batching edits. We did not run the plugin.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/mcjo79/vroid-mcp/blob/main/docs/REFERENCE.md",
+    "title": "Bridge tool reference",
+    "evidence": "Reference",
+    "topic": "VRoid arm shapes on an existing VRM",
+    "note": "Inspect the available controls on the open character. Export a neutral body and a single changed slider with identical mesh reduction and visibility settings. Compare the actual vertices and saved dimensions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://vroid.pixiv.help/hc/en-us/articles/15760756822297-I-want-to-learn-more-about-the-VRM-export-feature",
+    "title": "Pixiv · VRM export and editable projects",
+    "evidence": "Reference",
+    "topic": "VRoid arm shapes on an existing VRM",
+    "note": "Retain the editable .vroid project when exporting. An exported VRM does not reopen as a native Studio character with its original authoring controls.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://vroid.pixiv.help/hc/en-us/articles/39513464329881-What-is-VRM",
+    "title": "Pixiv · Using a VRM in Dress-up",
+    "evidence": "Reference",
+    "topic": "VRoid arm shapes on an existing VRM",
+    "note": "Dress-up can take a VRM as an avatar for fitting outfits. Keep that operation separate from sculpting the underlying body.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://developer.vroid.com/en/api/",
+    "title": "VRoid Hub API and SDK",
+    "evidence": "Reference",
+    "topic": "VRoid arm shapes on an existing VRM",
+    "note": "The documented Hub interface covers avatar access. For local body modeling, check the editor or work from an export.",
+    "source": "research.md"
+  },
+  {
     "url": "https://www.tripo3d.ai/product-doc/studio/ai-3d-models/h-series-hd-model",
     "title": "Tripo · H Series",
     "evidence": "Reference",
