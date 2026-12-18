@@ -184,6 +184,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/slot_asuna_ai/status/2133865060334543240",
+    "title": "Asuna · wig patterns and Bézier locks",
+    "evidence": "Creator",
+    "topic": "Painted parts, hair and movement",
+    "note": "The author reports that the Astra 6.3 build failed. Use the illustrated patterns to mark roots, tips and cross sections. Check the silhouette of one fitted lock from three angles before repeating the design.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/dextune/status/2133827102910845292",
+    "title": "DEXTUNE · HairFlow-NPR",
+    "evidence": "Creator",
+    "topic": "Painted parts, hair and movement",
+    "note": "The example targets solid hair meshes, including Tripo output. Look for strand direction across the existing shape. Check temple gaps separately in silhouette.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/silkkk0812-ops/HairFlow-NPR",
+    "title": "HairFlow-NPR · Blender 5.1 overview",
+    "evidence": "Project",
+    "topic": "Painted parts, hair and movement",
+    "note": "The project lists 20 presets and local reference color matching. Keep lighting and pose fixed when comparing either with the original paint.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/silkkk0812-ops/HairFlow-NPR/blob/365510dfb5c8fa775dac1b220bcb4fc6fa623983/hairflow_npr/engine.py#L116-L259",
+    "title": "HairFlow-NPR · UV and material assignment",
+    "evidence": "Code",
+    "topic": "Painted parts, hair and movement",
+    "note": "Use a single-user copy and a fresh UV name. Auto mode can reuse an existing UV layer. The material pass records the previous face material and smoothing before assigning its own.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/silkkk0812-ops/HairFlow-NPR/blob/365510dfb5c8fa775dac1b220bcb4fc6fa623983/hairflow_npr/engine.py#L327-L333",
+    "title": "HairFlow-NPR · shared crown",
+    "evidence": "Code",
+    "topic": "Painted parts, hair and movement",
+    "note": "The first material pass estimates the crown from the combined selection. Include the fringe, bob and side locks together. Check whether the highlight lines up across their seams.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/silkkk0812-ops/HairFlow-NPR/blob/365510dfb5c8fa775dac1b220bcb4fc6fa623983/hairflow_npr/shader.py#L334-L363",
+    "title": "HairFlow-NPR · viewing angle",
+    "evidence": "Code",
+    "topic": "Painted parts, hair and movement",
+    "note": "The rim changes with the viewing direction. For a VRM experiment, bake only fixed strand color into a copy of the original atlas. Recreate the rim in MToon and check it again as the camera moves.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/secondary-motion.md",
     "title": "Lida · secondary motion",
     "evidence": "Guide",

@@ -64,7 +64,7 @@ function change(rig){
   bank=rig?controls:sources;
   $('resources').setAttribute('aria-pressed',String(!rig));
   $('rig').setAttribute('aria-pressed',String(rig));
-  $('origin').textContent=rig?'Acting Atlas 07  /  Performance 06':'Updated 17 Dec 2026  ·  '+sources.filter(r=>missing(r.url)).length+' flagged unresolved';
+  $('origin').textContent=rig?'Acting Atlas 07  /  Performance 06':'Updated 18 Dec 2026  ·  '+sources.filter(r=>missing(r.url)).length+' flagged unresolved';
   options('topic','All topics',bank.map(r=>r.topic));
   options('type','All evidence',bank.map(r=>r.evidence));
   if(!rig)$('type').add(new Option('Unresolved','missing'));
