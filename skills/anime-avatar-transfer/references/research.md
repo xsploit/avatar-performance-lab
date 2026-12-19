@@ -190,6 +190,17 @@ The entries below link to the projects. Suggestions are experiments. We checked 
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Project | Export timed mouthCues in JSON for a prerecorded line. Inspect the closed-mouth cue on P, B and M. Map the six basic and three optional shapes to the character before comparing with existing lip sync. |
 | [AnimeGANv2](https://github.com/TachibanaYoshino/AnimeGANv2) | Project | Use a stylization test to check palette and line drift across adjacent frames. |
 
+## Matched render passes for avatar inspection
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Astra 3D Studio](https://github.com/0xCodez/astra-3d-studio) | Source review | The project demonstrates scene studies across Three.js, Blender and Unreal. For a character review, borrow the matched final, clay and wireframe views. Character weights, blink timing and expression coverage still need separate tests. |
+| [Capture runner](https://github.com/0xCodez/astra-3d-studio/blob/5bcce5b57e8434bf8b8678474783c2036f58b2b3/tools/capture.mjs) | Source review | The renderer waits for the page to signal readiness and records an image digest for each pass. For a spring-driven face, settle the simulation once and hold that state through all three draws. Repeating a timestamp alone can leave hair in different positions. |
+| [Capture checks](https://github.com/0xCodez/astra-3d-studio/blob/5bcce5b57e8434bf8b8678474783c2036f58b2b3/tools/capture-verify.mjs) | Source review | The validator rejects duplicate images and checks that camera, scene checks, physics and backend agree. Its camera test expects perspective. For orthographic portraits compare projection and camera matrices directly, then check bone transforms and morph weights. |
+| [Silk deformation shader](https://github.com/0xCodez/astra-3d-studio/blob/5bcce5b57e8434bf8b8678474783c2036f58b2b3/examples/flags/silk.js) | Experiment idea | The hanging panel varies motion with distance below its anchors. Try a similar falloff on a ribbon or a lock of hair. Test the root against the scalp during a head turn, and measure the tip after the head stops. The cloth example alone gives no evidence of hair collision handling. |
+
+**Local avatar check.** We adapted the three-pass idea in a separate Three.js viewer. Two VRMs at frontal and 40-degree views produced 12 images. Each triplet had identical camera and projection matrices, mesh transforms and morph weights, and three different image digests. Clay made the shape of the nose easier to see. The finished view exposed how much of the far iris the fringe covered. The wire overlay showed the triangle layout around the eyelid. To test movement, run a separate gaze sweep and a blink at each angle. A clean still cannot establish either.
+
 ## Matched poses and modeling iterations
 
 | Source | Evidence | What to look for |

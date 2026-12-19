@@ -960,6 +960,38 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/0xCodez/astra-3d-studio",
+    "title": "Astra 3D Studio",
+    "evidence": "Source review",
+    "topic": "Matched render passes for avatar inspection",
+    "note": "The project demonstrates scene studies across Three.js, Blender and Unreal. For a character review, borrow the matched final, clay and wireframe views. Character weights, blink timing and expression coverage still need separate tests.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/0xCodez/astra-3d-studio/blob/5bcce5b57e8434bf8b8678474783c2036f58b2b3/tools/capture.mjs",
+    "title": "Capture runner",
+    "evidence": "Source review",
+    "topic": "Matched render passes for avatar inspection",
+    "note": "The renderer waits for the page to signal readiness and records an image digest for each pass. For a spring-driven face, settle the simulation once and hold that state through all three draws. Repeating a timestamp alone can leave hair in different positions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/0xCodez/astra-3d-studio/blob/5bcce5b57e8434bf8b8678474783c2036f58b2b3/tools/capture-verify.mjs",
+    "title": "Capture checks",
+    "evidence": "Source review",
+    "topic": "Matched render passes for avatar inspection",
+    "note": "The validator rejects duplicate images and checks that camera, scene checks, physics and backend agree. Its camera test expects perspective. For orthographic portraits compare projection and camera matrices directly, then check bone transforms and morph weights.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/0xCodez/astra-3d-studio/blob/5bcce5b57e8434bf8b8678474783c2036f58b2b3/examples/flags/silk.js",
+    "title": "Silk deformation shader",
+    "evidence": "Experiment idea",
+    "topic": "Matched render passes for avatar inspection",
+    "note": "The hanging panel varies motion with distance below its anchors. Try a similar falloff on a ribbon or a lock of hair. Test the root against the scalp during a head turn, and measure the tip after the head stops. The cloth example alone gives no evidence of hair collision handling.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/4komaAI/status/2133018943942217925",
     "title": "4komaAI · versions 1, 3 and 5",
     "evidence": "Sample",
