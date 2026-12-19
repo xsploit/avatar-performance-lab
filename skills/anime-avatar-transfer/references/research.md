@@ -190,6 +190,28 @@ The entries below link to the projects. Suggestions are experiments. We checked 
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Project | Export timed mouthCues in JSON for a prerecorded line. Inspect the closed-mouth cue on P, B and M. Map the six basic and three optional shapes to the character before comparing with existing lip sync. |
 | [AnimeGANv2](https://github.com/TachibanaYoshino/AnimeGANv2) | Project | Use a stylization test to check palette and line drift across adjacent frames. |
 
+## Checking motion against video from multiple angles
+
+Ryan Florence keeps the reference video in view while he orbits the 3D performer. The front view lets you check timing. A second angle exposes choices about depth that the reference camera could never confirm. The editor timecodes below refer to its own timeline.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [AIGC左君 · mannequin reference](https://x.com/JunjunAi123/status/2133132524519920074) | Sample | Around 0:02 the dancer balances on one foot with the other heel tucked back. Check which foot supports the weight before comparing arm poses. |
+| [Florence · solo playback](https://x.com/ryanflorence/status/2133958599965909104) | Sample | At frame 60 (1.00 s) compare the pointing hand above the open palm. At frame 806 (13.43 s) the character faces away from the viewer while the reference stays frontal. The 60 fps timeline distinguishes Animator and Agent keys. |
+| [Questions behind the experiment](https://x.com/ryanflorence/status/2133961430710022475) | Creator | Florence explored inverse kinematics, skin weights, baking and video motion capture. Mentioning a tool in a question leaves its actual use unconfirmed. |
+| [Editor design and feedback](https://x.com/ryanflorence/status/2134131509430989170) | Creator | Florence designed the studio and asked the agent to add ways to operate the editor, inspect its own results and bring in motion capture. The reply leaves the pose estimation method unspecified. |
+| [Rendering technology](https://x.com/ryanflorence/status/2134111438037999898) | Creator | Florence identifies WebGPU and custom tooling. The renderer choice alone tells us little about how he solved joint rotations. |
+| [Release plans](https://x.com/ryanflorence/status/2133983090502676830) | Creator | Asked about open sourcing the editor, Florence declined and described using it mostly through prompts. Treat the demo as a design reference. |
+| [Trio · reference frames](https://x.com/ryanflorence/status/2133961726618141071/photo/1) | Sample | The sheet samples three dancers every 20 frames through frame 380. Mark changes in formation and supporting leg for each dancer separately. |
+| [Trio · pose checks](https://x.com/ryanflorence/status/2133969638476464631/photo/1) | Sample | Each row pairs the source with front and rear three-quarter renders. Compare the outside dancers’ bent knees and extended legs at F505, then check their feet as they rise at F555 and F568. |
+| [Trio · playback](https://x.com/ryanflorence/status/2133978313853161939) | Sample | At 7.07 s the oblique view separates the dancers in depth. The timeline shows three tracks. Review spacing in motion between the sampled poses. |
+| [Florence’s source credit](https://x.com/ryanflorence/status/2134002245465460829) | Creator | Florence credits the Golden choreography video for the trio. The solo mannequin belongs to a separate experiment. |
+| [Golden · official choreography](https://www.youtube.com/watch?v=QtCbNDLeQGo&t=61s) | Lead | Florence’s link starts at 1:01. Align the first shared pose before comparing frame numbers across the reference and the editor. |
+
+**Proposed VRM check.** Record one arm raise, head turn and return to rest. At the first visible neck or shoulder seam, freeze the evaluated pose and capture front, profile and rear three-quarter views. Include the frames immediately before and after. Keep the reference beside the matching camera. Use the other cameras to inspect depth and contact.
+
+Switch to a flat, unlit material and compare the two edges of the seam. If they separate as the arm rises, compare the joint weights on either side. If they stay together and the line disappears, inspect normals and shading. If the color break survives with only the base texture enabled, inspect the texture borders. Change one thing and replay the same frames. Keep the camera and simulation state fixed between passes as described below.
+
 ## Matched render passes for avatar inspection
 
 | Source | Evidence | What to look for |

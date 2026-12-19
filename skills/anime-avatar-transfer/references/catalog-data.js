@@ -960,6 +960,94 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/JunjunAi123/status/2133132524519920074",
+    "title": "AIGC左君 · mannequin reference",
+    "evidence": "Sample",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Around 0:02 the dancer balances on one foot with the other heel tucked back. Check which foot supports the weight before comparing arm poses.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2133958599965909104",
+    "title": "Florence · solo playback",
+    "evidence": "Sample",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "At frame 60 (1.00 s) compare the pointing hand above the open palm. At frame 806 (13.43 s) the character faces away from the viewer while the reference stays frontal. The 60 fps timeline distinguishes Animator and Agent keys.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2133961430710022475",
+    "title": "Questions behind the experiment",
+    "evidence": "Creator",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Florence explored inverse kinematics, skin weights, baking and video motion capture. Mentioning a tool in a question leaves its actual use unconfirmed.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2134131509430989170",
+    "title": "Editor design and feedback",
+    "evidence": "Creator",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Florence designed the studio and asked the agent to add ways to operate the editor, inspect its own results and bring in motion capture. The reply leaves the pose estimation method unspecified.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2134111438037999898",
+    "title": "Rendering technology",
+    "evidence": "Creator",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Florence identifies WebGPU and custom tooling. The renderer choice alone tells us little about how he solved joint rotations.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2133983090502676830",
+    "title": "Release plans",
+    "evidence": "Creator",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Asked about open sourcing the editor, Florence declined and described using it mostly through prompts. Treat the demo as a design reference.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2133961726618141071/photo/1",
+    "title": "Trio · reference frames",
+    "evidence": "Sample",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "The sheet samples three dancers every 20 frames through frame 380. Mark changes in formation and supporting leg for each dancer separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2133969638476464631/photo/1",
+    "title": "Trio · pose checks",
+    "evidence": "Sample",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Each row pairs the source with front and rear three-quarter renders. Compare the outside dancers’ bent knees and extended legs at F505, then check their feet as they rise at F555 and F568.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2133978313853161939",
+    "title": "Trio · playback",
+    "evidence": "Sample",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "At 7.07 s the oblique view separates the dancers in depth. The timeline shows three tracks. Review spacing in motion between the sampled poses.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ryanflorence/status/2134002245465460829",
+    "title": "Florence’s source credit",
+    "evidence": "Creator",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Florence credits the Golden choreography video for the trio. The solo mannequin belongs to a separate experiment.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=QtCbNDLeQGo&t=61s",
+    "title": "Golden · official choreography",
+    "evidence": "Lead",
+    "topic": "Checking motion against video from multiple angles",
+    "note": "Florence’s link starts at 1:01. Align the first shared pose before comparing frame numbers across the reference and the editor.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/0xCodez/astra-3d-studio",
     "title": "Astra 3D Studio",
     "evidence": "Source review",
