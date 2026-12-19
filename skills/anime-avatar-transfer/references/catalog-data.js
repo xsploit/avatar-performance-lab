@@ -8,6 +8,22 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/ai_hakase_/status/2134032272886006251",
+    "title": "Ai-Hakase · head fitting overview",
+    "evidence": "Commentary",
+    "topic": "Face shape through a turn",
+    "note": "This post embeds Asuna’s turn above. Count it as one demonstration. Look at the face in the middle panel and then cover the source image. Which features can you still locate from the red outline alone?",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ai_hakase_/status/2134032274005864448",
+    "title": "Ai-Hakase · prompt breakdown",
+    "evidence": "Commentary",
+    "topic": "Face shape through a turn",
+    "note": "The proposed fit combines per-frame camera estimates, silhouettes, facial landmarks and head sections. Keep the artist’s topology and weight uncertain views less. The thread reports no measured improvement on unseen angles.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/slot_asuna_ai/status/2133552122608427289",
     "title": "Asuna · first silhouette check",
     "evidence": "Sample",

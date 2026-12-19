@@ -41,7 +41,7 @@ b{background:#efecff;padding:3px 8px;border-radius:5px;color:#4831ad;font-size:.
 <div class="tools"><input type="search" id="q" aria-label="Search this collection" placeholder="Search titles, notes or links"><select id="topic" aria-label="Topic"></select><select id="type" aria-label="Evidence"></select><button id="clear">Clear</button></div>
 <div class="row"><strong id="count" role="status"></strong><span id="origin"></span></div>
 <details><summary>How to read these records</summary>
-<p>Sample means selected frames or sections were studied. Creator means a reported method. A guide, reference or lead suggests something to inspect. A field note comes from project work. Performance and output refer to acting studies and finished cuts. Timestamped links are separate entries, so one video may appear more than once.</p>
+<p>Sample means selected frames or sections were studied. Creator means a reported method. Commentary explains someone else’s demonstration. A guide, reference or lead suggests something to inspect. A field note comes from project work. Performance and output refer to acting studies and finished cuts. Timestamped links are separate entries, so one video may appear more than once.</p>
 <p>Archive entries summarize Acting Atlas 07. Proposed routes describe work to try. Historical expression, mood, physics and speech settings belong to one character. Live emotes list up to six of the largest deltas in unlike units. Replay entries are a separate test on Performance 06. They measure changes in mapper outputs when a control is held at its first sample for 18,620 frames. Player-only effects may have other routes.</p>
 <p>Sources reviewed through 17 December 2026 include creator posts, samples and documentation. A working link alone tells us little about how well a technique works. Unresolved entries are retained for provenance.</p>
 </details>
@@ -64,7 +64,7 @@ function change(rig){
   bank=rig?controls:sources;
   $('resources').setAttribute('aria-pressed',String(!rig));
   $('rig').setAttribute('aria-pressed',String(rig));
-  $('origin').textContent=rig?'Acting Atlas 07  /  Performance 06':'Updated 18 Dec 2026  ·  '+sources.filter(r=>missing(r.url)).length+' flagged unresolved';
+  $('origin').textContent=rig?'Acting Atlas 07  /  Performance 06':'Updated 19 Dec 2026  ·  '+sources.filter(r=>missing(r.url)).length+' flagged unresolved';
   options('topic','All topics',bank.map(r=>r.topic));
   options('type','All evidence',bank.map(r=>r.evidence));
   if(!rig)$('type').add(new Option('Unresolved','missing'));

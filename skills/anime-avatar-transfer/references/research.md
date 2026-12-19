@@ -9,6 +9,8 @@ Start with the [matched jaw and camera studies](cases.md). Hold the pose and mov
 | Source | Evidence | What to look for |
 | --- | --- | --- |
 | [Asuna · contour extraction](https://x.com/slot_asuna_ai/status/2133557607961133330) | Sample | In the eight-second turn, compare the source, the 50% foreground contour and the 8-bit mask. The prompt proposes fitting the existing mesh and downweighting inconsistent views. The clip demonstrates extraction. Final mesh accuracy remains open. |
+| [Ai-Hakase · head fitting overview](https://x.com/ai_hakase_/status/2134032272886006251) | Commentary | This post embeds Asuna’s turn above. Count it as one demonstration. Look at the face in the middle panel and then cover the source image. Which features can you still locate from the red outline alone? |
+| [Ai-Hakase · prompt breakdown](https://x.com/ai_hakase_/status/2134032274005864448) | Commentary | The proposed fit combines per-frame camera estimates, silhouettes, facial landmarks and head sections. Keep the artist’s topology and weight uncertain views less. The thread reports no measured improvement on unseen angles. |
 | [Asuna · first silhouette check](https://x.com/slot_asuna_ai/status/2133552122608427289) | Sample | Compare the bare head in matching before and after masks at fixed angles. Mark the pinched outline in a still, then replay the turn to catch a pop. |
 | [Silhouette constraints · ICCV 2005](https://people.inf.ethz.ch/pomarc/pubs/SinhaICCV05.pdf) | Reference | A silhouette constrains the exterior. Measure internal features such as the eyelid recess or lip seam with separate landmarks and side views. |
 | [Lida · head-relative corrections](https://x.com/LidaMidorin/status/2133550404466020353) | Sample | Check both signs at 30°, 45°, 60° and 90°. Inspect lash and lid changes with the hair hidden. The example also adjusts the chin for elevation. Its 1.05 mm offset belongs to that head. |
@@ -26,6 +28,18 @@ Start with the [matched jaw and camera studies](cases.md). Hold the pose and mov
 | [TY · Anime Character Studio](https://github.com/ycwdjb599-hub/anime-character-studio) | Project | Use the view checklist to audit a new character rather than copying face-specific corrections. |
 | [Trimesh · plane sections](https://trimesh.org/section.html) | Reference | Compare both meshes in the same rest coordinates. Preserve gaps where the skin is open. See the 66-section jaw study in the production records. |
 | [Open3D · surface distance queries](https://www.open3d.org/docs/release/tutorial/geometry/distance_queries.html) | Reference | With an independent 3D reference, check surface distances after registration. A second render of the same candidate cannot establish ground truth. |
+
+### Would the jaw correction survive another camera angle?
+
+This is a proposed lab test for an existing anime head. It needs an independent reference turn. Rendering the same VRM twice can reveal a regression, but it cannot tell you which view resembles the intended character.
+
+1. **Reserve the test views.** For example, fit the front, both 45° views and both profiles. Keep ±30° and ±60° out of the fit. If you only have a front drawing, mark the missing views as unknown.
+2. **Check registration.** Freeze the expression and hide the hair on both heads where possible. Pair each source frame with its soft mask at the same resolution and crop. Draw the 50% contour back on the source. A shifted edge at both the skull and neck is a reason to check alignment before moving vertices.
+3. **Separate silhouette from depth.** Match the camera for each view and reuse it for both candidates. Trace the cheek and chin in image space. Compare jaw widths at fixed heights in mesh space. Record the nose tip, lid corners and mouth separately. A silhouette can match while the eye socket is too shallow.
+4. **Try one local edit.** Preserve vertex order and the current rig. Reduce the influence of a view when the reference changes identity or a lock of hair hides the cheek. Save the reason. Check the edited region for a new kink in adjacent sections.
+5. **Score the held-out views.** For the lower jaw, give `outline.py` the same visible image columns for reference, baseline and candidate. Save the median pixel error and every worse frame. Inspect those angles and their neighbors during a blink and a spoken vowel. Reject a prettier front view if it introduces a visible pop in the turn.
+
+Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
 ## Painted parts, hair and movement
 
