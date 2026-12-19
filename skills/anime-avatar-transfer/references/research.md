@@ -226,6 +226,23 @@ Ryan Florence keeps the reference video in view while he orbits the 3D performer
 
 Switch to a flat, unlit material and compare the two edges of the seam. If they separate as the arm rises, compare the joint weights on either side. If they stay together and the line disappears, inspect normals and shading. If the color break survives with only the base texture enabled, inspect the texture borders. Change one thing and replay the same frames. Keep the camera and simulation state fixed between passes as described below.
 
+## Using a rough 3D shot to guide video generation
+
+Jay E of RoboNuggets shows a robot working among satellite dishes. A rough animation (previsualization, or previs) sets the camera path, action and timing. A still guides the look. The useful question for avatar work is which parts of the performance survive the change in appearance.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [RoboNuggets · Astra and C++ walkthrough](https://www.youtube.com/watch?v=UYVDOcW9WvE) | Creator | At 4:17 Jay explains his choice of C++ for drafting shots. At 5:28 he explains how he connects Astra to a video generator. The talk gives no matched speed comparison with Blender or Three.js. |
+| [Preparing the reference still · 7:01](https://www.youtube.com/watch?v=UYVDOcW9WvE&t=421s) | Creator | He takes a frame from the draft, develops it into a film still and supplies both the still and the moving draft as references. Taking the still from the shot gives both inputs the same starting composition. |
+| [Robot comparison · 7:26](https://www.youtube.com/watch?v=UYVDOcW9WvE&t=446s) | Sample | Watch the diagonal wipe around 7:29. The angular surfaces on the left become weathered orange metal on the right. Follow the edges of the robot across the wipe. This example leaves facial acting, finger contact and consistency across cuts untested. |
+| [Checking the color correction · 12:18](https://www.youtube.com/watch?v=UYVDOcW9WvE&t=738s) | Creator | Recoloring the walkers’ lights also changed warm light in the windows. Jay describes catching that spill and revising the edit. At 13:00 he recommends returning to the draft when the motion itself is wrong. |
+
+**Proposed avatar test.** Use one short take in which a seated speaker picks up a phone, turns to profile and finishes a line. Keep the original dialogue and mark the first grip, closest elbow pass and last mouth closure.
+
+1. Render the same poses from the intended camera and a side camera. Where the forearm overlaps the ribs on screen, inspect the deformed meshes for intersections. Fix any penetration in the source motion before generating footage.
+2. Pair the moving shot with a still from that angle, using the approved 2D design to guide the face and hair. Keep the original 3D render for comparison.
+3. Check the marked moments and the frames on either side. Does the phone stay in the hand as the fingers disappear behind it? Does the mouth close on the same sound? Check an untouched area too, such as the listener’s face. Record where the generated footage first diverges from the draft.
+
 ## Matched render passes for avatar inspection
 
 | Source | Evidence | What to look for |

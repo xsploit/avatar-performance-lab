@@ -1064,6 +1064,38 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://www.youtube.com/watch?v=UYVDOcW9WvE",
+    "title": "RoboNuggets · Astra and C++ walkthrough",
+    "evidence": "Creator",
+    "topic": "Using a rough 3D shot to guide video generation",
+    "note": "At 4:17 Jay explains his choice of C++ for drafting shots. At 5:28 he explains how he connects Astra to a video generator. The talk gives no matched speed comparison with Blender or Three.js.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UYVDOcW9WvE&t=421s",
+    "title": "Preparing the reference still · 7:01",
+    "evidence": "Creator",
+    "topic": "Using a rough 3D shot to guide video generation",
+    "note": "He takes a frame from the draft, develops it into a film still and supplies both the still and the moving draft as references. Taking the still from the shot gives both inputs the same starting composition.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UYVDOcW9WvE&t=446s",
+    "title": "Robot comparison · 7:26",
+    "evidence": "Sample",
+    "topic": "Using a rough 3D shot to guide video generation",
+    "note": "Watch the diagonal wipe around 7:29. The angular surfaces on the left become weathered orange metal on the right. Follow the edges of the robot across the wipe. This example leaves facial acting, finger contact and consistency across cuts untested.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UYVDOcW9WvE&t=738s",
+    "title": "Checking the color correction · 12:18",
+    "evidence": "Creator",
+    "topic": "Using a rough 3D shot to guide video generation",
+    "note": "Recoloring the walkers’ lights also changed warm light in the windows. Jay describes catching that spill and revising the edit. At 13:00 he recommends returning to the draft when the motion itself is wrong.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/0xCodez/astra-3d-studio",
     "title": "Astra 3D Studio",
     "evidence": "Source review",
