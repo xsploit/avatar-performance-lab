@@ -38,6 +38,10 @@ Use one turned blink to test the hair, cheek and lid together before making an e
 | [Eta1ia · HairDeck example](https://x.com/eta1ia/status/2133532131313995939) | Lead | Try the side locks on a duplicate head. Preserve the painted fringe while testing clearance at temple, crown and collar. |
 | [HairDeck · model card](https://huggingface.co/hyz317/HairDeck) | Reference | Inspect hair strips, colors and spring chains as separate outputs. Compare both sides of an asymmetric part. |
 | [HairDeck · code](https://github.com/hyz317/HairDeck) | Project | The documented avatar route uses a supplied body and VRM 0.x. For a VRM 1.0 actor, verify the hair weights and secondary motion after transfer. |
+| [Adnyer · Tripo hair, tip 17](https://x.com/SU_adnyer/status/2133872402484597062) | Creator | The artist describes rebuilding a bob from flat hair strips in Blender. The editor uses a lock ID stored on the vertices to pick a lock, recolor it and fade the color toward the roots. |
+| [Original bob · front and turn](https://x.com/SU_adnyer/status/2133872402484597062/photo/1) | Sample | The artist reports five connected regions on this particular Tripo output, one front, three side and one back. Count connected regions before assuming a painted line marks a selectable strand. |
+| [Color ID pass · front and back](https://x.com/SU_adnyer/status/2133872402484597062/photo/2) | Sample | The artist labels 110 rebuilt locks. The flat colors reveal overlaps and show where neighboring locks end. Use a temporary ID palette to check selection from the side and behind. |
+| [Three picks and a group · root fade](https://x.com/SU_adnyer/status/2133872402484597062/photo/3) | Sample | The stills compare three selected locks with a group near the ears. The creator reports that colors survive VRM export. Reopen the file in a second viewer to verify color, then check editable IDs and spring weights separately. |
 | [Asuna · wig patterns and Bézier locks](https://x.com/slot_asuna_ai/status/2133865060334543240) | Creator | The author reports that the Astra 6.3 build failed. Use the illustrated patterns to mark roots, tips and cross sections. Check the silhouette of one fitted lock from three angles before repeating the design. |
 | [DEXTUNE · HairFlow-NPR](https://x.com/dextune/status/2133827102910845292) | Creator | The example targets solid hair meshes, including Tripo output. Look for strand direction across the existing shape. Check temple gaps separately in silhouette. |
 | [HairFlow-NPR · Blender 5.1 overview](https://github.com/silkkk0812-ops/HairFlow-NPR) | Project | The project lists 20 presets and local reference color matching. Keep lighting and pose fixed when comparing either with the original paint. |
@@ -135,6 +139,56 @@ These are the remaining 17 projects from the 20-tool directory. Search the prece
 | [magictools](https://github.com/ellisonleao/magictools) | Lead | Find alternate exporters and verify their current support. |
 | [3d-resources](https://github.com/devanshutak25/3d-resources) | Lead | Check each asset’s source and usage terms before including a prop. |
 | [awesome-gamedev](https://github.com/Calinou/awesome-gamedev) | Lead | Cross-check software options for a portable sample scene. |
+
+## Animation tools by task
+
+Start with a shot that exposes the problem. For a stiff smile, keep the recording and camera fixed. Check the mouth timing, then inspect how far each corner moves and whether the lower lids and cheeks follow. Frame interpolation and restoration act on the rendered result. A reusable VRM needs the movement in its geometry and controls.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Elessar · 20 animation tools](https://x.com/elessarxi/status/2133847046826168372) | Creator | The author recommends starting with ToonCrafter, Anime.js and Real-ESRGAN. These cover drawn in-betweens, timing and restoration. The list supplies no controlled comparison of avatar performance. |
+
+The entries below link to the projects. Suggestions are experiments. We checked the repositories and did not run a twenty-tool benchmark.
+
+**Drawing and timing**
+
+| Project | Evidence | Suggested check |
+| --- | --- | --- |
+| [OpenToonz](https://github.com/opentoonz/opentoonz) | Project | Draw a pair of eyelid extremes and check their timing in a short exposure sheet. |
+| [Krita](https://github.com/KDE/krita) | Project | Paint the intended mouth corners over a problematic still for comparison with the rig. |
+| [Pencil2D](https://github.com/pencil2d/pencil) | Project | Sketch a silent reaction in a few poses before committing to keyframes. |
+| [Synfig](https://github.com/synfig/synfig) | Project | Try a vector brow arc with independently controlled endpoints. |
+| [LibreSprite](https://github.com/LibreSprite/LibreSprite) | Project | Use for deliberate pixel-art expressions or sprite references. |
+
+**Generated motion**
+
+| Project | Evidence | Suggested check |
+| --- | --- | --- |
+| [ToonCrafter](https://github.com/Doubiiu/ToonCrafter) | Project | Generate in-betweens from two drawings. Check pupil shape and lash continuity against both endpoints. |
+| [AnimateDiff](https://github.com/guoyww/AnimateDiff) | Project | Explore a motion idea in generated footage before authoring repeatable curves. |
+| [Animated Drawings](https://github.com/facebookresearch/AnimatedDrawings) | Project | Archived by its owner. Study how a segmented drawing follows a skeleton. |
+| [MagicAnimate](https://github.com/magic-research/magic-animate) | Project | Compare pose-driven footage with the subject image during head turns. |
+| [AnimateDiff-Evolved](https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved) | Project | Inspect motion settings in a ComfyUI experiment and log the model versions. |
+
+**Programming and playback**
+
+| Project | Evidence | Suggested check |
+| --- | --- | --- |
+| [Anime.js](https://github.com/juliangarnier/anime) | Project | Prototype a timed cue editor. An application still needs to map each value to the actor. |
+| [PixiJS](https://github.com/pixijs/pixijs) | Project | Overlay 2D landmarks on a rendered take to compare eye lines. |
+| [GSAP](https://github.com/greensock/GSAP) | Project | Scrub a repeatable sequence of expression weights in a browser test. |
+| [Motion](https://github.com/motiondivision/motion) | Project | Prototype the timing of an interactive expression inspector. |
+| [Lottie Web](https://github.com/airbnb/lottie-web) | Project | Test a small vector expression overlay outside the 3D model. |
+
+**Finishing and speech**
+
+| Project | Evidence | Suggested check |
+| --- | --- | --- |
+| [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | Project | The project lists realesr-animevideov3 for animation. Compare iris highlights and line thickness frame by frame after restoration. |
+| [waifu2x](https://github.com/nagadomi/waifu2x) | Project | Compare line work before and after image enlargement. Keep the source for comparison. |
+| [RIFE](https://github.com/hzwer/ECCV2022-RIFE) | Project | Check interpolated frames around rapid eyelid closure for ghost lashes. Retain native frame timing when testing a rig. |
+| [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Project | Export timed mouthCues in JSON for a prerecorded line. Inspect the closed-mouth cue on P, B and M. Map the six basic and three optional shapes to the character before comparing with existing lip sync. |
+| [AnimeGANv2](https://github.com/TachibanaYoshino/AnimeGANv2) | Project | Use a stylization test to check palette and line drift across adjacent frames. |
 
 ## Matched poses and modeling iterations
 

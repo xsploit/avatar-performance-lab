@@ -184,6 +184,38 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/SU_adnyer/status/2133872402484597062",
+    "title": "Adnyer · Tripo hair, tip 17",
+    "evidence": "Creator",
+    "topic": "Painted parts, hair and movement",
+    "note": "The artist describes rebuilding a bob from flat hair strips in Blender. The editor uses a lock ID stored on the vertices to pick a lock, recolor it and fade the color toward the roots.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/SU_adnyer/status/2133872402484597062/photo/1",
+    "title": "Original bob · front and turn",
+    "evidence": "Sample",
+    "topic": "Painted parts, hair and movement",
+    "note": "The artist reports five connected regions on this particular Tripo output, one front, three side and one back. Count connected regions before assuming a painted line marks a selectable strand.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/SU_adnyer/status/2133872402484597062/photo/2",
+    "title": "Color ID pass · front and back",
+    "evidence": "Sample",
+    "topic": "Painted parts, hair and movement",
+    "note": "The artist labels 110 rebuilt locks. The flat colors reveal overlaps and show where neighboring locks end. Use a temporary ID palette to check selection from the side and behind.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/SU_adnyer/status/2133872402484597062/photo/3",
+    "title": "Three picks and a group · root fade",
+    "evidence": "Sample",
+    "topic": "Painted parts, hair and movement",
+    "note": "The stills compare three selected locks with a group near the ears. The creator reports that colors survive VRM export. Reopen the file in a second viewer to verify color, then check editable IDs and spring weights separately.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/slot_asuna_ai/status/2133865060334543240",
     "title": "Asuna · wig patterns and Bézier locks",
     "evidence": "Creator",
@@ -773,6 +805,158 @@ const sources = [
     "evidence": "Lead",
     "topic": "Editors and production tools from Stefan’s list",
     "note": "Cross-check software options for a portable sample scene.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/elessarxi/status/2133847046826168372",
+    "title": "Elessar · 20 animation tools",
+    "evidence": "Creator",
+    "topic": "Animation tools by task",
+    "note": "The author recommends starting with ToonCrafter, Anime.js and Real-ESRGAN. These cover drawn in-betweens, timing and restoration. The list supplies no controlled comparison of avatar performance.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/KDE/krita",
+    "title": "Krita",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Paint the intended mouth corners over a problematic still for comparison with the rig.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/pencil2d/pencil",
+    "title": "Pencil2D",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Sketch a silent reaction in a few poses before committing to keyframes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/synfig/synfig",
+    "title": "Synfig",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Try a vector brow arc with independently controlled endpoints.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/LibreSprite/LibreSprite",
+    "title": "LibreSprite",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Use for deliberate pixel-art expressions or sprite references.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/guoyww/AnimateDiff",
+    "title": "AnimateDiff",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Explore a motion idea in generated footage before authoring repeatable curves.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/facebookresearch/AnimatedDrawings",
+    "title": "Animated Drawings",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Archived by its owner. Study how a segmented drawing follows a skeleton.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/magic-research/magic-animate",
+    "title": "MagicAnimate",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Compare pose-driven footage with the subject image during head turns.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved",
+    "title": "AnimateDiff-Evolved",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Inspect motion settings in a ComfyUI experiment and log the model versions.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/juliangarnier/anime",
+    "title": "Anime.js",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Prototype a timed cue editor. An application still needs to map each value to the actor.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/pixijs/pixijs",
+    "title": "PixiJS",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Overlay 2D landmarks on a rendered take to compare eye lines.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/greensock/GSAP",
+    "title": "GSAP",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Scrub a repeatable sequence of expression weights in a browser test.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/motiondivision/motion",
+    "title": "Motion",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Prototype the timing of an interactive expression inspector.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/airbnb/lottie-web",
+    "title": "Lottie Web",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Test a small vector expression overlay outside the 3D model.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/xinntao/Real-ESRGAN",
+    "title": "Real-ESRGAN",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "The project lists realesr-animevideov3 for animation. Compare iris highlights and line thickness frame by frame after restoration.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nagadomi/waifu2x",
+    "title": "waifu2x",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Compare line work before and after image enlargement. Keep the source for comparison.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/hzwer/ECCV2022-RIFE",
+    "title": "RIFE",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Check interpolated frames around rapid eyelid closure for ghost lashes. Retain native frame timing when testing a rig.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+    "title": "Rhubarb Lip Sync",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Export timed mouthCues in JSON for a prerecorded line. Inspect the closed-mouth cue on P, B and M. Map the six basic and three optional shapes to the character before comparing with existing lip sync.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/TachibanaYoshino/AnimeGANv2",
+    "title": "AnimeGANv2",
+    "evidence": "Project",
+    "topic": "Animation tools by task",
+    "note": "Use a stylization test to check palette and line drift across adjacent frames.",
     "source": "research.md"
   },
   {
