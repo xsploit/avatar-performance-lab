@@ -55,6 +55,28 @@ When the white of an eye appears to slide, isolate three things first. Where did
 | [StandRig · side hair and missing artwork](https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/docs/HEAD-XY.md#L54-L58) | Guide | Preserve the near lock’s width over the ear. Adjust the far lock toward the cheek below eye level. Watch for a dent at the temple or a tip crossing the mouth. The guide warns at line 103 that a turn can expose missing paint. |
 | [StandRig · what survives the IK step](https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/docs/GEOMETRY.md#L195) | Guide | In this projection workflow the skeleton and IK generate candidate keys. Playback uses the saved mesh keys and optional draw order and color keys. Keep the authoring request if the pose will need solving again. A low average projection error can still hide one wrong eyelid. |
 
+### Check eyelid closure with the lashes hidden
+
+A closed eye can look convincing while a thin strip of iris remains visible under the lashes. Use the eyelid landmarks to transfer the motion, then inspect the exported mesh without the parts that usually conceal the seam.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Daichi · four panels comparing VRM eye workflows](https://x.com/LxGtUGtlRSh8yXW/status/2134108119794143248) | Lead | Panel two contrasts a fitted deformation mask with separate eye structures. The post labels the illustrations as AI-generated. Treat the proposed speed and quality rankings as hypotheses until both methods have been tested on the same head. |
+| [Charakuru 2.0 · eyelid transfer](https://github.com/nanocle/Charakuru/blob/v2.0.0/docs/expression-authoring.ja.md) | Guide | Fit eight points at the corners and along both lids to a skin mask. Specify which pieces follow the transfer. Check standard and smiling closures separately, including winks. |
+| [Lida · eyelid contact and rendering](https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/eye-modeling.md#check-eyelid-contact-and-rendering) | Guide | Compare matching frames with and without lash geometry. Identify the lids, socket wall, iris and white separately. Look for penetration as well as gaps at intermediate closure. |
+| [VRM 1.0 · expression bindings](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm-1.0/expressions.md) | Reference | Check which targets the player drives and how the blink override interacts with emotions. A working expression name alone tells you little about surface contact. |
+| [Lida · Studio follow-up](https://x.com/LidaMidorin/status/2134117632957919259) | Creator | Lida points to the separate Studio application in a reply. Distinguish that software from the workflow documentation when comparing tools. |
+
+**Local test, 19 December 2026.** We reopened two VRM exports in Three VRM. For each one, we combined three head angles (−46°, 0°, +46°) with nine gaze directions. With both eyes closed, we rendered the same pose before and after hiding the iris, reflections and white one at a time. We counted pixels whose largest RGB channel difference exceeded 12 on an 8-bit scale at 884 × 296. We repeated the test with lashes and creases hidden. First check that each part makes a measurable difference in an open eye.
+
+| Closed-eye test | Visible lashes | Hidden lashes and creases |
+| --- | ---: | ---: |
+| First rig | 0 of 27 | 0 of 27 |
+| Second rig, original blink | 0 of 27 | 6 of 27 |
+| Second rig, corrected blink | 0 of 27 | 0 of 27 |
+
+The counts are poses with a visible contribution from a hidden eye component. On the second rig we fitted a curve to the closed lower lid and adjusted the upper fold in the blink targets by up to 0.32 mm. The neutral front render matched exactly. A second 1,552 × 406 check covered horizontal gaze at seven angles through ±60° and both winks. Count only the closed side during a wink. The displacement is specific to this mesh. A clean visibility test can still miss triangles crossing inside the lid, so check mesh contact separately.
+
 ### Test the gaze driver before rebuilding the eye
 
 **Local measurement, 19 December 2026.** We checked three loaded VRMs outside episode playback. With the head fixed and automatic tracking off, we compared two independent inputs against neutral. First set both normalized eye bones to +0.21 radians around local Y. Reset, then set only `lookLeft` to 1. After each update, transform skinned vertices into the raw head bone’s local frame. Count vertices whose displacement exceeds 0.01 mm. Restore neutral and verify the initial positions return.

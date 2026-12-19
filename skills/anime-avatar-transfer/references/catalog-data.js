@@ -216,6 +216,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/LxGtUGtlRSh8yXW/status/2134108119794143248",
+    "title": "Daichi · four panels comparing VRM eye workflows",
+    "evidence": "Lead",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Panel two contrasts a fitted deformation mask with separate eye structures. The post labels the illustrations as AI-generated. Treat the proposed speed and quality rankings as hypotheses until both methods have been tested on the same head.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanocle/Charakuru/blob/v2.0.0/docs/expression-authoring.ja.md",
+    "title": "Charakuru 2.0 · eyelid transfer",
+    "evidence": "Guide",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Fit eight points at the corners and along both lids to a skin mask. Specify which pieces follow the transfer. Check standard and smiling closures separately, including winks.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Lida-V/3DCharaMakeSkills-Lida/blob/main/skills/lida-avatar-workflow/references/en/eye-modeling.md#check-eyelid-contact-and-rendering",
+    "title": "Lida · eyelid contact and rendering",
+    "evidence": "Guide",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Compare matching frames with and without lash geometry. Identify the lids, socket wall, iris and white separately. Look for penetration as well as gaps at intermediate closure.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm-1.0/expressions.md",
+    "title": "VRM 1.0 · expression bindings",
+    "evidence": "Reference",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Check which targets the player drives and how the blink override interacts with emotions. A working expression name alone tells you little about surface contact.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/LidaMidorin/status/2134117632957919259",
+    "title": "Lida · Studio follow-up",
+    "evidence": "Creator",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Lida points to the separate Studio application in a reply. Distinguish that software from the workflow documentation when comparing tools.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/dextune/status/2133426968519475562",
     "title": "Dextune · split a drawing",
     "evidence": "Creator",
