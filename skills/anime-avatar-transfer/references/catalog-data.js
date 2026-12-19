@@ -1456,6 +1456,134 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/SurcenVtuber/status/2133906376254734718",
+    "title": "Surcen · VRoid and Blender roundup",
+    "evidence": "Creator description",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "The author groups ten tools that run outside Blender and five Blender add-ons. Check each tool’s supported file format and editor version.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8893102",
+    "title": "Surcen · Image to VRMA",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Use a still for a pose study. Check the unseen elbow and wrist in profile before using the pose as a reference.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8806604",
+    "title": "Surcen · Chest Fit",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Place a grid on the garment to make texture stretch visible. Compare the resting pose with a reach.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/7763258",
+    "title": "Surcen · Reference Overlay",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Lock the reference to the skull and nose bridge. Leave the pupils out of the alignment so the overlay can reveal gaze drift.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8800249",
+    "title": "Surcen · VRoid Thumbnails",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Find the intended source project by its preview, then check its version before exporting.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8706892",
+    "title": "Surcen · VRM Material Effects Editor",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Check a translucent accessory against the iris, fringe and lashes. Turn the head to expose sorting errors.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8698281",
+    "title": "Surcen · Custom Item Slot Changer",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "After moving an item, check the editing panel, visibility, physics and export. The author warns that switching slots can affect editability.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8697578",
+    "title": "Surcen · Parameter Clipboard",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Compare transferred face and body settings on a copy of the VRoid project. Measure eye spacing again after the transfer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8704307",
+    "title": "Surcen · Custom Item Thumbnail Labeler",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Label similar clothing variants so the tested garment can be identified in a larger library.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/9220426",
+    "title": "Surcen · Custom Item Base Template Remover",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Test the cleaned item on a duplicate project. Check the silhouette and material list after reopening.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8578917",
+    "title": "Surcen · Real-time Multi-Angle Preview",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "The listing limits this plug-in to VRoid Studio 1.26.0 on Windows. For other versions, capture matched views in the destination renderer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/9396821",
+    "title": "Surcen · VRM Edge Trim",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Check generated ruffles at the seam, under a raised arm and through a seated pose. Inspect the extra geometry after export.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8575815",
+    "title": "Surcen · Spring Bone Preview",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Compare a fast turn and stop in Blender and in the player. Measure the tip relative to the head to isolate spring motion.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8651657",
+    "title": "Surcen · VRM Toggle Helper",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "The listing specifies VRM 0.x and MToon. Check the model version before planning accessory toggles.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8656776",
+    "title": "Surcen · VRM Collider UX",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Inspect the referenced bone, group, offset and exported radius. Check a side lock against the cheek and shoulder at maximum turn.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://surcen.booth.pm/items/8690977",
+    "title": "Surcen · Multi Angle Photoshoot",
+    "evidence": "Product listing",
+    "topic": "Surcen’s VRoid and Blender tools",
+    "note": "Render front, three-quarter and profile views of the same gaze. Keep the expression, light and simulation state fixed between cameras.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/PaulyEulerA/status/2133976256299573458",
     "title": "Pauly · Mazat announcement",
     "evidence": "Creator description",

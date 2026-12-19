@@ -287,6 +287,38 @@ For an illustrated actor, start with the existing head and a short recorded blin
 | [shmopixbzn · pipeline](https://x.com/shmopixbzn/status/2132583075552878937) | Creator | Identify the generation, conversion and display stages separately. |
 | [shmopixbzn · surface detail](https://x.com/shmopixbzn/status/2132583234688909417) | Creator | Baked fur illustrates why a texture cannot prove strand dynamics. |
 
+## Surcen’s VRoid and Blender tools
+
+We checked the 15 product listings in Surcen’s roundup. The tests in the last column are suggestions. The eye experiment below used our own Blender and three-vrm setup.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Surcen · VRoid and Blender roundup](https://x.com/SurcenVtuber/status/2133906376254734718) | Creator description | The author groups ten tools that run outside Blender and five Blender add-ons. Check each tool’s supported file format and editor version. |
+| [Surcen · Image to VRMA](https://surcen.booth.pm/items/8893102) | Product listing | Use a still for a pose study. Check the unseen elbow and wrist in profile before using the pose as a reference. |
+| [Surcen · Chest Fit](https://surcen.booth.pm/items/8806604) | Product listing | Place a grid on the garment to make texture stretch visible. Compare the resting pose with a reach. |
+| [Surcen · Reference Overlay](https://surcen.booth.pm/items/7763258) | Product listing | Lock the reference to the skull and nose bridge. Leave the pupils out of the alignment so the overlay can reveal gaze drift. |
+| [Surcen · VRoid Thumbnails](https://surcen.booth.pm/items/8800249) | Product listing | Find the intended source project by its preview, then check its version before exporting. |
+| [Surcen · VRM Material Effects Editor](https://surcen.booth.pm/items/8706892) | Product listing | Check a translucent accessory against the iris, fringe and lashes. Turn the head to expose sorting errors. |
+| [Surcen · Custom Item Slot Changer](https://surcen.booth.pm/items/8698281) | Product listing | After moving an item, check the editing panel, visibility, physics and export. The author warns that switching slots can affect editability. |
+| [Surcen · Parameter Clipboard](https://surcen.booth.pm/items/8697578) | Product listing | Compare transferred face and body settings on a copy of the VRoid project. Measure eye spacing again after the transfer. |
+| [Surcen · Custom Item Thumbnail Labeler](https://surcen.booth.pm/items/8704307) | Product listing | Label similar clothing variants so the tested garment can be identified in a larger library. |
+| [Surcen · Custom Item Base Template Remover](https://surcen.booth.pm/items/9220426) | Product listing | Test the cleaned item on a duplicate project. Check the silhouette and material list after reopening. |
+| [Surcen · Real-time Multi-Angle Preview](https://surcen.booth.pm/items/8578917) | Product listing | The listing limits this plug-in to VRoid Studio 1.26.0 on Windows. For other versions, capture matched views in the destination renderer. |
+| [Surcen · VRM Edge Trim](https://surcen.booth.pm/items/9396821) | Product listing | Check generated ruffles at the seam, under a raised arm and through a seated pose. Inspect the extra geometry after export. |
+| [Surcen · Spring Bone Preview](https://surcen.booth.pm/items/8575815) | Product listing | Compare a fast turn and stop in Blender and in the player. Measure the tip relative to the head to isolate spring motion. |
+| [Surcen · VRM Toggle Helper](https://surcen.booth.pm/items/8651657) | Product listing | The listing specifies VRM 0.x and MToon. Check the model version before planning accessory toggles. |
+| [Surcen · VRM Collider UX](https://surcen.booth.pm/items/8656776) | Product listing | Inspect the referenced bone, group, offset and exported radius. Check a side lock against the cheek and shoulder at maximum turn. |
+| [Surcen · Multi Angle Photoshoot](https://surcen.booth.pm/items/8690977) | Product listing | Render front, three-quarter and profile views of the same gaze. Keep the expression, light and simulation state fixed between cameras. |
+
+### When the whites appear to follow the pupils
+
+A sideways glance exposed a pink patch beneath one actor’s iris. The original white surface stayed still during gaze, but its texture contained skin color. A second problem showed up in motion. The controller multiplied gaze by the square of the open-lid fraction, so half-closed eyes kept only a quarter of the intended horizontal displacement.
+
+1. Lock the head and camera. Hide the iris and highlights. Check the surface behind them from both sides. A white surface should extend under the entire path of the iris.
+2. Give the sclera its own material. Keep the iris and painted pupil together on a separate surface. Let lid shapes change the visible opening. Keep the gaze target active through a blink.
+3. With blink held constant, compare each vertex in head space against the same pose at neutral gaze. Test inward, outward, up and down on each eye at 0%, 25%, 50%, 75%, 90% and 100% closure. Across those 48 tests the gaze control moved neither sclera nor the opposite iris. Each tested iris moved at least 3.9 mm. This is a measurement on one rig, not a target for eye size or travel.
+4. Reopen the export. Inspect the whites at either corner, the glints against the upper lid and the first frame after reopening. Check the controller separately if the exported shapes work in isolation but the pupil still snaps back in motion.
+
 ## Mazat and imported VRM characters
 
 Try a round trip without edits before changing a finished actor. Mazat preserved the face of one custom VRM 1.0 character in our test. The editor recognized only some of its controls, and the metadata changed. Keep the original file and compare three things separately.
