@@ -41,6 +41,34 @@ This is a proposed lab test for an existing anime head. It needs an independent 
 
 Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
+## Eye layers and gaze during a head turn
+
+When the white of an eye appears to slide, isolate three things first. Where did the iris move? Did the eyelid change the visible opening? Did the white itself deform? A screenshot alone can make all three look alike.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [폼폼 · six-layer Blender eye](https://x.com/opg_092/status/2134199579554017649) | Sample | Pause at 0:11 for the exploded mesh. The white, iris with pupil, lid shadow, highlights, lashes and eyelid crease are separate. The diagram assigns 1,408 of 2,564 triangles to the lashes. At 0:32 compare the highlight depth with the iris. Check the assembled face at 0:42. Test eye bones and `lookLeft` separately when adapting this design. |
+| [Ibushi Maru · one illustration in parts](https://x.com/ibushi_maru/status/2134140573712003493) | Creator | The author describes using Astra to animate separated artwork with code. Compare the two eyes as the face turns, especially where the far lashes meet the outline. |
+| [Face Gaze · interactive view](https://face-gaze.ibushimaru.chatgpt.site/) | Sample | In version 1.1, dragging up and right changed the cheek outline, exposed one ear and narrowed the far eye. Reset, then try moving the gaze separately. This illustrates the projection a viewer sees. It does not establish how the back of a head is built. |
+| [Sayaka · StandRig update](https://x.com/sayaka_aiart/status/2134176030479012276) | Creator | The author identifies the second clip with the wide turn as Live2D. Use the first clip for the StandRig comparison. The reported Rust speedup needs a matched workload before it can inform a performance budget. |
+| [StandRig · layered artwork and pose grid](https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/README.en.md) | Project | A generic 3D head guides 25 editable 2D poses over ±40° yaw and ±30° pitch. Start with separated PSD layers. Check the projected head beside the resulting art meshes at the same angle. |
+| [StandRig · side hair and missing artwork](https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/docs/HEAD-XY.md#L54-L58) | Guide | Preserve the near lock’s width over the ear. Adjust the far lock toward the cheek below eye level. Watch for a dent at the temple or a tip crossing the mouth. The guide warns at line 103 that a turn can expose missing paint. |
+| [StandRig · what survives the IK step](https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/docs/GEOMETRY.md#L195) | Guide | In this projection workflow the skeleton and IK generate candidate keys. Playback uses the saved mesh keys and optional draw order and color keys. Keep the authoring request if the pose will need solving again. A low average projection error can still hide one wrong eyelid. |
+
+### Test the gaze driver before rebuilding the eye
+
+**Local measurement, 19 December 2026.** We checked three loaded VRMs outside episode playback. With the head fixed and automatic tracking off, we compared two independent inputs against neutral. First set both normalized eye bones to +0.21 radians around local Y. Reset, then set only `lookLeft` to 1. After each update, transform skinned vertices into the raw head bone’s local frame. Count vertices whose displacement exceeds 0.01 mm. Restore neutral and verify the initial positions return.
+
+| Rig | Eye-white vertices moved by bone rotation | Eye-white vertices moved by `lookLeft` |
+| --- | --- | --- |
+| Hikari Cel 09 | 0 of 290 | 89 of 290 |
+| Hinata 04B | 0 of 546 | 0 of 546 |
+| Vera | 0 of 546 | 0 of 546 |
+
+Both inputs moved all 722 sampled Hikari iris vertices. On that rig, `lookLeft` also moved 858 of 1,351 lash vertices. An artist may move the rim and lashes together to shape the opening. Inspect the central white and rim separately before removing a binding. These counts describe geometry only. A texture offset or occlusion can change the image without moving a vertex.
+
+**Next check.** Hold the gaze target fixed, turn the head in both directions and blink halfway through each turn. Repeat with a flat material. Track the two lid corners, pupil center and lash edge. Check whether the lid shadow and highlight disappear under the closing lid. If a bone and an expression both drive the iris, test each alone before enabling them together.
+
 ## Painted parts, hair and movement
 
 Use one turned blink to test the hair, cheek and lid together before making an entire cast.
@@ -386,6 +414,22 @@ When a face, costume and performance already work, try borrowing proportions bef
 **What changed in this test.** At nine extra cut positions per side between 0.225 and 1.0, the mean absolute difference across the four limits fell from 11.8 to 5.3 mm after scaling to the target arm length. These samples use the same pair as the fit. They measure agreement with the reference in the rest pose, without establishing anatomical accuracy or better motion. Only the position and normal arrays of the skin and adjoining panel changed. A crease remained at high elevation.
 
 **Check movement separately.** Compare the same frame at rest, horizontal, overhead and during a turn. Initialize both sets of spring bones after positioning the characters. Otherwise hair and clothing can start on opposite trajectories. If a crease appears only on a reach, inspect the bend weights and try a corrective driven by arm elevation before changing the resting silhouette again.
+
+## Building a character from multiple views
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [LANDO · six views and a turnaround](https://x.com/land0jp/status/2134271231612649817) | Creator | This Blender experiment bypasses Tripo. Four T-pose views plus a top and bottom view supply palm and sole references. The artist adds a generated turn, splits hair into fringe, left, right and back, then adjusts the part at the crown. At 0:07 compare the two raised hands in the reference and the result. The author leaves out the measurement procedure. |
+| [LANDO · credits for the eyes and hair](https://x.com/land0jp/status/2134271619019452537) | Reference | This reply points to the six-layer eye and Miura’s reference sheets. It connects the examples without independently verifying the resulting topology. |
+| [Miura · reference angles](https://x.com/YouMiurakKRF/status/2132633238791458907) | Creator | The artist describes using PixAI concept art, many angles and strongly shaded clay renders. Compare the root of a lock against a fixed skull landmark before trusting a shaded groove as a part boundary. |
+| [Tripo hashtag](https://x.com/hashtag/Tripo?src=hashtag_click) | Lead | Search results change. The two posts below identify the specific workflows found here. |
+| [Sayaka · Smart Mesh P2.0 production sequence](https://x.com/sayaka_aiart/status/2103669362196619546) | Creator | Paid partnership. The creator downloads the generated mesh, cleans up parts and topology, then reimports it for Smart UV and texturing. Head and body assembly, rigging, expressions and secondary motion still follow. Compare the untextured neck boundaries before committing to UVs. |
+| [Adnyer · Tripo hair, tip 02](https://x.com/SU_adnyer/status/2128436588367532347) | Creator | An independently generated fringe can carry a second scalp shell. Hide the main skull and inspect the underside of the bangs. Mark the unwanted shell separately from the root overlap needed to cover the part. |
+| [Guruten · character assembly](https://x.com/guruten2012/status/2134186754072777170) | Sample | The standing viewer shows a clothed model with a height scale. The creator describes bones as the next step. A neutral pose leaves elbow weighting and sleeve clearance untested. |
+| [Guruten · earlier desktop comparison](https://x.com/guruten2012/status/2134181605367505173) | Creator | The quoted post describes bringing the character and reference cards together on desktop after running into manual adjustment limits in Muse. Keep the card and the mesh available for separate inspection. |
+| [Hakura · outfit sheets 02–16](https://x.com/haku_Degozaimas/status/2134193564238368963) | Sample | The first sheet separates a sports outfit into a main silhouette, individual garments, accessories and detail views. Use the fifteen-image collection for design reference. A garment sheet leaves the back surfaces, seams and deformation weights to the modeler. |
+
+**Proposed comparison.** Keep the same approved head and the same camera. Try a continuous hair mesh and a version with separate fringe, sides and back. Inspect the untextured roots first, then compare the ear on both sides through a turn. Replay a shoulder lift and a fast stop to expose hair passing through the neck. Reserve an independently drawn angle for judging identity. A turnaround generated from the input sheet can help guide construction but cannot independently confirm the result.
 
 ## Choosing a Tripo experiment
 

@@ -160,6 +160,62 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/opg_092/status/2134199579554017649",
+    "title": "폼폼 · six-layer Blender eye",
+    "evidence": "Sample",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Pause at 0:11 for the exploded mesh. The white, iris with pupil, lid shadow, highlights, lashes and eyelid crease are separate. The diagram assigns 1,408 of 2,564 triangles to the lashes. At 0:32 compare the highlight depth with the iris. Check the assembled face at 0:42. Test eye bones and lookLeft separately when adapting this design.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/ibushi_maru/status/2134140573712003493",
+    "title": "Ibushi Maru · one illustration in parts",
+    "evidence": "Creator",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "The author describes using Astra to animate separated artwork with code. Compare the two eyes as the face turns, especially where the far lashes meet the outline.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://face-gaze.ibushimaru.chatgpt.site/",
+    "title": "Face Gaze · interactive view",
+    "evidence": "Sample",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "In version 1.1, dragging up and right changed the cheek outline, exposed one ear and narrowed the far eye. Reset, then try moving the gaze separately. This illustrates the projection a viewer sees. It does not establish how the back of a head is built.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/sayaka_aiart/status/2134176030479012276",
+    "title": "Sayaka · StandRig update",
+    "evidence": "Creator",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "The author identifies the second clip with the wide turn as Live2D. Use the first clip for the StandRig comparison. The reported Rust speedup needs a matched workload before it can inform a performance budget.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/README.en.md",
+    "title": "StandRig · layered artwork and pose grid",
+    "evidence": "Project",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "A generic 3D head guides 25 editable 2D poses over ±40° yaw and ±30° pitch. Start with separated PSD layers. Check the projected head beside the resulting art meshes at the same angle.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/docs/HEAD-XY.md#L54-L58",
+    "title": "StandRig · side hair and missing artwork",
+    "evidence": "Guide",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "Preserve the near lock’s width over the ear. Adjust the far lock toward the cheek below eye level. Watch for a dent at the temple or a tip crossing the mouth. The guide warns at line 103 that a turn can expose missing paint.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sayaka-aiart/StandRig/blob/159639bb3e1584e3bcf1d26c1c9792ee52514d46/docs/GEOMETRY.md#L195",
+    "title": "StandRig · what survives the IK step",
+    "evidence": "Guide",
+    "topic": "Eye layers and gaze during a head turn",
+    "note": "In this projection workflow the skeleton and IK generate candidate keys. Playback uses the saved mesh keys and optional draw order and color keys. Keep the authoring request if the pose will need solving again. A low average projection error can still hide one wrong eyelid.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/dextune/status/2133426968519475562",
     "title": "Dextune · split a drawing",
     "evidence": "Creator",
@@ -1717,6 +1773,78 @@ const sources = [
     "evidence": "Reference",
     "topic": "VRoid arm shapes on an existing VRM",
     "note": "The documented Hub interface covers avatar access. For local body modeling, check the editor or work from an export.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/land0jp/status/2134271231612649817",
+    "title": "LANDO · six views and a turnaround",
+    "evidence": "Creator",
+    "topic": "Building a character from multiple views",
+    "note": "This Blender experiment bypasses Tripo. Four T-pose views plus a top and bottom view supply palm and sole references. The artist adds a generated turn, splits hair into fringe, left, right and back, then adjusts the part at the crown. At 0:07 compare the two raised hands in the reference and the result. The author leaves out the measurement procedure.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/land0jp/status/2134271619019452537",
+    "title": "LANDO · credits for the eyes and hair",
+    "evidence": "Reference",
+    "topic": "Building a character from multiple views",
+    "note": "This reply points to the six-layer eye and Miura’s reference sheets. It connects the examples without independently verifying the resulting topology.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/YouMiurakKRF/status/2132633238791458907",
+    "title": "Miura · reference angles",
+    "evidence": "Creator",
+    "topic": "Building a character from multiple views",
+    "note": "The artist describes using PixAI concept art, many angles and strongly shaded clay renders. Compare the root of a lock against a fixed skull landmark before trusting a shaded groove as a part boundary.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/hashtag/Tripo?src=hashtag_click",
+    "title": "Tripo hashtag",
+    "evidence": "Lead",
+    "topic": "Building a character from multiple views",
+    "note": "Search results change. The two posts below identify the specific workflows found here.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/sayaka_aiart/status/2103669362196619546",
+    "title": "Sayaka · Smart Mesh P2.0 production sequence",
+    "evidence": "Creator",
+    "topic": "Building a character from multiple views",
+    "note": "Paid partnership. The creator downloads the generated mesh, cleans up parts and topology, then reimports it for Smart UV and texturing. Head and body assembly, rigging, expressions and secondary motion still follow. Compare the untextured neck boundaries before committing to UVs.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/SU_adnyer/status/2128436588367532347",
+    "title": "Adnyer · Tripo hair, tip 02",
+    "evidence": "Creator",
+    "topic": "Building a character from multiple views",
+    "note": "An independently generated fringe can carry a second scalp shell. Hide the main skull and inspect the underside of the bangs. Mark the unwanted shell separately from the root overlap needed to cover the part.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/guruten2012/status/2134186754072777170",
+    "title": "Guruten · character assembly",
+    "evidence": "Sample",
+    "topic": "Building a character from multiple views",
+    "note": "The standing viewer shows a clothed model with a height scale. The creator describes bones as the next step. A neutral pose leaves elbow weighting and sleeve clearance untested.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/guruten2012/status/2134181605367505173",
+    "title": "Guruten · earlier desktop comparison",
+    "evidence": "Creator",
+    "topic": "Building a character from multiple views",
+    "note": "The quoted post describes bringing the character and reference cards together on desktop after running into manual adjustment limits in Muse. Keep the card and the mesh available for separate inspection.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/haku_Degozaimas/status/2134193564238368963",
+    "title": "Hakura · outfit sheets 02–16",
+    "evidence": "Sample",
+    "topic": "Building a character from multiple views",
+    "note": "The first sheet separates a sports outfit into a main silhouette, individual garments, accessories and detail views. Use the fifteen-image collection for design reference. A garment sheet leaves the back surfaces, seams and deformation weights to the modeler.",
     "source": "research.md"
   },
   {
