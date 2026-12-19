@@ -287,6 +287,23 @@ For an illustrated actor, start with the existing head and a short recorded blin
 | [shmopixbzn · pipeline](https://x.com/shmopixbzn/status/2132583075552878937) | Creator | Identify the generation, conversion and display stages separately. |
 | [shmopixbzn · surface detail](https://x.com/shmopixbzn/status/2132583234688909417) | Creator | Baked fur illustrates why a texture cannot prove strand dynamics. |
 
+## Mazat and imported VRM characters
+
+Try a round trip without edits before changing a finished actor. Mazat preserved the face of one custom VRM 1.0 character in our test. The editor recognized only some of its controls, and the metadata changed. Keep the original file and compare three things separately.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Pauly · Mazat announcement](https://x.com/PaulyEulerA/status/2133976256299573458) | Creator description | The demo introduces an editor for rigged anime, chibi and PS2-style game characters. Check whether a feature shown on a template also works on an imported rig. |
+| [Mazat Studio](https://mazat.maravilla.fun/studio/) | Editor | Try a built-in character, then open a copy of a self-contained VRM and compare the available categories. |
+| [Mazat · MCP tools](https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/tools/mcp.js#L173-L222) | Local test | The server listed eight tools. We called inspect_avatar and matched all 18 material names in the input. The listing identifies which meshes use a material. A shared material can affect more pieces than its name suggests. |
+| [Imported part detection](https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/src/compose.js#L357-L386) | Local test | editableParts found nine used materials with base textures. Our character lacked the expected Face node and iris naming pattern. A working eye rig can still fail the editor’s face check. |
+| [Editor category rules](https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/src/editor.js#L400-L415) | Source review | Face detection also gates Hair and Body on imports. The test character qualified for Clothes, Shading and Motion. Check these conditions before spending time renaming materials or rebuilding a rig. |
+| [VRM packing and project source](https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/src/avatar.js#L81-L164) | Local test | Both projectSource and the export path wrote a blank author entry and omitted version, avatarPermission, commercialUsage, allowRedistribution and modification on the test file. Check credit and permissions against the source before sharing an export. |
+
+1. **Rig data.** At commit `235ef9f` we used Node 24, an import recipe, `compose` and `packAvatar`. The embedded binary matched byte for byte. All 54 humanoid bones, 139 expressions, 531 morph bindings and 22 spring chains survived. We tested the code path locally, without uploading the actor.
+2. **Visible motion controls.** Load both files in fresh instances of the same three-vrm player. Hold the camera, light and pose constant. Render rest, a smiling open vowel, a rounded vowel and a closed-eye laugh at 0°, 45° and 76°. The twelve 384 × 384 image pairs had zero differing pixels. This checks static poses. Play a head turn and stop separately to test spring timing.
+3. **Editability and credit.** Record which categories open and compare the original and exported VRM metadata. A perfect render match cannot tell you whether the artist can keep editing or whether the credit survived.
+
 ## VRoid arm shapes on an existing VRM
 
 When a face, costume and performance already work, try borrowing proportions before replacing the body. In one test, a VRoid export supplied the shape of the upper arms. The target kept its own mesh connectivity, textures, skeleton, weights and face controls. The experiment used two local exports and Blender. The Studio bridge below is an option for authoring more reference shapes.

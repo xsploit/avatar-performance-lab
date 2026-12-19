@@ -1456,6 +1456,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/PaulyEulerA/status/2133976256299573458",
+    "title": "Pauly · Mazat announcement",
+    "evidence": "Creator description",
+    "topic": "Mazat and imported VRM characters",
+    "note": "The demo introduces an editor for rigged anime, chibi and PS2-style game characters. Check whether a feature shown on a template also works on an imported rig.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://mazat.maravilla.fun/studio/",
+    "title": "Mazat Studio",
+    "evidence": "Editor",
+    "topic": "Mazat and imported VRM characters",
+    "note": "Try a built-in character, then open a copy of a self-contained VRM and compare the available categories.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/tools/mcp.js#L173-L222",
+    "title": "Mazat · MCP tools",
+    "evidence": "Local test",
+    "topic": "Mazat and imported VRM characters",
+    "note": "The server listed eight tools. We called inspect_avatar and matched all 18 material names in the input. The listing identifies which meshes use a material. A shared material can affect more pieces than its name suggests.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/src/compose.js#L357-L386",
+    "title": "Imported part detection",
+    "evidence": "Local test",
+    "topic": "Mazat and imported VRM characters",
+    "note": "editableParts found nine used materials with base textures. Our character lacked the expected Face node and iris naming pattern. A working eye rig can still fail the editor’s face check.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/src/editor.js#L400-L415",
+    "title": "Editor category rules",
+    "evidence": "Source review",
+    "topic": "Mazat and imported VRM characters",
+    "note": "Face detection also gates Hair and Body on imports. The test character qualified for Clothes, Shading and Motion. Check these conditions before spending time renaming materials or rebuilding a rig.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/maravillalabs/mazat/blob/235ef9f24057759fb42347df7ea4d60bb1aef7cd/src/avatar.js#L81-L164",
+    "title": "VRM packing and project source",
+    "evidence": "Local test",
+    "topic": "Mazat and imported VRM characters",
+    "note": "Both projectSource and the export path wrote a blank author entry and omitted version, avatarPermission, commercialUsage, allowRedistribution and modification on the test file. Check credit and permissions against the source before sharing an export.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/mcjo79/vroid-mcp",
     "title": "VRoid Studio MCP bridge",
     "evidence": "Project documentation",
