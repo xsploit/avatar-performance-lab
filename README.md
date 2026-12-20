@@ -44,6 +44,7 @@ For example, Hikari’s revised jaw tracked the 2D outline more closely in 50 of
 | A Live2D Cubism or Inochi2D rig | [Check masks and parameter transfer](skills/inochi-25d-rigging/references/bridge.md) | Pause just before a turned blink closes. Does the iris leak through the lash? |
 | A VRM or Blender model | [Measure the silhouette](skills/anime-avatar-transfer/references/outline.md) and [compare the same pose](skills/anime-avatar-transfer/references/compare.html) | Keep a front view fixed while checking the far eye and lip at both profiles. |
 | A performance that lost its expression | [Follow the recorded movement](skills/anime-avatar-transfer/references/performance.md) | Mute one input and compare the final values, then the rendered pixels. |
+| A retargeted motion with clipping or sliding | [Check arm contact and planted feet](skills/anime-avatar-transfer/references/performance.md#check-arms-and-feet-after-retargeting) | Does the hand clear the thigh between keys? Does the toe stay planted while the heel lifts? |
 
 Read [the measured outcomes and failed attempts](skills/anime-avatar-transfer/references/cases.md) alongside the [annotated sources](skills/anime-avatar-transfer/references/research.md). The measurements are specific to the tested characters and shots.
 

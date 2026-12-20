@@ -2,6 +2,8 @@
 
 The [searchable catalog](catalog.html) also includes every linked study from the earlier rigging chapters. The notes below separate observations from creator descriptions, suggestions and leads. Dates, availability and product behavior can change. A link records provenance, not a license to redistribute a model.
 
+For the local measurements behind the eye, full-body contact and MotionBricks experiments, see [performance tests on the exported actors](performance.md). The notes include the failed walk and the checks that missed it.
+
 ## Face shape through a turn
 
 Start with the [matched jaw and camera studies](cases.md). Hold the pose and move the camera, then reverse the test. Protect a view the modeler has never used for fitting.

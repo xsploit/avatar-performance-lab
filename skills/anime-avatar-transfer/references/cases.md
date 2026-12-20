@@ -16,6 +16,8 @@ Use [Rig records in the library](catalog.html) for the individual controls, driv
 | Podcast 03–08 | Original guest artwork, paired materials, shoulders, profiles and fitted depth. | Some corrections are authored for a small set of cameras, with remaining wig and silhouette complaints. |
 | Actor 09 Cel 03–06 and Hair 09 | Alternative with a proper 3D head, smoother tracking, illustrated details and measured shoulder corrections. | The 3D actor, Blender composite and portable VRM do not share every effect. |
 | Cel 07, Cel 08 and Director 01 | Two jaw shapes compared with the source puppet. Director retained the revised face and added controls. | Shape, expression playback and rendering each need their own check. |
+| Eye Atelier, Hikari 01 and Hinata 01–02 | Isolating six eye layers exposed a blink leak on Hinata when lashes were hidden. The corrected export passed the same views. | Pixel visibility alone cannot establish surface contact. |
+| Avatar Motion, Rooftop and MotionBricks | [Test the baked performance](performance.md) against the source, with independent arm, leg and foot checks. | The walk with no support window is unscored. The seated VRMA retained 7.58 mm of peak slip. |
 
 ## Jaw shape and camera angle
 

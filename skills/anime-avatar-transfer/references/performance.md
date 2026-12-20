@@ -71,3 +71,47 @@ Use the audio clock. At 48 kHz and 60 Hz there are 800 samples per animation int
 Measure input, mapped channels, solved vertices and displayed frames independently. Compare position, velocity and changes of velocity. Split at intentional cuts. Mask a moving feature in the final frames to catch a frozen actor over an animated background. Confirm a quiet hold with the source before labeling a duplicate frame a hitch. Check frame timestamps and audio onset, playback at native speed, and the encoded file. A 60 fps container, a refresh counter and 60 distinct actor updates are different observations.
 
 A useful test card includes the same crop and timecode, speaker and listener, a held blink at yaw, a stopped turn with hair on and off, a quiet sentence and a strong reaction. Record median, 95th percentile, worst frame and human notes. Keep diagnostic turns separate from the performance cut.
+
+## Test blinks without the lashes
+
+**Local experiments, 19 December 2026.** Hinata’s closed eyes passed every pose until we hid the lashes and lid creases. A walking clip passed the arm checks even while the actor tumbled. Test one claim at a time and keep the failures alongside the numbers.
+
+On Hikari and Hinata, the six visible parts were the white, iris with pupil, upper lid shadow, main reflections, lashes and lid crease. Hide each part by itself with both eyes open. Verify that pixels change on both sides of the image. Exercise the reflection size (`CatchlightPulse`) and lid shadow (`LidShadeSoft`) independently. Then test eye-bone rotation and gaze expressions separately with the head fixed. A moving iris can conceal a moving eye white.
+
+For the blink test, hold closure at three head angles (−46°, 0°, +46°) and nine gaze directions. Hide the iris, reflections and white one at a time. A change reveals a visible part. Repeat with lashes and creases disabled. In Three VRM, both original exports passed all 27 poses with lashes. Without them, Hikari passed and Hinata leaked in 6 poses. Correcting Hinata’s upper fold in the blink targets cleared all six while preserving the neutral front view. The largest adjustment was 0.32 mm on this rig. See the [eye studies and pixel thresholds](research.md) for the visibility test and wink checks.
+
+## Check arms and feet after retargeting
+
+When a hand crosses the body, first freeze the failing frame. Check whether the wrist missed its target, the elbow took the wrong route or the sleeve crossed the skin. A wrist can hit its target through the thigh. Across six shots including a phone grip, a seated gesture and a walking turn, adding leg surfaces to a torso-only solve removed eight flagged samples on Vera and two on Hinata.
+
+1. **Replay a matched baseline.** Save the original bone motion, root translation, gaze, finger pose, targets and shot boundaries. Reset the solver before each new source pose. Keep timing, wardrobe, grounding and cameras identical between passes. Inspect the front and side from fixed cameras.
+2. **Solve the whole pose.** Bind contact surfaces to the dressed actor at rest. Couple pelvis and spine corrections with both limb chains. Respect elbow and knee flexion, reach and planted supports. Pin a grip to a moving prop in prop space. Reject infeasible targets and revise the reach. Feeding a failed pose into the next frame can turn one bad key into a sustained twist.
+3. **Check the baked result.** Smooth rotation seeds only inside a shot, then solve contacts again. Reopen the output and intersect the actual deformed triangles independently of the solver. Count each affected frame once. Record the worst body pair, frame, wrist error and any retries. Check the approach and release as well as the hold.
+4. **Sample between keys.** In the six-shot test we interpolated local transforms and morph weights at 25%, 50% and 75% between frames within each shot, without running the solver again. The 1,926 extra samples had no detected arm crossings. Faster movement may need denser sampling.
+
+### What the tests covered
+
+| Offline replay | Frames sampled | Frames with arm or hand crossings before | After | Important qualification |
+| --- | ---: | ---: | ---: | --- |
+| Six selected shots across three actors | 648 | 648 | 0 | These selected shots cannot estimate the rate across an episode. |
+| Hikari rooftop, ten VRMA clips | 2,160 | 685 | 0 | The renderer adjusted the top’s armhole. The crouch needed a retry. Check hand distance from the hip before the backflip. |
+| Hikari MotionBricks, eight BVHs and eight VRMAs | 4,344 | 2,601 | 0 | The baked replay also checked opposite arms and the floor. One walk failed the motion review. |
+
+A separate check across 29 other time windows found no flagged crossings or solver failures in 649 visible actor poses. Multiple actors can appear in one frame.
+
+The arm test counted proper triangle crossings against the trunk and legs. All three corners had to belong to the tested region with more than 72% skin weight. This leaves many blended shoulder seams out. Touches, coplanar overlap, full containment and collisions between samples can escape detection. Inspect the shoulder silhouette, fingers, hair, loose cloth, chair, table and props separately. We sampled these tests offline at 60 Hz. Live playback speed remains unmeasured.
+
+### Measure foot slip at the sole
+
+A heel can rise over a stationary toe. Track corresponding skinned shoe vertices from frame to frame, weighting those near the floor most heavily. For each stance, accumulate the horizontal displacement vectors and take the largest distance from the start. Summing step lengths instead would count back-and-forth jitter as travel.
+
+For a vertex, let `h` be its height above that shoe’s lowest point, averaged over the two frames. Weight its horizontal displacement by `exp(-h / width)` and divide the weighted sum by the sum of weights. Fit with a 2.4 mm width and measure again at 1.5 mm. This tests sensitivity to the chosen contact area. Also check absolute floor height so a hovering foot cannot pass on drift alone.
+
+| MotionBricks source | Scored stances | Median peak drift before | Median after | Worst after |
+| --- | ---: | ---: | ---: | ---: |
+| Full BVH takes with root travel | 63 | 22.90 mm | 0.48 mm | 2.24 mm |
+| Short VRMA transitions with travel removed | 22 | 382.20 mm | 1.13 mm | 7.58 mm |
+
+Both Hikari motion tests used the SixLayer 01 rig. We sampled the full BVHs (about 120 Hz) and the short VRMAs (30 Hz) at 60 Hz. The local exporter had stripped horizontal travel from these VRMAs. Reconstructing it from foot support accounts for part of their improvement. Some stance boundaries were adjusted by hand. Peak drift fell in all 85 scored stances. In 70 of them it stayed within 1 mm throughout. The worst residual was the left foot in the seated VRMA. The lowest sampled shoe point stayed within 0.36 mm of the floor during marked support, with no sampled sole vertex below it.
+
+**Keep an unscored category.** The VRMA walk tumbled and had no reliable stance. The run turned sharply and the skip pitched forward. The test interpolated isolated upper-body outliers in the run and walk. The presentation cut used the corresponding BVHs for all three actions. Record those substitutions before judging a retargeter or comparing formats.
