@@ -84,6 +84,8 @@ For the blink test, hold closure at three head angles (−46°, 0°, +46°) and 
 
 **Check the control rig first.** In the [Rigify tests on Hikari and Hinata](research.md), a wrist moved and reset cleanly even when the upper arm was mapped to the shoulder. Save the original humanoid role-to-bone table. After rig generation, verify the chain from shoulder through fingertips and test a curl toward each palm. Move the wrist toward the chest and check the evaluated skin. Keep the source armature until an exported test has passed the same checks in its destination player.
 
+**Check the elbow in profile even when the wrist lands correctly.** During the Rigify to VRMA test, preserving the original arm lengths fixed the reach but left a severe twist on one forearm. Measure the wrist before contact correction, record how far the solver moves it, then compare the reloaded clip to the solved pose. Each measurement answers a different question.
+
 When a hand crosses the body, first freeze the failing frame. Check whether the wrist missed its target, the elbow took the wrong route or the sleeve crossed the skin. A wrist can hit its target through the thigh. Across six shots including a phone grip, a seated gesture and a walking turn, adding leg surfaces to a torso-only solve removed eight flagged samples on Vera and two on Hinata.
 
 1. **Replay a matched baseline.** Save the original bone motion, root translation, gaze, finger pose, targets and shot boundaries. Reset the solver before each new source pose. Keep timing, wardrobe, grounding and cameras identical between passes. Inspect the front and side from fixed cameras.

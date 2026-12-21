@@ -453,7 +453,21 @@ Each corner needed more than 72% weight on a bone in the selected region. These 
 
 The generated armatures carried matching morph binding records for all 391 Hikari and 421 Hinata expressions. Both started with **zero assigned VRM humanoid roles**. We selected only the generated rig and its rebound meshes for direct VRM export. Hikari’s export was cancelled. Hinata’s file retained 421 expression entries but only 15 humanoid roles and none of her six spring chains. Its `leftHand` pointed to `MCH-ROT-head`. We rejected that file.
 
-For a production test, keep both armatures. Bake a short performance onto the original deform skeleton using its rest transforms. Reopen the exported motion with the original avatar. Compare left and right grips, finger direction, planted feet, gaze, expression timing and spring behavior in the target player. This bake-back path remains to be tested on these actors.
+### Bake Rigify motion onto the original VRM skeleton
+
+**The original avatars played the corrected motion without a live contact solver.** We tested a seven-second greeting with a wave, a deliberately deep reach into the chest and an open palm. We sampled both endpoints at 60 Hz for 421 poses per actor. The generated rigs stayed in Blender. Only the motion went into the VRMA files.
+
+1. **Measure the transfer before solving contact.** Match bones by humanoid role. Remove each generated bone’s rest rotation from its evaluated world rotation, then express the result relative to its humanoid parent. Simply applying those rotations to the original skeleton lost up to 41.40 mm at Hikari’s wrist and 88.52 mm at Hinata’s. The segmented arm on the generated rig changed length during the reach.
+2. **Reconstruct the elbow.** Keep the original upper arm and forearm lengths. Project the generated elbow onto the plane perpendicular to the shoulder-to-wrist line to get the bend direction. Solve the two lengths toward the wrist in that plane. Resolve forearm roll about the resulting axis. In an early pass Hinata’s wrist was in position while the forearm twisted nearly 180° and pinched the elbow. Inspect the profile during the entire gesture.
+3. **Separate contact changes from transfer error.** Solve against each actor’s posed surfaces before export. Both hands were free to move. Contact correction moved a wrist by up to 71.00 mm on Hikari and 66.19 mm on Hinata. A fixed prop would require a separate grip test.
+4. **Reopen and compare.** We loaded each original, byte-checked VRM with Three VRM and its own VRMA with Three VRM Animation. Each clip carried 52 bone rotation tracks, hip translation and 13 expression curves. Replaying through the animation mixer reproduced solved joint positions within 0.001 mm and the tested expression weights within 0.000004 at the keys. Foot bone origins moved less than 0.003 mm over this standing take.
+
+| Actor | Peak wrist error before contact | Poses with arm/body crossings before contact | After VRMA reload | Crossings at additional midpoints |
+| --- | ---: | ---: | ---: | ---: |
+| Hikari | <0.001 mm | 110 / 421 | 0 / 421 | 0 / 420 |
+| Hinata | 0.711 mm | 300 / 421 | 0 / 421 | 0 / 420 |
+
+An independent triangle test checked arms and hands against trunk and leg regions. A separate arm-against-arm check also found zero crossings on reload. These tests count poses with at least one strict triangle crossing. They exclude mixed seams, coplanar touch, complete containment and loose accessories. A clear sample can still show a stiff wrist, a shoulder cutout or a hovering palm. The test did not establish sole contact, spring fidelity, prop handling or performance on other clips.
 
 ## VRoid arm shapes on an existing VRM
 
