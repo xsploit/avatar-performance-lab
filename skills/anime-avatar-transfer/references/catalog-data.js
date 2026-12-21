@@ -1776,6 +1776,38 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/nanoskript/vrm-rigify",
+    "title": "nanoskript · vrm-rigify",
+    "evidence": "Project",
+    "topic": "Rigify controls for a VRM actor",
+    "note": "Generate a control armature from an imported VRM. Rebind a copy of the meshes and check modifier order. The author flags naming conflicts with Rigify controls.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanoskript/vrm-rigify/blob/8a9b6042befb800ef61386b2a828e23d520fce95/vrm_rigify/__init__.py#L468-L499",
+    "title": "Stable 0.4.0 · rig generation",
+    "evidence": "Code",
+    "topic": "Rigify controls for a VRM actor",
+    "note": "Trace the metarig mapping, deform-bone renames and expression copy. A control with the right name can still have deformation disabled.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanoskript/vrm-rigify/blob/c872fe0daab1b6d6b96f7e884362016c4d2afbfc/vrm_rigify/__init__.py",
+    "title": "0.4.1-rc.1 · finger and secondary bone changes",
+    "evidence": "Preview code",
+    "topic": "Rigify controls for a VRM actor",
+    "note": "Compare rest axes before reusing finger curves. The preview fits the bend axis from the palm and transfers bone roll on selected chains.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/nanoskript/vrm-rigify/blob/c872fe0daab1b6d6b96f7e884362016c4d2afbfc/tests/test_harness.py",
+    "title": "Preview test harness",
+    "evidence": "Tests",
+    "topic": "Rigify controls for a VRM actor",
+    "note": "Check weighted groups, control dimensions, eye rest angles, bone roll and curl direction. Count how many fingers were actually exercised.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/mcjo79/vroid-mcp",
     "title": "VRoid Studio MCP bridge",
     "evidence": "Project documentation",

@@ -419,6 +419,42 @@ Try a round trip without edits before changing a finished actor. Mazat preserved
 2. **Visible motion controls.** Load both files in fresh instances of the same three-vrm player. Hold the camera, light and pose constant. Render rest, a smiling open vowel, a rounded vowel and a closed-eye laugh at 0°, 45° and 76°. The twelve 384 × 384 image pairs had zero differing pixels. This checks static poses. Play a head turn and stop separately to test spring timing.
 3. **Editability and credit.** Record which categories open and compare the original and exported VRM metadata. A perfect render match cannot tell you whether the artist can keep editing or whether the credit survived.
 
+## Rigify controls for a VRM actor
+
+**Use the generated rig for posing in Blender. Keep the original VRM skeleton for delivery.** In our test a hand moved correctly in Blender, yet the exported file assigned that hand to a head control. Check the role of each bone after export, even when the exporter reports success.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [nanoskript · vrm-rigify](https://github.com/nanoskript/vrm-rigify) | Project | Generate a control armature from an imported VRM. Rebind a copy of the meshes and check modifier order. The author flags naming conflicts with Rigify controls. |
+| [Stable 0.4.0 · rig generation](https://github.com/nanoskript/vrm-rigify/blob/8a9b6042befb800ef61386b2a828e23d520fce95/vrm_rigify/__init__.py#L468-L499) | Code | Trace the metarig mapping, deform-bone renames and expression copy. A control with the right name can still have deformation disabled. |
+| [0.4.1-rc.1 · finger and secondary bone changes](https://github.com/nanoskript/vrm-rigify/blob/c872fe0daab1b6d6b96f7e884362016c4d2afbfc/vrm_rigify/__init__.py) | Preview code | Compare rest axes before reusing finger curves. The preview fits the bend axis from the palm and transfers bone roll on selected chains. |
+| [Preview test harness](https://github.com/nanoskript/vrm-rigify/blob/c872fe0daab1b6d6b96f7e884362016c4d2afbfc/tests/test_harness.py) | Tests | Check weighted groups, control dimensions, eye rest angles, bone roll and curl direction. Count how many fingers were actually exercised. |
+
+### Why a moving wrist can pass a broken rig
+
+**Local test, 20 December 2026.** We ran Blender 5.2.0 LTS and VRM Add-on 4.10.5 in isolated background sessions on copies of Hikari SixLayer 01 and Hinata SixLayer 02. Both imported with 54 assigned humanoid roles. We ran the stock stable checks, then ran individual checks from the preview harness against each build so that a widget failure would not hide later failures.
+
+- **Hikari.** Stable covered all 70 weighted groups. The head widget measured 338 mm across for a 502 mm head-weighted span. The preview’s bone-roll test also flagged finger axes in the stable rig. The preview build passed the roll and curl checks.
+- **Hinata.** Stable missed eight weighted groups with her original names. They were the chest, head, hips, neck, eyes and shoulders. Prefixing all joint names cleared that check but both builds then fitted just 15 metarig bones. The upper-arm control lined up with the shoulder, the hand with the forearm, and the curl check found no usable finger masters. A wrist movement alone would have missed this error.
+- **Role-based rename.** On a fresh copy we matched the 54 humanoid roles by their VRM identifiers and gave just those nodes Hikari’s VRoid-style names. We verified that the binary data and all other JSON fields were unchanged. The preview fitted all 54, covered all 69 weighted groups and produced ten finger masters. This experiment reused names only. Preserve a reverse map for clips and scripts that address bones by name.
+
+### Check the mesh and the exported file separately
+
+We redirected the existing armature modifiers on 15 Hikari meshes and 12 Hinata meshes to the preview rigs. We retained the weights. The left-hand IK control moved by (−50, −80, −120) mm in armature space. Among vertices with more than 80% weight on that hand, median displacement was 152.64 mm on Hikari and 152.89 mm on the renamed Hinata. The opposite hand stayed still. Resetting the control returned the vertices to their rebound positions. Relative to the original imported rest meshes, maximum differences were 0.108 mm and 0.868 mm respectively.
+
+In a separate stress test we fitted the head control’s display width and height to 105% of the head-weighted span and crown offset. Both widget checks passed. We moved the left-hand IK target from rest toward the midpoint of the chest bone. With no collision solver, Blender’s BVH overlap test returned these counts of triangle pairs between the left forearm or hand and the trunk.
+
+| Actor | Rest | 65% | 80% | 90% | 100% | Reset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hikari | 0 | 0 | 0 | 24 | 124 | 0 |
+| Hinata with role-based names | 0 | 99 | 81 | 93 | 104 | 0 |
+
+Each corner needed more than 72% weight on a bone in the selected region. These counts depend on triangulation. They measure overlap in deliberately difficult poses, not depth or frequency during ordinary animation. Keep the [independent contact and foot checks](performance.md) after posing.
+
+The generated armatures carried matching morph binding records for all 391 Hikari and 421 Hinata expressions. Both started with **zero assigned VRM humanoid roles**. We selected only the generated rig and its rebound meshes for direct VRM export. Hikari’s export was cancelled. Hinata’s file retained 421 expression entries but only 15 humanoid roles and none of her six spring chains. Its `leftHand` pointed to `MCH-ROT-head`. We rejected that file.
+
+For a production test, keep both armatures. Bake a short performance onto the original deform skeleton using its rest transforms. Reopen the exported motion with the original avatar. Compare left and right grips, finger direction, planted feet, gaze, expression timing and spring behavior in the target player. This bake-back path remains to be tested on these actors.
+
 ## VRoid arm shapes on an existing VRM
 
 When a face, costume and performance already work, try borrowing proportions before replacing the body. In one test, a VRoid export supplied the shape of the upper arms. The target kept its own mesh connectivity, textures, skeleton, weights and face controls. The experiment used two local exports and Blender. The Studio bridge below is an option for authoring more reference shapes.
