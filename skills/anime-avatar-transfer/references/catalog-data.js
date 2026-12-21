@@ -184,6 +184,14 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/hossan-tk9004/FacialForge/blob/40f8a97a4dcffc382dc39b9c3b153385aed8de54/shape_revisions.py#L235-L270",
+    "title": "FacialForge · lip closure calculation",
+    "evidence": "Source code",
+    "topic": "Testing a facial control on an existing VRM",
+    "note": "Check which objects receive the closure shape. The calculation uses the basis plus the combined pose minus the open jaw.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/hossan-tk9004/FacialForge/blob/40f8a97a4dcffc382dc39b9c3b153385aed8de54/README/UserGuide.md",
     "title": "FacialForge · sculpt and review",
     "evidence": "Project documentation",
