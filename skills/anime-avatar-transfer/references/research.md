@@ -534,6 +534,26 @@ What do you want to find out about the character? Use the approved drawing as th
 
 Search the [library](catalog.html) for “Tripo” to find the separate multiview, rigging and Studio MCP references.
 
+## Gen3DtoVRM wardrobe switching
+
+**Reuse the actor and test one removable piece first.** Changing hair or clothing can preserve a carefully tuned face, skeleton and expression set. Check whether the player can hide the entire piece, including its outline, while the facial controller runs.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [ArachniJinVT · Gen3DtoVRM 2.02](https://x.com/ArachniJinVT/status/2134712179211567530) | Creator | The announcement introduces wardrobe changes, expression adjustments, SpringBone setup and browser previews. Verify the delivered VRM in the intended player. |
+| [Gen3DtoVRM · BOOTH listing](https://booth.pm/ja/items/8892966) | Product documentation | The author describes a T-pose humanoid mesh and a permitted VRM 1.0 reference. Image-to-mesh generation happens externally. Wardrobe can export per combination or use binary custom expressions and material changes in one file. |
+| [VRM 1.0 · binary expressions](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm-1.0/expressions.md) | Reference | A binary weight of 0.50 stays off. Test 0.51, then zero. Check the rendered surface as well as the expression value. |
+
+### Hair visibility in a live player
+
+**Local player test, 20 December 2026.** We added a synthetic binary expression in memory to Hikari SixLayer 01 and Hinata SixLayer 02. It drove the base color alpha of a tail hair material from one to zero. We used the lab’s Three VRM player with Three.js r170. BOOTH required sign-in for the download. We did not run the add-on or inspect an export from it.
+
+- **Check alpha and material sharing.** An opaque material remained visible on both actors. With alpha masking at 0.5, Hikari’s four primitives shared one material and its opacity reached −3. Giving each primitive its own material and binding produced the expected zero. Check for duplicate applications before splitting materials in a production asset.
+- **Check the outline and the scalp.** Hinata’s fill reached zero while the separate MToon outline stayed at one. We synchronized the outline opacity to the fill and updated its shader uniforms. Removing the ponytail also exposed a dark patch at the root. Inspect the uncovered surface before approving a hairstyle.
+- **Keep the wardrobe choice outside face animation.** The live face controller cleared the selection on all 120 steps per actor. Reapply it after the face controller, update the VRM, synchronize the outline and render. With the selection restored, both actors matched an independently hidden material reference on 120 of 120 frames each. Switching back restored opacity to one for the next 120 steps each.
+
+The image check compared the same pose at 640 × 640 from a rear three-quarter view. It counted pixels where any RGB channel differed by more than four levels out of 255. Hiding the target changed 13,107 pixels on Hikari and 22,093 on Hinata in the static control. The test covers one hair group per actor. Garment fit, skin weights, spring collisions and mouth or eyelid generation still need separate checks. When a player lacks the required material controls, try one VRM per outfit.
+
 ## Charakuru 2.0 and camera gaze
 
 Can an exported character track the camera without overriding a recorded glance? Separate the generated mesh, the controls stored in the VRM and the application choosing a target. Compare the [Hikari playback measurements](cases.md) before adding another eye controller.

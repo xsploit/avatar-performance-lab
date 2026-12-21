@@ -1960,6 +1960,22 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/ArachniJinVT/status/2134712179211567530",
+    "title": "ArachniJinVT · Gen3DtoVRM 2.02",
+    "evidence": "Creator",
+    "topic": "Gen3DtoVRM wardrobe switching",
+    "note": "The announcement introduces wardrobe changes, expression adjustments, SpringBone setup and browser previews. Verify the delivered VRM in the intended player.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://booth.pm/ja/items/8892966",
+    "title": "Gen3DtoVRM · BOOTH listing",
+    "evidence": "Product documentation",
+    "topic": "Gen3DtoVRM wardrobe switching",
+    "note": "The author describes a T-pose humanoid mesh and a permitted VRM 1.0 reference. Image-to-mesh generation happens externally. Wardrobe can export per combination or use binary custom expressions and material changes in one file.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/iskunzhenbai/status/2133450247531794681",
     "title": "Isk真白 · Charakuru overview",
     "evidence": "Lead",
