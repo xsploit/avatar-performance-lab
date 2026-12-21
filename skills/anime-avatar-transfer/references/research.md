@@ -43,6 +43,33 @@ This is a proposed lab test for an existing anime head. It needs an independent 
 
 Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
+## Testing a facial control on an existing VRM
+
+**Test what the camera sees when two controls run together.** A closed mouth at rest conceals a broken lip closure. Hold the jaw open, add the closure control, and compare the lip edges from the same camera. Keep the chin lowered as the lips meet.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [HOS Giken · FacialForge demo](https://x.com/hos_giken/status/2134619838614003944) | Sample | At 0:44–0:50 compare the Blender preview with the five reference views. Check whether the mouth corners hold their shape as the head turns. |
+| [FacialForge · Blender and Codex](https://github.com/hossan-tk9004/FacialForge) | Project | The v0.36.0 beta uses MetaHuman expressions and neutral views of the target character to prepare reference images. Review them before sculpting individual shape keys. |
+| [FacialForge · pose definitions](https://github.com/hossan-tk9004/FacialForge/blob/40f8a97a4dcffc382dc39b9c3b153385aed8de54/ue_capture.py) | Source code | The 52 channel names, neutral pose and combined jaw and lip pose are separate. Check the names against the exported player. |
+| [FacialForge · sculpt and review](https://github.com/hossan-tk9004/FacialForge/blob/40f8a97a4dcffc382dc39b9c3b153385aed8de54/README/UserGuide.md) | Project documentation | Inspect the front, both 45° views and both profiles. The tool derives `mouthClose` from `jawOpen` and a pose with the jaw lowered and lips together. |
+| [pillo916 · expression and hair studies](https://x.com/aigamedev916/status/2134577699754737746) | Sample | Image 2 separates lids, brows and combined poses. Image 3 compares the front with two 42° views. The author proposes shaping the front hair first on the next attempt. Save both side views to catch regressions. |
+
+### Five-view expression check on two finished actors
+
+**Local test, 20 December 2026.** We used the channel list at revision `40f8a97` to exercise the existing SixLayer exports in Three VRM with Three.js r170. We did not run the FacialForge sculpting agent. Both players exposed 52 of 52 names once we capitalized the first letter, such as `JawOpen`. Direct lookups with the source spelling returned zero matches on both files.
+
+We reset the expression weights between poses, drove each channel alone at one and rendered 640 × 640 orthographic views at 0°, ±45° and ±90°. We counted a pixel when any RGB channel changed by more than 4/255 relative to neutral. All five neutral views returned to baseline after the sweep on each actor.
+
+| Actor | Controls changing any front pixels | Controls changing any pixels across five views | Front pixels changed by adding closure at half / full jaw |
+| --- | ---: | ---: | ---: |
+| Hikari SixLayer 01 | 40/52 | 51/52 | 0 / 0 |
+| Hinata SixLayer 02 | 52/52 | 52/52 | 671 / 986 |
+
+For the last column we compared an open jaw with the same jaw plus `MouthClose`, both weights set to 0.5 or both set to 1. Hikari showed zero additional pixels above threshold at every angle. Her `JawOpen` drives a separate speech mesh as well as the face. Her `MouthClose` only targets the face. Hinata’s lips moved but still left a visible gap at full weight. Pixel counts detect change. Inspect the silhouette and lip contact separately.
+
+**First repair to try.** On a copy, sculpt the combined pose on every surface that opens, including the speech mesh. Derive the closure delta relative to the open pose. Verify that the jaw stays down, the lips meet, teeth stay inside, and the original neutral and vowel shapes survive export. Test speech playback separately.
+
 ## Eye layers and gaze during a head turn
 
 When the white of an eye appears to slide, isolate three things first. Where did the iris move? Did the eyelid change the visible opening? Did the white itself deform? A screenshot alone can make all three look alike.
@@ -533,6 +560,23 @@ What do you want to find out about the character? Use the approved drawing as th
 | [Facial Animation · Blender and Unity](https://github.com/mdj128/facial-animation) | Project | An alternative for testing a prepared speaking head before manually attaching it to a rigged body. Inspect mouth depth and dental placement before judging lip sync. |
 
 Search the [library](catalog.html) for “Tripo” to find the separate multiview, rigging and Studio MCP references.
+
+## Fitting a new outfit to an existing actor
+
+**Keep a copy of the approved body beside the new outfit.** Compare the face, shoulder width and limb lengths before accepting an automatic assembly. Fit the clothing to that body. Once the pieces line up, test a walk with the upper arm swinging past the sleeve and the elbow passing the waist.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Karasukami · modular character summary](https://x.com/karasukami_ai/status/2134606778491130059) | Commentary | This points to Siro’s example below. Count them as one project. |
+| [Karasukami · article and tutorial index](https://karasukami.com/en/news/siro3dcg-tripo-agentic-canvas-blender-dressup-3d-character/) | Secondary source | Follow the original tutorial to see which parts still needed hand fitting. |
+| [Siro 3D CG · outfit example](https://x.com/siro3dcg/status/2134225900963242106) | Creator | The creator generated parts separately in Tripo Agentic Canvas and assembled them in Blender. |
+| [Siro 3D CG · dressing an AI character](https://www.youtube.com/watch?v=rRUCTnlhrQY) | Tutorial transcript | At 4:25 the head, body, clothes and shoes enter assembly. At 4:39–4:56 the proportions fail. At 5:19–5:42 Blender proportional editing and Connected Only help isolate nearby strands. At 6:24–6:36 the walk exposes arm intrusion. At 7:16 the creator reuses the head and body for a second outfit. |
+| [Siro 3D CG · example files](https://siro-azarasi.booth.pm/items/9312668) | Listing | The listing offers uniform and casual versions in VRM and Blender formats. Files and skin weights were not inspected. |
+| [Tripo · Agentic Canvas guide](https://www.tripo3d.ai/product-doc/studio/agentic-canvas/agentic-canvas-guide) | Documentation | Use Control mode to inspect each part before spending credits on downstream steps. |
+| [Nabetaro · first refinement](https://x.com/_nbtr/status/2134324903654703173) | Creator | The initial post describes refining a Tripo and Charakuru avatar in Blender with Astra. |
+| [Nabetaro · three stages of refinement](https://x.com/_nbtr/status/2134631088895279392) | Creator | The creator reports another half day of adjustment while retaining existing bones. The raised-arm comparison is useful for the sleeve opening and shoulder contour. Bone retention alone says little about weight quality. |
+
+For an existing VRM, test only the replacement clothes and shoes first. Preserve the original skeleton, compare both armpits from the side and repeat the test after export. The wardrobe visibility checks below cover a different failure mode.
 
 ## Gen3DtoVRM wardrobe switching
 

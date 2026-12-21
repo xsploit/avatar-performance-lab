@@ -160,6 +160,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/hos_giken/status/2134619838614003944",
+    "title": "HOS Giken · FacialForge demo",
+    "evidence": "Sample",
+    "topic": "Testing a facial control on an existing VRM",
+    "note": "At 0:44–0:50 compare the Blender preview with the five reference views. Check whether the mouth corners hold their shape as the head turns.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/hossan-tk9004/FacialForge",
+    "title": "FacialForge · Blender and Codex",
+    "evidence": "Project",
+    "topic": "Testing a facial control on an existing VRM",
+    "note": "The v0.36.0 beta uses MetaHuman expressions and neutral views of the target character to prepare reference images. Review them before sculpting individual shape keys.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/hossan-tk9004/FacialForge/blob/40f8a97a4dcffc382dc39b9c3b153385aed8de54/ue_capture.py",
+    "title": "FacialForge · pose definitions",
+    "evidence": "Source code",
+    "topic": "Testing a facial control on an existing VRM",
+    "note": "The 52 channel names, neutral pose and combined jaw and lip pose are separate. Check the names against the exported player.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/hossan-tk9004/FacialForge/blob/40f8a97a4dcffc382dc39b9c3b153385aed8de54/README/UserGuide.md",
+    "title": "FacialForge · sculpt and review",
+    "evidence": "Project documentation",
+    "topic": "Testing a facial control on an existing VRM",
+    "note": "Inspect the front, both 45° views and both profiles. The tool derives mouthClose from jawOpen and a pose with the jaw lowered and lips together.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/aigamedev916/status/2134577699754737746",
+    "title": "pillo916 · expression and hair studies",
+    "evidence": "Sample",
+    "topic": "Testing a facial control on an existing VRM",
+    "note": "Image 2 separates lids, brows and combined poses. Image 3 compares the front with two 42° views. The author proposes shaping the front hair first on the next attempt. Save both side views to catch regressions.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/opg_092/status/2134199579554017649",
     "title": "폼폼 · six-layer Blender eye",
     "evidence": "Sample",
@@ -1957,6 +1997,70 @@ const sources = [
     "evidence": "Project",
     "topic": "Choosing a Tripo experiment",
     "note": "An alternative for testing a prepared speaking head before manually attaching it to a rigged body. Inspect mouth depth and dental placement before judging lip sync.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/karasukami_ai/status/2134606778491130059",
+    "title": "Karasukami · modular character summary",
+    "evidence": "Commentary",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "This points to Siro’s example below. Count them as one project.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://karasukami.com/en/news/siro3dcg-tripo-agentic-canvas-blender-dressup-3d-character/",
+    "title": "Karasukami · article and tutorial index",
+    "evidence": "Secondary source",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "Follow the original tutorial to see which parts still needed hand fitting.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/siro3dcg/status/2134225900963242106",
+    "title": "Siro 3D CG · outfit example",
+    "evidence": "Creator",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "The creator generated parts separately in Tripo Agentic Canvas and assembled them in Blender.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=rRUCTnlhrQY",
+    "title": "Siro 3D CG · dressing an AI character",
+    "evidence": "Tutorial transcript",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "At 4:25 the head, body, clothes and shoes enter assembly. At 4:39–4:56 the proportions fail. At 5:19–5:42 Blender proportional editing and Connected Only help isolate nearby strands. At 6:24–6:36 the walk exposes arm intrusion. At 7:16 the creator reuses the head and body for a second outfit.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://siro-azarasi.booth.pm/items/9312668",
+    "title": "Siro 3D CG · example files",
+    "evidence": "Listing",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "The listing offers uniform and casual versions in VRM and Blender formats. Files and skin weights were not inspected.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/product-doc/studio/agentic-canvas/agentic-canvas-guide",
+    "title": "Tripo · Agentic Canvas guide",
+    "evidence": "Documentation",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "Use Control mode to inspect each part before spending credits on downstream steps.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/_nbtr/status/2134324903654703173",
+    "title": "Nabetaro · first refinement",
+    "evidence": "Creator",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "The initial post describes refining a Tripo and Charakuru avatar in Blender with Astra.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/_nbtr/status/2134631088895279392",
+    "title": "Nabetaro · three stages of refinement",
+    "evidence": "Creator",
+    "topic": "Fitting a new outfit to an existing actor",
+    "note": "The creator reports another half day of adjustment while retaining existing bones. The raised-arm comparison is useful for the sleeve opening and shoulder contour. Bone retention alone says little about weight quality.",
     "source": "research.md"
   },
   {
