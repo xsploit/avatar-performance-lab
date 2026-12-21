@@ -1120,6 +1120,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/Stefan_3D_AI/status/2134698401338098055",
+    "title": "Stefan · lighter Kimodo setup",
+    "evidence": "Lead",
+    "topic": "Kimodo motion on a VRM skeleton",
+    "note": "The memory claim covers the encoder and motion model. Measure peak usage with the actual scene loaded.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ubaada/kimodo-qwen-adapter/tree/9d78389a1478e1e622adf80adf9448e449cb5973",
+    "title": "Qwen adapter and GLB tools",
+    "evidence": "Project",
+    "topic": "Kimodo motion on a VRM skeleton",
+    "note": "Generate a master motion once, then bake it onto each skeleton. The master stores rotations and root motion at 30 fps.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter",
+    "title": "Model card and weights",
+    "evidence": "Author benchmark",
+    "topic": "Kimodo motion on a VRM skeleton",
+    "note": "The 64-prompt retrieval test compares the default settings with the Llama baseline. It does not score feet or hand contact.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ubaada/kimodo-qwen-adapter/blob/9d78389a1478e1e622adf80adf9448e449cb5973/assets/quant_grid.svg",
+    "title": "Precision grid",
+    "evidence": "Author benchmark",
+    "topic": "Kimodo motion on a VRM skeleton",
+    "note": "The 32-prompt sweep reports 0.85 GB with both components at four bits. The script loads the motion model before converting it. Allow for a higher startup peak.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://huggingface.co/spaces/ubaada/kimodo-qwen-demo",
+    "title": "Interactive precision comparison",
+    "evidence": "Demo",
+    "topic": "Kimodo motion on a VRM skeleton",
+    "note": "Compare the same action across settings. Look for changes in direction, hand position and planted feet.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ubaada/kimodo-qwen-adapter/blob/9d78389a1478e1e622adf80adf9448e449cb5973/kimodo_glb.py#L415-L485",
+    "title": "Joint matching and animation baking",
+    "evidence": "Source code",
+    "topic": "Kimodo motion on a VRM skeleton",
+    "note": "Numeric keys in --bone-map index the first skin’s joint list. A scene node number can refer to a different joint.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/JunjunAi123/status/2133132524519920074",
     "title": "AIGC左君 · mannequin reference",
     "evidence": "Sample",

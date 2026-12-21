@@ -293,6 +293,25 @@ The entries below link to the projects. Suggestions are experiments. We checked 
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Project | Export timed mouthCues in JSON for a prerecorded line. Inspect the closed-mouth cue on P, B and M. Map the six basic and three optional shapes to the character before comparing with existing lip sync. |
 | [AnimeGANv2](https://github.com/TachibanaYoshino/AnimeGANv2) | Project | Use a stylization test to check palette and line drift across adjacent frames. |
 
+## Kimodo motion on a VRM skeleton
+
+Check the destination bones before judging a generated motion. A successful export can send an arm gesture to the wrong side or a head turn into a hair chain.
+
+| Source | Evidence | What to check |
+| --- | --- | --- |
+| [Stefan · lighter Kimodo setup](https://x.com/Stefan_3D_AI/status/2134698401338098055) | Lead | The memory claim covers the encoder and motion model. Measure peak usage with the actual scene loaded. |
+| [Qwen adapter and GLB tools](https://github.com/ubaada/kimodo-qwen-adapter/tree/9d78389a1478e1e622adf80adf9448e449cb5973) | Project | Generate a master motion once, then bake it onto each skeleton. The master stores rotations and root motion at 30 fps. |
+| [Model card and weights](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter) | Author benchmark | The 64-prompt retrieval test compares the default settings with the Llama baseline. It does not score feet or hand contact. |
+| [Precision grid](https://github.com/ubaada/kimodo-qwen-adapter/blob/9d78389a1478e1e622adf80adf9448e449cb5973/assets/quant_grid.svg) | Author benchmark | The 32-prompt sweep reports 0.85 GB with both components at four bits. The script loads the motion model before converting it. Allow for a higher startup peak. |
+| [Interactive precision comparison](https://huggingface.co/spaces/ubaada/kimodo-qwen-demo) | Demo | Compare the same action across settings. Look for changes in direction, hand position and planted feet. |
+| [Joint matching and animation baking](https://github.com/ubaada/kimodo-qwen-adapter/blob/9d78389a1478e1e622adf80adf9448e449cb5973/kimodo_glb.py#L415-L485) | Source code | Numeric keys in `--bone-map` index the first skin’s joint list. A scene node number can refer to a different joint. |
+
+**Local test, 20 December 2026.** We ran the mapper and animation-only baker at revision `9d78389` on three VRM 1.0 files. We compared each automatic pairing with the avatar’s declared humanoid roles. On Hikari SixLayer 01 and Hikari Depth, all 22 pairings matched. On Hinata SixLayer 02, the mapper returned 11 pairs and none matched. It picked a hair tip for the head and the left upper arm for the right upper arm.
+
+For an explicit map, look up each humanoid role in `extensions.VRMC_vrm.humanoid.humanBones`. Find the role’s node in `skins[0].joints` and use its **position in that array** as the key. Use the script’s SOMA label as the value. For these rigs, VRM `spine`, `chest` and `upperChest` map to `Spine1`, `Spine2` and `Chest`. Keep left and right separate. Rebuild the map after any export that reorders joints.
+
+**How to repeat the check.** Start with a neutral frame. In the next 22 frames, rotate one source joint at a time by 12° around global Z, keeping the other global rotations at identity. Bake, reload the animation and compare each intended target’s world rotation with its neutral frame. With explicit maps, all 22 targets on each actor reproduced the pulse within 0.01° and the translation track targeted the hips. This tests routing only. We did not run model inference or measure GPU memory. Before accepting a clip, check hand clearance, planted feet and target mesh intersections through the motion.
+
 ## Checking motion against video from multiple angles
 
 Ryan Florence keeps the reference video in view while he orbits the 3D performer. The front view lets you check timing. A second angle exposes choices about depth that the reference camera could never confirm. The editor timecodes below refer to its own timeline.
