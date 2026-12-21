@@ -72,6 +72,36 @@ Measure input, mapped channels, solved vertices and displayed frames independent
 
 A useful test card includes the same crop and timecode, speaker and listener, a held blink at yaw, a stopped turn with hair on and off, a quiet sentence and a strong reaction. Record median, 95th percentile, worst frame and human notes. Keep diagnostic turns separate from the performance cut.
 
+## Starting a shot in the middle of a walk
+
+**Keep the actor running while the camera changes.** A clip seek can put every bone on the correct frame while the hair starts from rest. If shots render in separate jobs, run the preceding motion off camera first. For these two walks, 30 frames of history at 60 Hz brought every measured difference below 0.2 mm. Other motions and rigs need their own check.
+
+**Local replay, 21 December 2026.** We sampled the MotionBricks walk on Hikari Master 02 and Hinata SixLayer 02 with Three.js r170 and Three VRM. Each cell is the largest distance from continuous playback over all tested cuts and spring endpoints, in millimetres relative to the head.
+
+| Actor | Endpoints | Start at cut | 8 frames early | 15 early | 30 early | Replay from zero |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hikari | 18 | 8.033 | 0.096 | <0.001 | <0.001 | 0 |
+| Hinata | 15 | 50.527 | 27.687 | 10.700 | 0.180 | 0 |
+
+1. Sample the walk at frame zero, update the humanoid and world transforms and reset the spring solver in that pose. Advance once per frame at a fixed 1/60 second through frame 510. Save each spring joint’s child position in the raw head bone’s coordinate system.
+2. Test frames 60 through 510 at intervals of 30, plus frame 428. For each of those 17 cuts, reset at the chosen earlier frame and replay through the cut. For zero history, measure immediately after the reset. Compare corresponding points by Euclidean distance.
+3. At each cut, take the largest error across the points. With no history the median of those maxima was 4.28 mm for Hikari and 37.32 mm for Hinata. The peaks occurred at frames 300 and 270 respectively. Repeating in reverse cut order with the full VRM update reproduced the zero, 15 and 30 frame results.
+
+This measured joint positions offline. To judge visibility, render both takes from the same camera and compare the outline at the first displayed frame. Use the actual preceding motion, including turns or stops. Seeking the action and waiting on a frozen pose gives the hair a different history.
+
+### What changes if the importer simplifies springs?
+
+The [Angelo source review](research.md) prompted a separate test. We loaded copies in memory and varied stiffness alone. We left the Three VRM solver, walk, gravity, drag and collider assignments unchanged. We compared frames 0–510 inclusive to the original continuous run using the same endpoint metric.
+
+| Change to stiffness | Hikari peak | Hinata peak |
+| --- | ---: | ---: |
+| Rewrite the file in memory without changing settings | 0 mm | 0 mm |
+| Give every joint its chain’s first stiffness value | 0.503 mm | 0 mm |
+| Also limit that value to 4 | 4.590 mm | 0 mm |
+| Restore the original values | 0 mm | 0 mm |
+
+All nine Hikari chains vary by joint and their root values range from 4.25 to 7.8. The largest difference after both changes was at the right fringe on frame 340. At least one endpoint differed by over 1 mm in 396 of 511 frames. Hinata’s six chains each have a constant stiffness below 4, so both substitutions preserved her settings. This isolates the effect of the settings in one player. Angelo’s own import, collisions, display and export still need a round trip.
+
 ## Test blinks without the lashes
 
 **Local experiments, 19 December 2026.** Hinata’s closed eyes passed every pose until we hid the lashes and lid creases. A walking clip passed the arm checks even while the actor tumbled. Test one claim at a time and keep the failures alongside the numbers.

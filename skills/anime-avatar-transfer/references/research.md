@@ -355,6 +355,58 @@ The entries below link to the projects. Suggestions are experiments. We checked 
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Project | Export timed mouthCues in JSON for a prerecorded line. Inspect the closed-mouth cue on P, B and M. Map the six basic and three optional shapes to the character before comparing with existing lip sync. |
 | [AnimeGANv2](https://github.com/TachibanaYoshino/AnimeGANv2) | Project | Use a stylization test to check palette and line drift across adjacent frames. |
 
+## Angelo 3.2 and existing VRM actors
+
+**Test facial input and hair preservation separately.** The two actors we checked have matching face targets. A rig can pass that check and still lose spring settings. The [walk replays](performance.md) measure the effects of simplifying stiffness and starting at a camera cut.
+
+| Source | Evidence | What to check |
+| --- | --- | --- |
+| [Jack Vinijtrongjit · Angelo 3.2](https://x.com/juminoz/status/2135004079701275063) | Creator | The launch post groups facial capture, spring preview and speed claims together. Ask which device supplies each channel and which hardware ran the benchmark. |
+| [Angelo · release overview](https://angelo.studio/whats-new) | Reference | The reported size and graphics comparisons accompany M5 Max and Metal measurements. Benchmark the same file and settings on the intended Windows machine before budgeting frame time. |
+| [Angelo · facial capture and VRM](https://angelo.studio/docs/facial-capture-vrm) | Guide | The Windows webcam path uses OpenCV and MediaPipe. It provides 16 facial values and three head angles. The guide describes separate inputs for full ARKit capture. Audio drives 18 speech shapes. |
+| [Angelo · versioned sources](https://angelo.studio/source) | Reference | Select Angelo-3.2.0-source.tar.xz. The SHA-256 of the reviewed archive starts with eac7e306250a5ff8. Compare the full digest with the publisher’s listing. |
+| [Angelo · repository](https://github.com/call-me-sensei-app/angelo) | Project | At inspection on 21 December the main branch still matched v3.0.0. We used the publisher’s 3.2.0 source archive for this review. |
+
+**What we checked.** We verified the published SHA-256 for the 3.2.0 archive and read the files under `scripts/addons_core/angelo_agent/`. The tests used the two original VRM files and our existing player. We did not install Angelo.
+
+- **Face.** Read the shape dictionary in `face_webcam_mocap.py` and `SPEECH_SHAPES` in `face_audio_lipsync.py`. Hikari Master 02 and Hinata SixLayer 02 each have exact mesh target matches for 16/16 webcam and 18/18 speech names. Each match has a position delta above 0.0000001 model units on at least one vertex. The lists overlap. A name match alone says nothing about how convincing a blink looks.
+- **Binding.** The sandbox looks up Blender shape keys by name. On these files the mesh target is `jawOpen`, while the registered VRM expression is `JawOpen`. All tested names follow that initial-capital change between the two interfaces. Check both after import and inspect one eyelid and one jaw control separately before recording.
+- **Hair.** In `vrm_sandbox.py`, the importer takes stiffness, drag, gravity power and hit radius from the first joint of each spring. The sandbox reuses the settings down the bone tree. `AngeloVRMSpringBoneItem` in `vrm_props.py` limits stiffness to 4. Keep a copy of each joint’s original values and compare them after export.
+- **Collision.** The same importer reads collider groups into metadata, then assigns generated labels to individual colliders. Check that each chain has the right memberships in the preview. In `vrm_spring_solver.py` an empty group selection tests against every collider. This solver moves spring tips against spheres and capsules. Arm contact with the torso needs its own test.
+
+## Review the parts hidden by the finished silhouette
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Asuna · hair bundles pulled apart](https://x.com/slot_asuna_ai/status/2134941478279692309) | Sample | The second image spreads the locks away from the head. The author identified a common origin at the crown. Mark intended roots on the scalp, isolate each clump, then reassemble and check for gaps over the temples. |
+| [Asuna · line drawings from several views](https://x.com/slot_asuna_ai/status/2134936189060743545) | Sample | Follow a single lock through the front, side and back drawings. Compare its root, bend and tip before adjusting the entire hairstyle. Reserve one oblique view for review. |
+| [Towa · eye breakdown](https://x.com/towa_aidev/status/2135034043423191429) | Sample | The second plate separates the white, iris, pupil, glint, upper and lower lashes and brow. Move the iris alone, then hold a smile through a turn. Inspect the far eye for a floating lash or a moving white. |
+| [폼폼 · torso retopology](https://x.com/opg_092/status/2134952460208963936) | Creator | The comparison shows a denser torso and the author reports cleaner shading. Test identical shoulder rotations in wireframe and flat light. Check the armpit crease with the arm down as well as raised. |
+| [Lida · first four character steps](https://x.com/LidaMidorin/status/2134985228372586672) | Creator | The author groups setup and processing by step. Keep an intermediate render for each so the first change to the jaw, shoulders or eyelids is easy to locate. |
+| [Dextune · Live2D Forge](https://x.com/dextune/status/2134876526445273154) | Creator | Follow the project link to check which player reads the result. |
+| [Live2D Forge · authoring guide](https://github.com/pengx17/live2d-forge/blob/main/SKILL.md) | Project | The documented output is a K2D2 avatar for a WebGPU viewer. Borrow its isolated mask repairs and blind review. Give the reviewer a clean render without the previous verdict. Test any required exchange format separately. |
+
+## Timing, backgrounds and finishing an anime shot
+
+The 15 projects in the roundup cover different stages. Ten were already indexed here. Those are OpenToonz, ToonCrafter, AnimateDiff, LivePortrait, Real-ESRGAN, RIFE, ComfyUI, Remotion, GSAP and Three.js. The table adds the other five and specific timing references. A generated in-between can help with a drawing. It cannot recover the spring history needed when a 3D shot starts mid-action.
+
+| Source | Evidence | Suggested check |
+| --- | --- | --- |
+| [N01ennn · 15 animation projects](https://x.com/N01ennn/status/2135010302752162148) | Creator | Treat this as a reading list. The dashboard clip does not establish an end-to-end render, GPU cost or license for a production. |
+| [FramePack](https://github.com/lllyasviel/FramePack) | Project | For generated video, compare the same eye and hair detail at the start and end. The project’s 1,800-frame example assumes 30 fps. |
+| [Anime4K](https://github.com/bloc97/Anime4K) | Project | Check fine lashes, highlight edges and line width on the same animation with playback upscaling enabled and disabled. |
+| [Style2Paints](https://github.com/lllyasviel/style2paints) | Project | Try line-art colorization on two expressions with one palette. Check whether the iris and hair shadows retain their colors. |
+| [IC-Light](https://github.com/lllyasviel/IC-Light) | Project | Use a relit still as a lighting reference. Recreate the rim light in the renderer and test how it moves around the nose and fringe. |
+| [Video2X](https://github.com/k4yt3x/video2x) | Project | Test enlargement and temporal interpolation separately. Inspect the original frame before and after a blink. |
+| [Remotion · current frame](https://www.remotion.dev/docs/use-current-frame) | Guide | A sequence can report frame zero after the episode has started. Keep an absolute actor clock when changing shots. |
+| [Remotion · pricing](https://www.remotion.dev/pricing) | Reference | Check the current terms for your team and use before estimating production costs. |
+| [GSAP · Timeline](https://gsap.com/docs/v3/GSAP/Timeline/) | Guide | Seek the camera track to a cut and compare it with playback from the beginning. Check the actor independently. |
+| [Three.js · AnimationMixer](https://threejs.org/docs/pages/AnimationMixer.html) | Guide | Use setTime for the clip. Advance the spring simulation separately and compare the first frame with continuous playback. |
+| [Maxdkhye · procedural shaders](https://x.com/Maxdkhye/status/2134886120349684142) | Creator | Pick a background effect and hold the face still. Watch the hair outline and pupils for changes when the background moves. |
+| [Shader Skills](https://github.com/gokayfem/shader-skills) | Project | The full repository documents 275 GLSL function names in 25 modules, 43 studies and two WebGPU worlds. Start with one WebGL2 study. Bundle its dependencies and check it before integrating it into a scene. |
+
+**Proposed lighting test.** Render a rainy window behind the actor. Capture the same turn with the effect off, frozen and moving. Compare the cheek outline, strands against bright glass and black levels inside the eye. Measure total GPU frame time at the same resolution and browser settings. A 60 fps shot has 16.67 ms for the entire frame. We have not measured this effect on either actor.
+
 ## Kimodo motion on a VRM skeleton
 
 Check the destination bones before judging a generated motion. A successful export can send an arm gesture to the wrong side or a head turn into a hair chain.

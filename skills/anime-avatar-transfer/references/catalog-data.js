@@ -1480,6 +1480,198 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/juminoz/status/2135004079701275063",
+    "title": "Jack Vinijtrongjit · Angelo 3.2",
+    "evidence": "Creator",
+    "topic": "Angelo 3.2 and existing VRM actors",
+    "note": "The launch post groups facial capture, spring preview and speed claims together. Ask which device supplies each channel and which hardware ran the benchmark.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://angelo.studio/whats-new",
+    "title": "Angelo · release overview",
+    "evidence": "Reference",
+    "topic": "Angelo 3.2 and existing VRM actors",
+    "note": "The reported size and graphics comparisons accompany M5 Max and Metal measurements. Benchmark the same file and settings on the intended Windows machine before budgeting frame time.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://angelo.studio/docs/facial-capture-vrm",
+    "title": "Angelo · facial capture and VRM",
+    "evidence": "Guide",
+    "topic": "Angelo 3.2 and existing VRM actors",
+    "note": "The Windows webcam path uses OpenCV and MediaPipe. It provides 16 facial values and three head angles. The guide describes separate inputs for full ARKit capture. Audio drives 18 speech shapes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://angelo.studio/source",
+    "title": "Angelo · versioned sources",
+    "evidence": "Reference",
+    "topic": "Angelo 3.2 and existing VRM actors",
+    "note": "Select Angelo-3.2.0-source.tar.xz. The SHA-256 of the reviewed archive starts with eac7e306250a5ff8. Compare the full digest with the publisher’s listing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/call-me-sensei-app/angelo",
+    "title": "Angelo · repository",
+    "evidence": "Project",
+    "topic": "Angelo 3.2 and existing VRM actors",
+    "note": "At inspection on 21 December the main branch still matched v3.0.0. We used the publisher’s 3.2.0 source archive for this review.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/slot_asuna_ai/status/2134941478279692309",
+    "title": "Asuna · hair bundles pulled apart",
+    "evidence": "Sample",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "The second image spreads the locks away from the head. The author identified a common origin at the crown. Mark intended roots on the scalp, isolate each clump, then reassemble and check for gaps over the temples.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/slot_asuna_ai/status/2134936189060743545",
+    "title": "Asuna · line drawings from several views",
+    "evidence": "Sample",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "Follow a single lock through the front, side and back drawings. Compare its root, bend and tip before adjusting the entire hairstyle. Reserve one oblique view for review.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/towa_aidev/status/2135034043423191429",
+    "title": "Towa · eye breakdown",
+    "evidence": "Sample",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "The second plate separates the white, iris, pupil, glint, upper and lower lashes and brow. Move the iris alone, then hold a smile through a turn. Inspect the far eye for a floating lash or a moving white.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/opg_092/status/2134952460208963936",
+    "title": "폼폼 · torso retopology",
+    "evidence": "Creator",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "The comparison shows a denser torso and the author reports cleaner shading. Test identical shoulder rotations in wireframe and flat light. Check the armpit crease with the arm down as well as raised.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/LidaMidorin/status/2134985228372586672",
+    "title": "Lida · first four character steps",
+    "evidence": "Creator",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "The author groups setup and processing by step. Keep an intermediate render for each so the first change to the jaw, shoulders or eyelids is easy to locate.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/dextune/status/2134876526445273154",
+    "title": "Dextune · Live2D Forge",
+    "evidence": "Creator",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "Follow the project link to check which player reads the result.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/pengx17/live2d-forge/blob/main/SKILL.md",
+    "title": "Live2D Forge · authoring guide",
+    "evidence": "Project",
+    "topic": "Review the parts hidden by the finished silhouette",
+    "note": "The documented output is a K2D2 avatar for a WebGPU viewer. Borrow its isolated mask repairs and blind review. Give the reviewer a clean render without the previous verdict. Test any required exchange format separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/N01ennn/status/2135010302752162148",
+    "title": "N01ennn · 15 animation projects",
+    "evidence": "Creator",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Treat this as a reading list. The dashboard clip does not establish an end-to-end render, GPU cost or license for a production.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/lllyasviel/FramePack",
+    "title": "FramePack",
+    "evidence": "Project",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "For generated video, compare the same eye and hair detail at the start and end. The project’s 1,800-frame example assumes 30 fps.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bloc97/Anime4K",
+    "title": "Anime4K",
+    "evidence": "Project",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Check fine lashes, highlight edges and line width on the same animation with playback upscaling enabled and disabled.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/lllyasviel/style2paints",
+    "title": "Style2Paints",
+    "evidence": "Project",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Try line-art colorization on two expressions with one palette. Check whether the iris and hair shadows retain their colors.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/lllyasviel/IC-Light",
+    "title": "IC-Light",
+    "evidence": "Project",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Use a relit still as a lighting reference. Recreate the rim light in the renderer and test how it moves around the nose and fringe.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/k4yt3x/video2x",
+    "title": "Video2X",
+    "evidence": "Project",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Test enlargement and temporal interpolation separately. Inspect the original frame before and after a blink.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/use-current-frame",
+    "title": "Remotion · current frame",
+    "evidence": "Guide",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "A sequence can report frame zero after the episode has started. Keep an absolute actor clock when changing shots.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.remotion.dev/pricing",
+    "title": "Remotion · pricing",
+    "evidence": "Reference",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Check the current terms for your team and use before estimating production costs.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://gsap.com/docs/v3/GSAP/Timeline/",
+    "title": "GSAP · Timeline",
+    "evidence": "Guide",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Seek the camera track to a cut and compare it with playback from the beginning. Check the actor independently.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://threejs.org/docs/pages/AnimationMixer.html",
+    "title": "Three.js · AnimationMixer",
+    "evidence": "Guide",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Use setTime for the clip. Advance the spring simulation separately and compare the first frame with continuous playback.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/Maxdkhye/status/2134886120349684142",
+    "title": "Maxdkhye · procedural shaders",
+    "evidence": "Creator",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "Pick a background effect and hold the face still. Watch the hair outline and pupils for changes when the background moves.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/gokayfem/shader-skills",
+    "title": "Shader Skills",
+    "evidence": "Project",
+    "topic": "Timing, backgrounds and finishing an anime shot",
+    "note": "The full repository documents 275 GLSL function names in 25 modules, 43 studies and two WebGPU worlds. Start with one WebGL2 study. Bundle its dependencies and check it before integrating it into a scene.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/Stefan_3D_AI/status/2134698401338098055",
     "title": "Stefan · lighter Kimodo setup",
     "evidence": "Lead",
