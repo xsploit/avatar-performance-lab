@@ -546,13 +546,25 @@ Search the [library](catalog.html) for “Tripo” to find the separate multivie
 
 ### Hair visibility in a live player
 
-**Local player test, 20 December 2026.** We added a synthetic binary expression in memory to Hikari SixLayer 01 and Hinata SixLayer 02. It drove the base color alpha of a tail hair material from one to zero. We used the lab’s Three VRM player with Three.js r170. BOOTH required sign-in for the download. We did not run the add-on or inspect an export from it.
+**Local player test, 20 December 2026.** We added a synthetic binary expression in memory to Hikari SixLayer 01 and Hinata SixLayer 02. It drove the base color alpha of a tail hair material from one to zero. We used the lab’s Three VRM player with Three.js r170. This first test isolated player behavior. The next section covers the downloaded add-on.
 
 - **Check alpha and material sharing.** An opaque material remained visible on both actors. With alpha masking at 0.5, Hikari’s four primitives shared one material and its opacity reached −3. Giving each primitive its own material and binding produced the expected zero. Check for duplicate applications before splitting materials in a production asset.
 - **Check the outline and the scalp.** Hinata’s fill reached zero while the separate MToon outline stayed at one. We synchronized the outline opacity to the fill and updated its shader uniforms. Removing the ponytail also exposed a dark patch at the root. Inspect the uncovered surface before approving a hairstyle.
 - **Keep the wardrobe choice outside face animation.** The live face controller cleared the selection on all 120 steps per actor. Reapply it after the face controller, update the VRM, synchronize the outline and render. With the selection restored, both actors matched an independently hidden material reference on 120 of 120 frames each. Switching back restored opacity to one for the next 120 steps each.
 
 The image check compared the same pose at 640 × 640 from a rear three-quarter view. It counted pixels where any RGB channel differed by more than four levels out of 255. Hiding the target changed 13,107 pixels on Hikari and 22,093 on Hinata in the static control. The test covers one hair group per actor. Garment fit, skin weights, spring collisions and mouth or eyelid generation still need separate checks. When a player lacks the required material controls, try one VRM per outfit.
+
+### What survived the Gen3DtoVRM 2.02 export?
+
+**For a color change, keep the original mesh.** We tested the downloaded add-on in Blender 5.2 LTS with VRM Add-on 4.10.5 on 20 December 2026. We called the Wardrobe assembly and export functions in background mode on copies of two finished actors. Each variant used the same skinned ponytail geometry with separate materials. One had a cool accent so we could see which variant was active.
+
+- **Hinata SixLayer 02** exported directly. The export retained 54 humanoid bone assignments, 421 existing expressions and six spring chains with the same joint counts. The ponytail lost some outline definition.
+- **Hikari SixLayer 01** failed the material check on six unlit materials. Temporary MToon definitions allowed export. All 54 humanoid assignments and 391 existing expressions survived, but the mouth line and parts of the hair turned white. In the front view, 95,759 pixels exceeded the threshold above. Restoring the six material definitions alone left 30,599 changed pixels. Hikari had no VRM spring chains before or after export.
+- **Both exports** added a binary `HairSwitch`. We compared bone names and the morph target names and weights of every original expression. Those checks passed even on the visibly damaged export. Compare pictures as well as rig data.
+
+Version 2.02 switched these materials to alpha masking at 0.5 and disabled their generated MToon outlines. The extra outline synchronization from the synthetic test was unnecessary here. The default stayed visible at 0.49 and 0.50. The accent appeared at 0.51 and 1.0. Returning to zero restored the default. For each actor the face controller cleared the switch on 120 of 120 steps. Reapplying it after the face update and before `vrm.update()` matched the control with the inactive variant explicitly hidden on all 120 frames.
+
+**Separate color-only test.** We transferred the exported accent RGB to a binary material-color expression on each original VRM. We kept alpha at one, gave each affected primitive its own material and left the binary mesh and texture data unchanged. Both default views on both actors had zero pixels above the same threshold. The accent held for 120 steps per actor and returned to the original color for the next 120. This shortcut covers recoloring. A different hairstyle or garment still needs a geometry switch, exposed-surface inspection and motion tests. We did not test automatic rig generation or the full interactive workflow.
 
 ## Charakuru 2.0 and camera gaze
 
