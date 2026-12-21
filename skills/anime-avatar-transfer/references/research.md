@@ -243,6 +243,68 @@ These are the remaining 17 projects from the 20-tool directory. Search the prece
 | [3d-resources](https://github.com/devanshutak25/3d-resources) | Lead | Check each asset’s source and usage terms before including a prop. |
 | [awesome-gamedev](https://github.com/Calinou/awesome-gamedev) | Lead | Cross-check software options for a portable sample scene. |
 
+## Finding tools by task
+
+| Source | Evidence | What to check |
+| --- | --- | --- |
+| [offsyntax · game development resources](https://x.com/offsyntax/status/2134386081701228681) | Directory | Look up the task first, then read a few relevant originals before picking a tool. |
+
+The [searchable catalog](catalog.html) covers all 46 links in this collection. For hand motion, see the Handcraft measurements below under **Finger animation and prop contact**. TRELLIS.2 already appears in the modeling references. The other entries below are leads for specific questions. Check each asset’s terms and supported formats before bringing it into a production.
+
+### Characters, sets and lighting
+
+| Source | Evidence | Question to try |
+| --- | --- | --- |
+| [Humanoit](https://github.com/azakhary/humanoit) | Project | Compare eye motion in the editor and a GLB export. Check the exported hierarchy before assuming VRM compatibility. |
+| [SkinTokens and TokenRig](https://github.com/VAST-AI-Research/SkinTokens) | Project | Try skeleton and weight prediction on a new mesh. Compare its elbow bend with the hand-weighted version. |
+| [Mesh2Motion](https://mesh2motion.org) | Lead | Test one reach on two body shapes and measure wrist drift. |
+| [AccuRIG](https://actorcore.reallusion.com/auto-rig) | Lead | Inspect thumb placement before accepting a generated hand skeleton. |
+| [Mixamo](https://www.mixamo.com) | Lead | Track planted feet through a turn after retargeting. |
+| [Poly Haven](https://polyhaven.com) | Lead | Reuse a single lighting environment for material comparisons. |
+| [ambientCG](https://ambientcg.com) | Lead | Match texel scale on a table and a small prop in the same close-up. |
+| [ToxSam · 3D asset registry](https://github.com/ToxSam/open-source-3D-assets) | Directory | Check the scale, origin and handle diameter of a candidate prop. |
+| [Kenney](https://kenney.nl/assets) | Lead | Block out a room to check camera and actor clearance. |
+| [Tidewater](https://github.com/dgreenheck/tidewater) | Lead | Study how overlapping rooftops separate the foreground and skyline. |
+| [Clearwater](https://github.com/Aureliengmz/clearwater) | Lead | Inspect how shallow water reads near a character’s feet. |
+| [Speedball GI](https://github.com/norio/speedball-gi) | Lead | Compare indirect light on the face with the same exposure and camera. |
+| [Shadertoy](https://www.shadertoy.com) | Lead | The site presented a browser challenge during this review. Verify a specific shader before relying on it. |
+| [Godot Shaders](https://godotshaders.com) | Directory | Check outlines on the far eyelash as the head turns. |
+| [EmberGen · VDB examples](https://jangafx.com/software/embergen/download/free-vdb-animations) | Lead | Time smoke against the shot and check that it leaves the eyes readable. |
+| [Effekseer](https://effekseer.github.io/en/) | Lead | Time a particle reaction to the frame of impact. |
+| [Keijiro Takahashi](https://github.com/keijiro) | Directory | Check each graphics experiment’s render pipeline and Unity version. |
+| [Three.js Playground](https://github.com/ryanfitzpatrickio/threejs-playground) | Lead | Isolate one rendering effect before adding the actor. |
+| [Tokyo Platform](https://github.com/norio/tokyo-platform) | Lead | Study human scale and sightlines in a station environment. |
+| [Bruno Simon · Folio 2025](https://github.com/brunosimon/folio-2025) | Lead | Trace camera follow behavior around obstacles. |
+| [Godot demo projects](https://github.com/godotengine/godot-demo-projects) | Directory | Reproduce an import issue in a minimal scene. |
+
+### Interaction, sound and inspection
+
+| Source | Evidence | Question to try |
+| --- | --- | --- |
+| [Game UI Database](https://www.gameuidatabase.com) | Directory | Compare subtitle placement in dialogue and wide shots. |
+| [Interface In Game](https://interfaceingame.com) | Directory | Inspect the transition into and out of dialogue. |
+| [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com) | Reference | Check speaker identification with sound muted. |
+| [Game-icons.net](https://game-icons.net) | Lead | Test whether control icons read at phone size. |
+| [Lospec](https://lospec.com) | Lead | Reduce a scene to a few colors and check silhouette contrast. |
+| [Game Programming Patterns](https://gameprogrammingpatterns.com) | Reference | Trace which system owns an interaction when a gesture is interrupted. |
+| [The Level Design Book](https://book.leveldesignbook.com) | Reference | Check how blocking guides the eye to a speaker. |
+| [Red Blob Games](https://www.redblobgames.com) | Reference | Compare routes around chairs before solving the final seated pose. |
+| [The Book of Shaders](https://thebookofshaders.com) | Reference | Experiment with the transition width of a cel shadow. |
+| [Inigo Quilez](https://iquilezles.org) | Reference | Compare distance functions for simple prop shapes. |
+| [Sonniss · GameAudioGDC](https://sonniss.com/gameaudiogdc/) | Directory | Audition short chair and fabric sounds against dialogue. |
+| [Freesound](https://freesound.org) | Directory | Keep the creator, recording page and usage terms with each selected take. |
+| [OpenGameArt](https://opengameart.org) | Directory | Trace individual credits before combining assets. |
+| [ChipTone](https://sfbgames.itch.io/chiptone) | Lead | Prototype a short interface cue that leaves room for speech. |
+| [Tiled](https://www.mapeditor.org) | Lead | Sketch a top-down plan for actor positions and camera lanes. |
+| [LDtk](https://ldtk.io) | Lead | Separate set boundaries from interaction markers. |
+| [TrenchBroom](https://trenchbroom.github.io) | Lead | Block out a stairwell and check overhead clearance. |
+| [Blockbench](https://blockbench.net) | Lead | Make a simple stand-in prop with a known grip width. |
+| [Material Maker](https://www.materialmaker.org) | Lead | Keep UVs fixed while comparing changes in fabric roughness. |
+| [glTF Transform](https://gltf-transform.dev) | Lead | Compare extensions, morph targets and joint data before and after optimization. |
+| [RenderDoc](https://renderdoc.org) | Lead | Inspect a draw call when an eyelash vanishes at a particular angle. |
+| [Claude Game Pipeline](https://github.com/msveshnikov/claude-game-pipeline) | Lead | Check which generated artifacts are inspected before handoff. |
+| [Awesome 3D Skills](https://github.com/zhuyansen/awesome-3d-skills) | Directory | Follow the original project link and verify its supported host versions. |
+
 ## Animation tools by task
 
 Start with a shot that exposes the problem. For a stiff smile, keep the recording and camera fixed. Check the mouth timing, then inspect how far each corner moves and whether the lower lids and cheeks follow. Frame interpolation and restoration act on the rendered result. A reusable VRM needs the movement in its geometry and controls.
@@ -311,6 +373,34 @@ Check the destination bones before judging a generated motion. A successful expo
 For an explicit map, look up each humanoid role in `extensions.VRMC_vrm.humanoid.humanBones`. Find the role’s node in `skins[0].joints` and use its **position in that array** as the key. Use the script’s SOMA label as the value. For these rigs, VRM `spine`, `chest` and `upperChest` map to `Spine1`, `Spine2` and `Chest`. Keep left and right separate. Rebuild the map after any export that reorders joints.
 
 **How to repeat the check.** Start with a neutral frame. In the next 22 frames, rotate one source joint at a time by 12° around global Z, keeping the other global rotations at identity. Bake, reload the animation and compare each intended target’s world rotation with its neutral frame. With explicit maps, all 22 targets on each actor reproduced the pulse within 0.01° and the translation track targeted the hips. This tests routing only. We did not run model inference or measure GPU memory. Before accepting a clip, check hand clearance, planted feet and target mesh intersections through the motion.
+
+## Finger animation and prop contact
+
+Handcraft can add finger motion to an existing reach. Keep the wrist under the body solver’s control when the hand must stay on a handle. Test each side separately. An action can reach the correct joints and still close the fingers through the space reserved for a prop.
+
+| Source | Evidence | What to check |
+| --- | --- | --- |
+| [Handcraft · interactive library](https://kevintngo.github.io/handcraft/) | Demo | Compare the finger layer with the full interaction. The latter includes the reference performance with wrist and prop motion. |
+| [Handcraft · tested revision](https://github.com/kevintngo/handcraft/tree/af2c578e6489afe88bf5dcc092a5da5cac11be68) | Project | Each of 64 actions has a left and right version at 60 fps. The GLB stores the wrist channels separately. |
+| [Handcraft · joint mapping](https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/retarget/adapter.js) | Source code | Compare the resolved joints with VRM humanoid roles. For the VRM 1 thumb, use metacarpal, proximal and distal in that order. |
+| [Handcraft · finger fitting](https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/retarget/fit.js) | Source code | The fitter estimates finger dimensions from weighted vertices and reduces interference between fingers. It receives no target prop geometry. |
+| [Handcraft · action timings](https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/library/catalog.json) | Data | Look up the action’s contact frames and participating fingers before measuring the grip. Frame numbers start at zero. |
+
+**Local test, 20 December 2026.** We used Handcraft `af2c578` with Three.js 0.187.0 on Hikari SixLayer 01 and Hinata SixLayer 02. The automatic mapper agreed with both VRMs on every wrist and finger joint (16 per hand). Hinata’s first thumb joint has “proximal” in its name but occupies the metacarpal role. All 30 finger joints on each actor had vertices with at least 57% direct weight.
+
+We fit the 64 finger actions separately on each of four hands using those verified joint assignments. All 256 runs produced 15 changing rotation curves at 60 fps with unit quaternions within 0.00001. The wrist layer was off. This checks the motion data. We measured the mesh on one action, `Pinch`, where the character picks up a bead.
+
+**Median distance between thumb and index finger during the hold** (millimeters, frames 64–118 inclusive)
+
+| Rig | Left | Right |
+| --- | ---: | ---: |
+| Handcraft reference | 14.84 | 14.84 |
+| Hikari SixLayer 01 | 13.33 | 13.33 |
+| Hinata SixLayer 02 | 14.57 | 3.24 |
+
+To reproduce, apply the joint rotations to the rest hierarchy, then skin each mesh using its inverse bind matrices and vertex weights. For each fingertip, keep triangles whose three vertices each have at least 57% weight on its distal joint. Measure the nearest vertex on either tip to a triangle on the other tip in both directions. Take the smaller distance per frame, then the median across the 55 frames. This estimates the opening. It cannot tell whether the bead is centered, slipping or intersecting a triangle.
+
+A simpler vertex-to-vertex check also caught Hinata’s asymmetry (14.61 vs 3.32 mm). Raising the weight cutoff to 75% gave the same vertex medians. Disabling fitting made the vertex medians drop to 0.43 and 0.67 mm. Keep fitting enabled for this test. Before using the right hand in a close-up, fit the pad targets to the actual bead and inspect both contact and release. For arm and wrist clearance, see [the body contact tests](performance.md).
 
 ## Checking motion against video from multiple angles
 
@@ -544,6 +634,19 @@ When a face, costume and performance already work, try borrowing proportions bef
 **What changed in this test.** At nine extra cut positions per side between 0.225 and 1.0, the mean absolute difference across the four limits fell from 11.8 to 5.3 mm after scaling to the target arm length. These samples use the same pair as the fit. They measure agreement with the reference in the rest pose, without establishing anatomical accuracy or better motion. Only the position and normal arrays of the skin and adjoining panel changed. A crease remained at high elevation.
 
 **Check movement separately.** Compare the same frame at rest, horizontal, overhead and during a turn. Initialize both sets of spring bones after positioning the characters. Otherwise hair and clothing can start on opposite trajectories. If a crease appears only on a reach, inspect the bend weights and try a corrective driven by arm elevation before changing the resting silhouette again.
+
+## Keeping a character consistent across reference images
+
+When a new outfit changes the face, check which image the generator saw first. SleepyZone Character Studio keeps an ordered set of identity images separate from styling choices. Its method works with an agent’s existing image tools. A character card is useful for visual comparison. It contains no measurements of bone placement, skin weights or expressions in motion.
+
+| Source | Evidence | What to check |
+| --- | --- | --- |
+| [SleepyZone · Character Studio announcement](https://x.com/zone__online/status/2134679154184634503) | Creator | The author describes using the same local library from an agent and the DeepSeek Harness plugin. |
+| [Character Studio · method](https://github.com/sleepy-zone/sleepy-character-lab/tree/a97e6b0953599c8e01885fda8bbd40e379964e83/skills/sleepy-character-studio) | Documentation | Decide whether the deliverable is a character reference, a reusable styling asset or a scene render. |
+| [Character Studio · library records](https://github.com/sleepy-zone/sleepy-character-lab/blob/a97e6b0953599c8e01885fda8bbd40e379964e83/skills/sleepy-character-studio/references/data-model.md) | Schema | The first of up to six reference IDs is primary. Keep its source image when changing a character card. |
+| [Character Studio · validation](https://github.com/sleepy-zone/sleepy-character-lab/blob/a97e6b0953599c8e01885fda8bbd40e379964e83/skills/sleepy-character-studio/references/validation.md) | Documentation | Place identity before selected assets and choose at most one item per asset type. |
+
+**Proposed check for a VRM.** Put the approved neutral front view first. Keep the three-quarter view, profile and back as separate references. Change only the outfit, then compare the two front views at the same eye spacing. Check the jaw, eyelids and hairline before rebuilding geometry. Reserve a second angle for a blind comparison after the change. We reviewed the method and schema without running an image generation job.
 
 ## Building a character from multiple views
 

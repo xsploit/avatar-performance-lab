@@ -968,6 +968,366 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/offsyntax/status/2134386081701228681",
+    "title": "offsyntax · game development resources",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Look up the task first, then read a few relevant originals before picking a tool.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/azakhary/humanoit",
+    "title": "Humanoit",
+    "evidence": "Project",
+    "topic": "Finding tools by task",
+    "note": "Compare eye motion in the editor and a GLB export. Check the exported hierarchy before assuming VRM compatibility.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/VAST-AI-Research/SkinTokens",
+    "title": "SkinTokens and TokenRig",
+    "evidence": "Project",
+    "topic": "Finding tools by task",
+    "note": "Try skeleton and weight prediction on a new mesh. Compare its elbow bend with the hand-weighted version.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://mesh2motion.org",
+    "title": "Mesh2Motion",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Test one reach on two body shapes and measure wrist drift.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://actorcore.reallusion.com/auto-rig",
+    "title": "AccuRIG",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Inspect thumb placement before accepting a generated hand skeleton.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.mixamo.com",
+    "title": "Mixamo",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Track planted feet through a turn after retargeting.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://polyhaven.com",
+    "title": "Poly Haven",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Reuse a single lighting environment for material comparisons.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://ambientcg.com",
+    "title": "ambientCG",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Match texel scale on a table and a small prop in the same close-up.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ToxSam/open-source-3D-assets",
+    "title": "ToxSam · 3D asset registry",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Check the scale, origin and handle diameter of a candidate prop.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://kenney.nl/assets",
+    "title": "Kenney",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Block out a room to check camera and actor clearance.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/dgreenheck/tidewater",
+    "title": "Tidewater",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Study how overlapping rooftops separate the foreground and skyline.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Aureliengmz/clearwater",
+    "title": "Clearwater",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Inspect how shallow water reads near a character’s feet.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/norio/speedball-gi",
+    "title": "Speedball GI",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Compare indirect light on the face with the same exposure and camera.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.shadertoy.com",
+    "title": "Shadertoy",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "The site presented a browser challenge during this review. Verify a specific shader before relying on it.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://godotshaders.com",
+    "title": "Godot Shaders",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Check outlines on the far eyelash as the head turns.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://jangafx.com/software/embergen/download/free-vdb-animations",
+    "title": "EmberGen · VDB examples",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Time smoke against the shot and check that it leaves the eyes readable.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://effekseer.github.io/en/",
+    "title": "Effekseer",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Time a particle reaction to the frame of impact.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/keijiro",
+    "title": "Keijiro Takahashi",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Check each graphics experiment’s render pipeline and Unity version.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/ryanfitzpatrickio/threejs-playground",
+    "title": "Three.js Playground",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Isolate one rendering effect before adding the actor.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/norio/tokyo-platform",
+    "title": "Tokyo Platform",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Study human scale and sightlines in a station environment.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/brunosimon/folio-2025",
+    "title": "Bruno Simon · Folio 2025",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Trace camera follow behavior around obstacles.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/godotengine/godot-demo-projects",
+    "title": "Godot demo projects",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Reproduce an import issue in a minimal scene.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.gameuidatabase.com",
+    "title": "Game UI Database",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Compare subtitle placement in dialogue and wide shots.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://interfaceingame.com",
+    "title": "Interface In Game",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Inspect the transition into and out of dialogue.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://gameaccessibilityguidelines.com",
+    "title": "Game Accessibility Guidelines",
+    "evidence": "Reference",
+    "topic": "Finding tools by task",
+    "note": "Check speaker identification with sound muted.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://game-icons.net",
+    "title": "Game-icons.net",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Test whether control icons read at phone size.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://lospec.com",
+    "title": "Lospec",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Reduce a scene to a few colors and check silhouette contrast.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://gameprogrammingpatterns.com",
+    "title": "Game Programming Patterns",
+    "evidence": "Reference",
+    "topic": "Finding tools by task",
+    "note": "Trace which system owns an interaction when a gesture is interrupted.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://book.leveldesignbook.com",
+    "title": "The Level Design Book",
+    "evidence": "Reference",
+    "topic": "Finding tools by task",
+    "note": "Check how blocking guides the eye to a speaker.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.redblobgames.com",
+    "title": "Red Blob Games",
+    "evidence": "Reference",
+    "topic": "Finding tools by task",
+    "note": "Compare routes around chairs before solving the final seated pose.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://thebookofshaders.com",
+    "title": "The Book of Shaders",
+    "evidence": "Reference",
+    "topic": "Finding tools by task",
+    "note": "Experiment with the transition width of a cel shadow.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://iquilezles.org",
+    "title": "Inigo Quilez",
+    "evidence": "Reference",
+    "topic": "Finding tools by task",
+    "note": "Compare distance functions for simple prop shapes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://sonniss.com/gameaudiogdc/",
+    "title": "Sonniss · GameAudioGDC",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Audition short chair and fabric sounds against dialogue.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://freesound.org",
+    "title": "Freesound",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Keep the creator, recording page and usage terms with each selected take.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://opengameart.org",
+    "title": "OpenGameArt",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Trace individual credits before combining assets.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://sfbgames.itch.io/chiptone",
+    "title": "ChipTone",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Prototype a short interface cue that leaves room for speech.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.mapeditor.org",
+    "title": "Tiled",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Sketch a top-down plan for actor positions and camera lanes.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://ldtk.io",
+    "title": "LDtk",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Separate set boundaries from interaction markers.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://trenchbroom.github.io",
+    "title": "TrenchBroom",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Block out a stairwell and check overhead clearance.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://blockbench.net",
+    "title": "Blockbench",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Make a simple stand-in prop with a known grip width.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.materialmaker.org",
+    "title": "Material Maker",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Keep UVs fixed while comparing changes in fabric roughness.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://gltf-transform.dev",
+    "title": "glTF Transform",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Compare extensions, morph targets and joint data before and after optimization.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://renderdoc.org",
+    "title": "RenderDoc",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Inspect a draw call when an eyelash vanishes at a particular angle.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/msveshnikov/claude-game-pipeline",
+    "title": "Claude Game Pipeline",
+    "evidence": "Lead",
+    "topic": "Finding tools by task",
+    "note": "Check which generated artifacts are inspected before handoff.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/zhuyansen/awesome-3d-skills",
+    "title": "Awesome 3D Skills",
+    "evidence": "Directory",
+    "topic": "Finding tools by task",
+    "note": "Follow the original project link and verify its supported host versions.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/elessarxi/status/2133847046826168372",
     "title": "Elessar · 20 animation tools",
     "evidence": "Creator",
@@ -1165,6 +1525,46 @@ const sources = [
     "evidence": "Source code",
     "topic": "Kimodo motion on a VRM skeleton",
     "note": "Numeric keys in --bone-map index the first skin’s joint list. A scene node number can refer to a different joint.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://kevintngo.github.io/handcraft/",
+    "title": "Handcraft · interactive library",
+    "evidence": "Demo",
+    "topic": "Finger animation and prop contact",
+    "note": "Compare the finger layer with the full interaction. The latter includes the reference performance with wrist and prop motion.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/kevintngo/handcraft/tree/af2c578e6489afe88bf5dcc092a5da5cac11be68",
+    "title": "Handcraft · tested revision",
+    "evidence": "Project",
+    "topic": "Finger animation and prop contact",
+    "note": "Each of 64 actions has a left and right version at 60 fps. The GLB stores the wrist channels separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/retarget/adapter.js",
+    "title": "Handcraft · joint mapping",
+    "evidence": "Source code",
+    "topic": "Finger animation and prop contact",
+    "note": "Compare the resolved joints with VRM humanoid roles. For the VRM 1 thumb, use metacarpal, proximal and distal in that order.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/retarget/fit.js",
+    "title": "Handcraft · finger fitting",
+    "evidence": "Source code",
+    "topic": "Finger animation and prop contact",
+    "note": "The fitter estimates finger dimensions from weighted vertices and reduces interference between fingers. It receives no target prop geometry.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/library/catalog.json",
+    "title": "Handcraft · action timings",
+    "evidence": "Data",
+    "topic": "Finger animation and prop contact",
+    "note": "Look up the action’s contact frames and participating fingers before measuring the grip. Frame numbers start at zero.",
     "source": "research.md"
   },
   {
@@ -1941,6 +2341,38 @@ const sources = [
     "evidence": "Reference",
     "topic": "VRoid arm shapes on an existing VRM",
     "note": "The documented Hub interface covers avatar access. For local body modeling, check the editor or work from an export.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/zone__online/status/2134679154184634503",
+    "title": "SleepyZone · Character Studio announcement",
+    "evidence": "Creator",
+    "topic": "Keeping a character consistent across reference images",
+    "note": "The author describes using the same local library from an agent and the DeepSeek Harness plugin.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sleepy-zone/sleepy-character-lab/tree/a97e6b0953599c8e01885fda8bbd40e379964e83/skills/sleepy-character-studio",
+    "title": "Character Studio · method",
+    "evidence": "Documentation",
+    "topic": "Keeping a character consistent across reference images",
+    "note": "Decide whether the deliverable is a character reference, a reusable styling asset or a scene render.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sleepy-zone/sleepy-character-lab/blob/a97e6b0953599c8e01885fda8bbd40e379964e83/skills/sleepy-character-studio/references/data-model.md",
+    "title": "Character Studio · library records",
+    "evidence": "Schema",
+    "topic": "Keeping a character consistent across reference images",
+    "note": "The first of up to six reference IDs is primary. Keep its source image when changing a character card.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/sleepy-zone/sleepy-character-lab/blob/a97e6b0953599c8e01885fda8bbd40e379964e83/skills/sleepy-character-studio/references/validation.md",
+    "title": "Character Studio · validation",
+    "evidence": "Documentation",
+    "topic": "Keeping a character consistent across reference images",
+    "note": "Place identity before selected assets and choose at most one item per asset type.",
     "source": "research.md"
   },
   {
