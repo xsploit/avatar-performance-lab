@@ -2808,6 +2808,150 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/flxrnc/status/2135027601240478079",
+    "title": "Florence · twelve Tripo tools",
+    "evidence": "Lead",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Paid partnership. The video introduces Charakuru and AI Character Pipeline around 16–21 seconds. The samples show different characters. There is no matched pose or weight comparison.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://developers.tripo3d.ai/en/docs/codex-plugin",
+    "title": "Tripo for Codex",
+    "evidence": "Guide",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Follow the request from Codex to the Tripo generation task and the downloaded model. Record the service and settings that actually made the mesh.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Tripo-Developer/tripo-3d-for-blender",
+    "title": "Tripo for Blender",
+    "evidence": "Project",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Generate from text or an image through the Tripo API in Blender. Use the bridge below to transfer an existing asset.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Tripo-Developer/ComfyUI-Tripo",
+    "title": "ComfyUI-Tripo",
+    "evidence": "Project",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Save separate outputs around segmentation, mesh completion, retopology and UV generation. Find the first stage that changes the silhouette or splits a seam.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/blog/tripo-dcc-bridge-for-unity",
+    "title": "Tripo bridge for Unity",
+    "evidence": "Guide",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Check the material in the target render pipeline and verify that the selected animations arrived.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/blog/tripo-dcc-bridge-for-ue",
+    "title": "Tripo bridge for Unreal",
+    "evidence": "Guide",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Match the plug-in to the editor version. Inspect the model and imported animation assets separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/help/features/how-to-export-and-import-to-dcc-tools",
+    "title": "Tripo export guide",
+    "evidence": "Guide",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "The roundup’s Roblox link goes to a general export page. Check the destination and file format before transfer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/blog/how-to-make-roblox-ugc",
+    "title": "Roblox Studio transfer instructions",
+    "evidence": "Guide",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Check the connection in Tripo Studio, the desktop bridge and the Roblox Studio plug-in. Marketplace validation is a separate step.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://developers.tripo3d.ai/en/docs/cli",
+    "title": "Tripo CLI",
+    "evidence": "Guide",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Check the environment and credit balance with the diagnostic command before submitting a generation.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline",
+    "title": "Bakboem · AI Character Pipeline",
+    "evidence": "Project",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "One clothed mesh goes through Tripo rigging, Blender cleanup, Mixamo baking and GLB motion repair. Check VRM expressions and springs independently if adapting those steps.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Tripo-Developer/Tripo-Studio-MCP",
+    "title": "Tripo Studio MCP",
+    "evidence": "Project",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "This integration signs in to a personal Studio account through OAuth. Check which account owns the generation before comparing costs.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/blender/torso_weights.py",
+    "title": "Chest and neck weights",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Lift one arm and watch the center of the chest and the neck. Measure how far clavicle and upper-arm influence extends toward the spine before choosing a falloff for this body.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/blender/arm_weights.py",
+    "title": "Arm weights and UV seams",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "The experimental script groups parts by UV island and checks nearby vertices within 0.00001 model units. Its rigid shoulder rule is for armor. Keep flexible skin and sleeves separate.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/glb/align_feet.ts",
+    "title": "Foot rest axes",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "When a shared clip tilts both boots, inspect foot and toe axes. Compare rest vertices before and after compensating the inverse bind matrices.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/glb/set_hand_sockets.ts",
+    "title": "Hand sockets",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Align hand bones before transferring prop anchors between outfits. Inspect fingertip contact with the prop in profile.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage4-mixamo/mixamo_char_bake.py",
+    "title": "Mixamo animation bake",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Compare world-space motion on matching bones when transferring a T-pose clip to an A-pose rig. The script sets the scene to 30 fps. Verify sample times before evaluating a 60 fps render.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage5-motion-repair/foot_ground.py",
+    "title": "Foot grounding",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "Measure low points on the deformed foot and toe surfaces. The two-bone leg solve preserves the knee plane and foot orientation. Check horizontal foot drift separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage5-motion-repair/twist_clamp.mjs",
+    "title": "Wrist twist",
+    "evidence": "Reference",
+    "topic": "Tripo tools for character generation and motion repair",
+    "note": "The script isolates twist around local +Y and overwrites the clip file. Confirm the bone axis and test a copy. Compare forearm volume and palm direction through a full turn.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/xsploit/hikari-studio",
     "title": "Hikari Studio",
     "evidence": "Project",

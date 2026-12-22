@@ -110,6 +110,22 @@ On Hikari and Hinata, the six visible parts were the white, iris with pupil, upp
 
 For the blink test, hold closure at three head angles (−46°, 0°, +46°) and nine gaze directions. Hide the iris, reflections and white one at a time. A change reveals a visible part. Repeat with lashes and creases disabled. In Three VRM, both original exports passed all 27 poses with lashes. Without them, Hikari passed and Hinata leaked in 6 poses. Correcting Hinata’s upper fold in the blink targets cleared all six while preserving the neutral front view. The largest adjustment was 0.32 mm on this rig. See the [eye studies and pixel thresholds](research.md) for the visibility test and wink checks.
 
+## Check both sides of a clothing seam
+
+**Local check, 21 December 2026.** Two copies of a vertex can agree perfectly and still follow the wrong leg. We checked two revisions of one avatar in shorts with identical triangle indices. Both passed the seam check. Only the second passed the thigh check.
+
+| Check | Earlier export | Revised export |
+| --- | ---: | ---: |
+| Split groups with inconsistent weights, out of 2,666 | 0 | 0 |
+| Leg vertices influenced by the opposite thigh, out of 822 | 29 | 0 |
+| Distinct positions affected by that influence | 19 | 0 |
+
+1. **Check the split.** Within one 19,365-vertex lower-body mesh primitive, group exact matches in rest position that differ by more than 0.000001 in either UV coordinate. Sum each vertex’s four weights by joint ID before comparing, since slot order can differ. Flag a group if any joint’s weight range exceeds 0.001. This test misses near-coincident points and splits across primitives.
+2. **Check the joint.** For connectivity only, round rest positions to five decimal places in model units and join triangles at matching points. Identify the two leg surfaces by inspection, 411 vertices each here. Reuse the same vertex selection on the matching export. Flag summed weight above 0.001 on the opposite upper-leg bone. Exclude the fabric between the legs, which can legitimately follow both thighs.
+3. **Check the motion.** Raise one knee at a time with the pelvis fixed, then sit and stand. Watch the other leg and both hems from the front and side. An even seated pose can hide the error because both thighs rotate together.
+
+The counts measure skin weights on the selected surfaces. Inspect the rendered garment separately for holes, pinching and contact with the seat. See the arm and torso scripts in the [Tripo research notes](research.md) for a related check when sleeves pull on the chest.
+
 ## Check arms and feet after retargeting
 
 **Check the control rig first.** In the [Rigify tests on Hikari and Hinata](research.md), a wrist moved and reset cleanly even when the upper arm was mapped to the shoulder. Save the original humanoid role-to-bone table. After rig generation, verify the chain from shoulder through fingertips and test a curl toward each palm. Move the wrist toward the chest and check the evaluated skin. Keep the source armature until an exported test has passed the same checks in its destination player.

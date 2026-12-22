@@ -815,6 +815,39 @@ Can an exported character track the camera without overriding a recorded glance?
 - **Viewer.** In `public/app/three/stage.mjs` the active camera supplies the gaze target. The animation preview in `public/preview-avatar.mjs` disables automatic targeting and creates a rotation proxy for the clip. An exported rig still needs a viewer or animation to decide where to look.
 - **Verification.** `scripts/verify-gaze.mjs` checks for weighted vertices and measures both bone rotations in four directions. A passing result can still leave a glint behind or a pupil visible through a closed lid. Inspect both eyes in motion.
 
+## Tripo tools for character generation and motion repair
+
+For an expressive VRM, start with the Charakuru checkpoints above. For a rig that already has a good face but pulls at the chest, inspect Bakboem’s weight scripts first. Changing the image generator will tell you little about a problem that appears only when the arm lifts.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Florence · twelve Tripo tools](https://x.com/flxrnc/status/2135027601240478079) | Lead | Paid partnership. The video introduces Charakuru and AI Character Pipeline around 16–21 seconds. The samples show different characters. There is no matched pose or weight comparison. |
+| [Tripo for Codex](https://developers.tripo3d.ai/en/docs/codex-plugin) | Guide | Follow the request from Codex to the Tripo generation task and the downloaded model. Record the service and settings that actually made the mesh. |
+| [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | Project | Control an existing Blender scene. Use the same camera and lighting to inspect two imports. |
+| [Tripo for Blender](https://github.com/Tripo-Developer/tripo-3d-for-blender) | Project | Generate from text or an image through the Tripo API in Blender. Use the bridge below to transfer an existing asset. |
+| [ComfyUI-Tripo](https://github.com/Tripo-Developer/ComfyUI-Tripo) | Project | Save separate outputs around segmentation, mesh completion, retopology and UV generation. Find the first stage that changes the silhouette or splits a seam. |
+| [Tripo bridge for Unity](https://www.tripo3d.ai/blog/tripo-dcc-bridge-for-unity) | Guide | Check the material in the target render pipeline and verify that the selected animations arrived. |
+| [Tripo bridge for Unreal](https://www.tripo3d.ai/blog/tripo-dcc-bridge-for-ue) | Guide | Match the plug-in to the editor version. Inspect the model and imported animation assets separately. |
+| [Tripo export guide](https://www.tripo3d.ai/help/features/how-to-export-and-import-to-dcc-tools) | Guide | The roundup’s Roblox link goes to a general export page. Check the destination and file format before transfer. |
+| [Roblox Studio transfer instructions](https://www.tripo3d.ai/blog/how-to-make-roblox-ugc) | Guide | Check the connection in Tripo Studio, the desktop bridge and the Roblox Studio plug-in. Marketplace validation is a separate step. |
+| [Tripo CLI](https://developers.tripo3d.ai/en/docs/cli) | Guide | Check the environment and credit balance with the diagnostic command before submitting a generation. |
+| [Charakuru](https://github.com/nanocle/Charakuru) | Project | Review the separate head and body candidates before assembly. Test expression combinations and camera gaze after VRM export. |
+| [Bakboem · AI Character Pipeline](https://github.com/bakboem/ai-3d-character-pipeline) | Project | One clothed mesh goes through Tripo rigging, Blender cleanup, Mixamo baking and GLB motion repair. Check VRM expressions and springs independently if adapting those steps. |
+| [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | Project | Inspect a reconstruction from a single image, especially the unseen side. Rigging and deformation tests come later. |
+| [Tripo Studio MCP](https://github.com/Tripo-Developer/Tripo-Studio-MCP) | Project | This integration signs in to a personal Studio account through OAuth. Check which account owns the generation before comparing costs. |
+
+**Source inspection, 21 December 2026.** These links pin one revision of Bakboem’s code. We inspected the scripts and ran an independent [seam and thigh-weight check](performance.md) on two VRM revisions. We did not run the upstream character build.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Chest and neck weights](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/blender/torso_weights.py) | Reference | Lift one arm and watch the center of the chest and the neck. Measure how far clavicle and upper-arm influence extends toward the spine before choosing a falloff for this body. |
+| [Arm weights and UV seams](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/blender/arm_weights.py) | Reference | The experimental script groups parts by UV island and checks nearby vertices within 0.00001 model units. Its rigid shoulder rule is for armor. Keep flexible skin and sleeves separate. |
+| [Foot rest axes](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/glb/align_feet.ts) | Reference | When a shared clip tilts both boots, inspect foot and toe axes. Compare rest vertices before and after compensating the inverse bind matrices. |
+| [Hand sockets](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage3-refine/glb/set_hand_sockets.ts) | Reference | Align hand bones before transferring prop anchors between outfits. Inspect fingertip contact with the prop in profile. |
+| [Mixamo animation bake](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage4-mixamo/mixamo_char_bake.py) | Reference | Compare world-space motion on matching bones when transferring a T-pose clip to an A-pose rig. The script sets the scene to 30 fps. Verify sample times before evaluating a 60 fps render. |
+| [Foot grounding](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage5-motion-repair/foot_ground.py) | Reference | Measure low points on the deformed foot and toe surfaces. The two-bone leg solve preserves the knee plane and foot orientation. Check horizontal foot drift separately. |
+| [Wrist twist](https://github.com/bakboem/ai-3d-character-pipeline/blob/db5cb0411cfb82bd47880fe29d4b5c11997ab2e4/stage5-motion-repair/twist_clamp.mjs) | Reference | The script isolates twist around local +Y and overwrites the clip file. Confirm the bone axis and test a copy. Compare forearm volume and palm direction through a full turn. |
+
 ## Production tools and case studies
 
 | Source | Evidence | What to look for |
