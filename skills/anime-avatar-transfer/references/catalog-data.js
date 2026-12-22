@@ -1808,6 +1808,62 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/directed-games/charbaby",
+    "title": "Charbaby",
+    "evidence": "Field note",
+    "topic": "Charbaby for a rigged rider",
+    "note": "Charbaby builds realistic characters locally from reference views. Its documented delivery formats are GLB, FBX and USD. The project roadmap distinguishes engineering checks from visual review.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/docs/ROADMAP.md",
+    "title": "project roadmap",
+    "evidence": "Field note",
+    "topic": "Charbaby for a rigged rider",
+    "note": "Charbaby builds realistic characters locally from reference views. Its documented delivery formats are GLB, FBX and USD. The project roadmap distinguishes engineering checks from visual review.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/src/charbaby/anim/retarget.py",
+    "title": "BVH retargeter",
+    "evidence": "Source code",
+    "topic": "Charbaby for a rigged rider",
+    "note": "Reports mapped and unmapped joints. The default translation scale is 0.01 for centimetres. A metre-based recording needs a different scale.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/blender/build_vitruvian_cc0.py",
+    "title": "Vitruvian skeleton",
+    "evidence": "Source code",
+    "topic": "Charbaby for a rigged rider",
+    "note": "The left and right index chains have separate proximal, middle and distal segments. The mapping cannot establish whether the visible glove follows them.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/src/charbaby/rig/collision_shapes.py",
+    "title": "Body collision and hand presets",
+    "evidence": "Source code",
+    "topic": "Charbaby for a rigged rider",
+    "note": "The fitter for 22 body capsules estimates missing endpoints from body bounds and uses Z for height. A complete list can conceal an unmapped joint or a Y-up input. Preset finger curl and thumb opposition describe hand shapes. A moving brake lever also needs a contact target.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/src/charbaby/wardrobe/transfer_weights.py",
+    "title": "Garment weights",
+    "evidence": "Source code",
+    "topic": "Charbaby for a rigged rider",
+    "note": "Transfers four influences per garment vertex and smooths adjacent weights. An index curl with the middle finger held still can reveal glove weight spill.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/blender/rom_pose_eval.py",
+    "title": "Blender pose evaluation",
+    "evidence": "Source code",
+    "topic": "Charbaby for a rigged rider",
+    "note": "Exports the evaluated vertices for each pose. A wrist target can be correct while a fingertip or cuff intersects a prop.",
+    "source": "research.md"
+  },
+  {
     "url": "https://kevintngo.github.io/handcraft/",
     "title": "Handcraft · interactive library",
     "evidence": "Demo",

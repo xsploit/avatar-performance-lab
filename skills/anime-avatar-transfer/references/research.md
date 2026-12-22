@@ -458,6 +458,22 @@ For an explicit map, look up each humanoid role in `extensions.VRMC_vrm.humanoid
 
 **How to repeat the check.** Start with a neutral frame. In the next 22 frames, rotate one source joint at a time by 12° around global Z, keeping the other global rotations at identity. Bake, reload the animation and compare each intended target’s world rotation with its neutral frame. With explicit maps, all 22 targets on each actor reproduced the pulse within 0.01° and the translation track targeted the hips. This tests routing only. We did not run model inference or measure GPU memory. Before accepting a clip, check hand clearance, planted feet and target mesh intersections through the motion.
 
+## Charbaby for a rigged rider
+
+[Charbaby](https://github.com/directed-games/charbaby) builds realistic characters locally from reference views. Its documented delivery formats are GLB, FBX and USD. The [project roadmap](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/docs/ROADMAP.md) distinguishes engineering checks from visual review.
+
+**Source comparison at `cc93f622`.** The BVH mapping names 53 bones. All 30 finger names match the Vitruvian builder's Mixamo table, three per digit on both hands. The builder maps 52 bones and creates the root separately. This comparison covers the name tables only. We did not run a character build, test a skinned glove or measure brake contact.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [BVH retargeter](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/src/charbaby/anim/retarget.py) | Source code | Reports mapped and unmapped joints. The default translation scale is 0.01 for centimetres. A metre-based recording needs a different scale. |
+| [Vitruvian skeleton](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/blender/build_vitruvian_cc0.py) | Source code | The left and right index chains have separate proximal, middle and distal segments. The mapping cannot establish whether the visible glove follows them. |
+| [Body collision and hand presets](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/src/charbaby/rig/collision_shapes.py) | Source code | The fitter for 22 body capsules estimates missing endpoints from body bounds and uses Z for height. A complete list can conceal an unmapped joint or a Y-up input. Preset finger curl and thumb opposition describe hand shapes. A moving brake lever also needs a contact target. |
+| [Garment weights](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/src/charbaby/wardrobe/transfer_weights.py) | Source code | Transfers four influences per garment vertex and smooths adjacent weights. An index curl with the middle finger held still can reveal glove weight spill. |
+| [Blender pose evaluation](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/blender/rom_pose_eval.py) | Source code | Exports the evaluated vertices for each pose. A wrist target can be correct while a fingertip or cuff intersects a prop. |
+
+**A useful distinction.** On a brake pull, the palm can remain fixed on the grip while the index pad moves with the lever. Measuring each contact in its own moving frame separates a loose grip from a finger that misses the blade. The closest fingertip alone cannot rule out a middle segment passing through the blade.
+
 ## Finger animation and prop contact
 
 Handcraft can add finger motion to an existing reach. Keep the wrist under the body solver’s control when the hand must stay on a handle. Test each side separately. An action can reach the correct joints and still close the fingers through the space reserved for a prop.
