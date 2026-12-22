@@ -407,6 +407,38 @@ The 15 projects in the roundup cover different stages. Ten were already indexed 
 
 **Proposed lighting test.** Render a rainy window behind the actor. Capture the same turn with the effect off, frozen and moving. Compare the cheek outline, strands against bright glass and black levels inside the eye. Measure total GPU frame time at the same resolution and browser settings. A 60 fps shot has 16.67 ms for the entire frame. We have not measured this effect on either actor.
 
+## Keeping an anime face readable in profile
+
+Freeze a speaking pose and move the camera. Does the mouth disappear before the cheek hides it? An expression rig can play the right vowel at the right time and still produce an unreadable silhouette. Studio Orange describes two separate adjustments for *Trigun Stampede*. The first changes how the head looks from the active camera. The second reshapes the speaking mouth for that view. The interviews below include before-and-after examples in Japanese.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Orange · Camera-O-Matic development](https://cgworld.jp/article/202304-triguns1.html) | Interview | The team prepared about 50 angle-dependent variations. Large hair changes drew attention during quiet dialogue, so they kept those changes small. |
+| [Orange · lip sync and capture](https://cgworld.jp/article/202304-triguns2.html) | Interview | Compare the three views of the same open mouth. The near and far corners move differently. The team edited seven mouth shapes on a five-row, nine-column grid of views. |
+| [Orange · shot review](https://cgworld.jp/article/202304-triguns3.html) | Interview | Inspect the thickness of the far lip at a three-quarter angle. Animators still adjusted individual shots after the automatic pass. |
+| [High Score Girl · face placement](https://cgworld.jp/feature/201812-animecg-book-2.html) | Case study | The paired renders show a different solution. Artists repositioned drawn features, switched to a profile texture and adjusted the contour with morphs. Check the result from the shot camera and the front. |
+
+**Proposed VRM test.** Keep the approved head and facial performance intact. Make separate target drawings for front, three-quarter and profile views in both directions. Start with a closed mouth, an open vowel and a smile. Draw the cheek line, far eyelid, nose tip and visible mouth corners at each angle.
+
+1. Freeze time, lens and lighting. Move the camera around the posed head. Repeat with the fringe hidden to distinguish hair occlusion from a missing mouth line.
+2. Compute the camera direction in the head's local space. Blend small corrective shapes for the contour and far eye, then apply a mouth correction weighted by both view and speech shape. Keep gaze independent. Render two cameras at the same timestamp without advancing physics twice.
+3. Scrub both ways through intermediate views that were left out of fitting. Check for sudden changes in iris width, a second lip edge, sliding bangs and a shifting chin. Verify the original front view with the correction enabled. Finally play one line with a blink and a reaction in profile.
+
+## Choosing tools for an anime shot
+
+The [m4lka roundup](https://x.com/m4lkxx/status/2134911788139384975) lists 20 projects. Fourteen already appear elsewhere in this notebook. These six fill different roles. The comparisons are proposed tests, and the hardware figures below come from the projects.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Tahoma2D](https://github.com/tahoma2d/tahoma2d) | Project | Draw a profile mouth over three frames. Compare a held drawing with a new drawing on every frame. |
+| [ControlNet](https://github.com/lllyasviel/ControlNet) | Project | Guide one drawing with a pose pass and another with depth. Measure how much the jaw and eye positions vary across seeds. |
+| [StoryDiffusion](https://github.com/HVision-NKU/StoryDiffusion) | Project | Try three storyboard panels. Check the hair part, eyeline and outfit at the reverse angle. |
+| [LatentSync](https://github.com/bytedance/LatentSync) | Project | Compare video lip sync against the original rig's mouth line on a rapid turn. Inspect closed consonants at full resolution. |
+| [Talking Head Anime 3](https://github.com/pkhungurn/talking-head-anime-3-demo) | Project | Use the manual poser to explore expression and head rotation from one drawing. Check how far the visible ear and far eye stay coherent. |
+| [Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) | Project | Change the speaking style for one line and realign the mouth cues to the new recording. Check where the stressed syllable lands. |
+
+[ToonCrafter](https://github.com/Doubiiu/ToonCrafter) documents up to 16 frames at 512 × 320 and roughly 24–27 GB of GPU memory in the reference implementation. It mentions lower-memory community results separately. [FramePack](https://github.com/lllyasviel/FramePack) reports a 6 GB minimum for a 1,800-frame example. Its reported seconds per frame measure generation time. For either tool, test one difficult transition against the original drawings before committing a whole scene.
+
 ## Kimodo motion on a VRM skeleton
 
 Check the destination bones before judging a generated motion. A successful export can send an arm gesture to the wrong side or a head turn into a hair chain.

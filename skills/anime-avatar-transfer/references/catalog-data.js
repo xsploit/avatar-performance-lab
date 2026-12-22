@@ -1672,6 +1672,94 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://cgworld.jp/article/202304-triguns1.html",
+    "title": "Orange · Camera-O-Matic development",
+    "evidence": "Interview",
+    "topic": "Keeping an anime face readable in profile",
+    "note": "The team prepared about 50 angle-dependent variations. Large hair changes drew attention during quiet dialogue, so they kept those changes small.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://cgworld.jp/article/202304-triguns2.html",
+    "title": "Orange · lip sync and capture",
+    "evidence": "Interview",
+    "topic": "Keeping an anime face readable in profile",
+    "note": "Compare the three views of the same open mouth. The near and far corners move differently. The team edited seven mouth shapes on a five-row, nine-column grid of views.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://cgworld.jp/article/202304-triguns3.html",
+    "title": "Orange · shot review",
+    "evidence": "Interview",
+    "topic": "Keeping an anime face readable in profile",
+    "note": "Inspect the thickness of the far lip at a three-quarter angle. Animators still adjusted individual shots after the automatic pass.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://cgworld.jp/feature/201812-animecg-book-2.html",
+    "title": "High Score Girl · face placement",
+    "evidence": "Case study",
+    "topic": "Keeping an anime face readable in profile",
+    "note": "The paired renders show a different solution. Artists repositioned drawn features, switched to a profile texture and adjusted the contour with morphs. Check the result from the shot camera and the front.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/m4lkxx/status/2134911788139384975",
+    "title": "m4lka roundup",
+    "evidence": "Field note",
+    "topic": "Choosing tools for an anime shot",
+    "note": "The m4lka roundup lists 20 projects. Fourteen already appear elsewhere in this notebook. These six fill different roles. The comparisons are proposed tests, and the hardware figures below come from the projects.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/tahoma2d/tahoma2d",
+    "title": "Tahoma2D",
+    "evidence": "Project",
+    "topic": "Choosing tools for an anime shot",
+    "note": "Draw a profile mouth over three frames. Compare a held drawing with a new drawing on every frame.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/lllyasviel/ControlNet",
+    "title": "ControlNet",
+    "evidence": "Project",
+    "topic": "Choosing tools for an anime shot",
+    "note": "Guide one drawing with a pose pass and another with depth. Measure how much the jaw and eye positions vary across seeds.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/HVision-NKU/StoryDiffusion",
+    "title": "StoryDiffusion",
+    "evidence": "Project",
+    "topic": "Choosing tools for an anime shot",
+    "note": "Try three storyboard panels. Check the hair part, eyeline and outfit at the reverse angle.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/bytedance/LatentSync",
+    "title": "LatentSync",
+    "evidence": "Project",
+    "topic": "Choosing tools for an anime shot",
+    "note": "Compare video lip sync against the original rig's mouth line on a rapid turn. Inspect closed consonants at full resolution.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/pkhungurn/talking-head-anime-3-demo",
+    "title": "Talking Head Anime 3",
+    "evidence": "Project",
+    "topic": "Choosing tools for an anime shot",
+    "note": "Use the manual poser to explore expression and head rotation from one drawing. Check how far the visible ear and far eye stay coherent.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/litagin02/Style-Bert-VITS2",
+    "title": "Style-Bert-VITS2",
+    "evidence": "Project",
+    "topic": "Choosing tools for an anime shot",
+    "note": "Change the speaking style for one line and realign the mouth cues to the new recording. Check where the stressed syllable lands.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/Stefan_3D_AI/status/2134698401338098055",
     "title": "Stefan · lighter Kimodo setup",
     "evidence": "Lead",
