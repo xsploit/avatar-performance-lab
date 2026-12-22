@@ -160,6 +160,22 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/TornHamstrings/status/2135020082426490919",
+    "title": "TornHamstring · Lilac Bob",
+    "evidence": "Sample",
+    "topic": "A VRoid turntable and a facial performance",
+    "note": "The 16-second turntable pairs a head close-up with a full-body view. Compare the two profiles around 4.7 and 10 seconds, then check the back of the bob and the bag strap around 7.3 seconds against the design sheet. The arms barely move, so shoulder deformation remains untested.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/studio_yebisu/status/2135221481101807632",
+    "title": "Studio Yebisu · head turn and blink",
+    "evidence": "Sample",
+    "topic": "A VRoid turntable and a facial performance",
+    "note": "Watch the far eye narrow as the face turns and the pale lock crosses the cheek. Around 4.4 seconds the eyes close as the chin dips. Step through the reopening to check the lash line against the lids. The clip stops short of a full profile.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/hos_giken/status/2134619838614003944",
     "title": "HOS Giken · FacialForge demo",
     "evidence": "Sample",

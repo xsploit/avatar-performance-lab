@@ -43,6 +43,19 @@ This is a proposed lab test for an existing anime head. It needs an independent 
 
 Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
+## A VRoid turntable and a facial performance
+
+Use both views of the same build to isolate a problem. A haircut can hold its shape through a full rotation and still cover an eye when the actor dips their head.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [TornHamstring · Lilac Bob](https://x.com/TornHamstrings/status/2135020082426490919) | Sample | The 16-second turntable pairs a head close-up with a full-body view. Compare the two profiles around 4.7 and 10 seconds, then check the back of the bob and the bag strap around 7.3 seconds against the design sheet. The arms barely move, so shoulder deformation remains untested. |
+| [Studio Yebisu · head turn and blink](https://x.com/studio_yebisu/status/2135221481101807632) | Sample | Watch the far eye narrow as the face turns and the pale lock crosses the cheek. Around 4.4 seconds the eyes close as the chin dips. Step through the reopening to check the lash line against the lids. The clip stops short of a full profile. |
+
+TornHamstring says they supplied a VRoid base and asked the AI to work part by part. They speculate that persistent mode helped. There is no comparison run. Studio Yebisu reports a week of Blender experience and credits an AI agent. The clip leaves the base mesh, facial rig and rendering method unspecified.
+
+**Try this on an existing actor.** Save a neutral orbit with a synchronized face crop. Then lock the camera, turn the head both ways, dip the chin, blink and return to neutral. Compare frames at matching angles. If a gap appears in both passes, inspect the underlying shape and hair placement. If it appears only in motion, replay the same pose with hair physics paused, then isolate the neck weights and facial controls. Recheck the original angles after each change.
+
 ## Testing a facial control on an existing VRM
 
 **Test what the camera sees when two controls run together.** A closed mouth at rest conceals a broken lip closure. Hold the jaw open, add the closure control, and compare the lip edges from the same camera. Keep the chin lowered as the lips meet.
