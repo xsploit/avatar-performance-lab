@@ -3016,6 +3016,126 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://www.youtube.com/@mck3D/videos",
+    "title": "McK’s channel",
+    "evidence": "Field note",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Choose by what you want to keep. For one replacement part on an approved rig, try Agentic Canvas in Control mode. For a new avatar with a VRM export, use Charakuru. For repeated mesh tests with the same four views, save a ComfyUI graph. These are separate workflows from McK’s channel. The videos show specific runs. The checks below are suggested acceptance tests.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=1salcINZ4B8&t=234s",
+    "title": "McK · Agentic Canvas",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Sponsored. At 3:54 he repairs individual pieces. At 5:25 he supplies a full character as a fit reference. The automatic assembly still needs manual scaling and alignment in Blender at 5:51. His simpler mesh needed less cleanup.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/tutorials/agentic-canvas-game-character",
+    "title": "Tripo · game character walkthrough",
+    "evidence": "Documentation",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Phase D shows how to swap just the head. Keep the complete character available to check the scale of each part.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.tripo3d.ai/blog/gpt-6-astra-3d-character-workflow",
+    "title": "Tripo · Astra character workflow",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "A separate example fits head and hair to a fixed clothed body in Blender before rigging. Test a wave before committing to longer motion.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=o9ESyinhV1w&t=240s",
+    "title": "McK · Charakuru and P2",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Sponsored. Four views of the head with hair and four of the body with clothes form two independent sets. At 5:01 he compares several candidates per part. At 8:55 he reports neck separation and weight issues. See the Charakuru 2.0 section above for default candidate counts.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=zYqVG1xoe_c&t=285s",
+    "title": "McK · ComfyUI",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Multiview at 4:45 and task IDs at 9:05. The extension has since retired Refine and Stylize.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Tripo-Developer/ComfyUI-Tripo/tree/6097ab207f9ae38d6457b3f28a7d4069dfe92d3b/workflows",
+    "title": "Tripo · embedded example graphs",
+    "evidence": "Project",
+    "topic": "Three Tripo workflows for a character",
+    "note": "In this revision, the graph in multiview_to_model.png leaves image_right empty. Add a fourth loader for the opposite profile. The graph in retarget.png contains rig and conversion nodes but lacks a retarget node. Check node types before running.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.comfy.org/tutorials/partner-nodes/overview",
+    "title": "Comfy · Partner Nodes",
+    "evidence": "Documentation",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Built-in partner nodes spend Comfy credits. The separate Tripo extension uses a Tripo API key. Confirm which node you loaded before queuing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=V9iRr6Sf3kk&t=149s",
+    "title": "McK · retopology",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Eye and mouth loops at 2:29, then shoulders, elbows and wrists at 3:33.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hdlwLMUWuPk&t=220s",
+    "title": "McK · texture transfer",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Keep vertex order on the duplicate bake cage. Bake diffuse color without direct or indirect lighting. Inspect fingers and clothing seams at 7:52.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=bGeShIGoaQo&t=131s",
+    "title": "McK · Puppet Studio",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Check wrist depth in profile, then compare a bend with the weight map.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=ycsUyabsaWk&t=176s",
+    "title": "McK · rigging add-ons",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Separate a misplaced finger joint from a binding error. Inspect hand weights after attachment transfer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=rQqTLJGctVs&t=76s",
+    "title": "McK · Auto-Rig Pro",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Locate the shoulder inside the clothing silhouette and orbit to verify finger depth.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=FSCjDZKQiY8&t=77s",
+    "title": "McK · Faceit",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Check face topology and separate eye geometry before setting landmarks.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=mY5Qrpcrf18&t=223s",
+    "title": "McK · facial shapes",
+    "evidence": "Guide",
+    "topic": "Three Tripo workflows for a character",
+    "note": "Test a single blink, mirror it and check gaze separately at 5:16.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/flxrnc/status/2135027601240478079",
     "title": "Florence · twelve Tripo tools",
     "evidence": "Lead",

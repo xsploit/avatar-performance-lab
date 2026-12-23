@@ -893,6 +893,36 @@ Can an exported character track the camera without overriding a recorded glance?
 - **Viewer.** In `public/app/three/stage.mjs` the active camera supplies the gaze target. The animation preview in `public/preview-avatar.mjs` disables automatic targeting and creates a rotation proxy for the clip. An exported rig still needs a viewer or animation to decide where to look.
 - **Verification.** `scripts/verify-gaze.mjs` checks for weighted vertices and measures both bone rotations in four directions. A passing result can still leave a glint behind or a pupil visible through a closed lid. Inspect both eyes in motion.
 
+## Three Tripo workflows for a character
+
+Choose by what you want to keep. For one replacement part on an approved rig, try **Agentic Canvas** in Control mode. For a new avatar with a VRM export, use **Charakuru**. For repeated mesh tests with the same four views, save a **ComfyUI** graph. These are separate workflows from [McK’s channel](https://www.youtube.com/@mck3D/videos). The videos show specific runs. The checks below are suggested acceptance tests.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [McK · Agentic Canvas](https://www.youtube.com/watch?v=1salcINZ4B8&t=234s) | Guide | Sponsored. At 3:54 he repairs individual pieces. At 5:25 he supplies a full character as a fit reference. The automatic assembly still needs manual scaling and alignment in Blender at 5:51. His simpler mesh needed less cleanup. |
+| [Tripo · game character walkthrough](https://www.tripo3d.ai/tutorials/agentic-canvas-game-character) | Documentation | Phase D shows how to swap just the head. Keep the complete character available to check the scale of each part. |
+| [Tripo · Astra character workflow](https://www.tripo3d.ai/blog/gpt-6-astra-3d-character-workflow) | Guide | A separate example fits head and hair to a fixed clothed body in Blender before rigging. Test a wave before committing to longer motion. |
+| [McK · Charakuru and P2](https://www.youtube.com/watch?v=o9ESyinhV1w&t=240s) | Guide | Sponsored. Four views of the head with hair and four of the body with clothes form two independent sets. At 5:01 he compares several candidates per part. At 8:55 he reports neck separation and weight issues. See the Charakuru 2.0 section above for default candidate counts. |
+| [McK · ComfyUI](https://www.youtube.com/watch?v=zYqVG1xoe_c&t=285s) | Guide | Multiview at 4:45 and task IDs at 9:05. The extension has since retired Refine and Stylize. |
+| [Tripo · embedded example graphs](https://github.com/Tripo-Developer/ComfyUI-Tripo/tree/6097ab207f9ae38d6457b3f28a7d4069dfe92d3b/workflows) | Project | In this revision, the graph in `multiview_to_model.png` leaves `image_right` empty. Add a fourth loader for the opposite profile. The graph in `retarget.png` contains rig and conversion nodes but lacks a retarget node. Check node types before running. |
+| [Comfy · Partner Nodes](https://docs.comfy.org/tutorials/partner-nodes/overview) | Documentation | Built-in partner nodes spend Comfy credits. The separate Tripo extension uses a Tripo API key. Confirm which node you loaded before queuing. |
+
+**Suggested Canvas prompt for a replacement part**
+
+> Use the existing character as a scale and fit reference. Work on the selected garment alone. Preserve the neckline, arm openings, hem, construction and colors across front, left, back and right views. Pause for approval of all four views. Then generate one separate textured mesh with a clean inner edge at each opening. Stop before assembly and rigging.
+
+In Blender, fit the part to a copy of the approved rig. Transfer weights from the corresponding body surface as a starting point. Compare the rest pose, raised arms, elbow bend and torso twist from the front, side and back. Check the neck and underarms in wireframe. If the gap appears only in motion, check joints and weights before generating more geometry.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [McK · retopology](https://www.youtube.com/watch?v=V9iRr6Sf3kk&t=149s) | Guide | Eye and mouth loops at 2:29, then shoulders, elbows and wrists at 3:33. |
+| [McK · texture transfer](https://www.youtube.com/watch?v=hdlwLMUWuPk&t=220s) | Guide | Keep vertex order on the duplicate bake cage. Bake diffuse color without direct or indirect lighting. Inspect fingers and clothing seams at 7:52. |
+| [McK · Puppet Studio](https://www.youtube.com/watch?v=bGeShIGoaQo&t=131s) | Guide | Check wrist depth in profile, then compare a bend with the weight map. |
+| [McK · rigging add-ons](https://www.youtube.com/watch?v=ycsUyabsaWk&t=176s) | Guide | Separate a misplaced finger joint from a binding error. Inspect hand weights after attachment transfer. |
+| [McK · Auto-Rig Pro](https://www.youtube.com/watch?v=rQqTLJGctVs&t=76s) | Guide | Locate the shoulder inside the clothing silhouette and orbit to verify finger depth. |
+| [McK · Faceit](https://www.youtube.com/watch?v=FSCjDZKQiY8&t=77s) | Guide | Check face topology and separate eye geometry before setting landmarks. |
+| [McK · facial shapes](https://www.youtube.com/watch?v=mY5Qrpcrf18&t=223s) | Guide | Test a single blink, mirror it and check gaze separately at 5:16. |
+
 ## Tripo tools for character generation and motion repair
 
 For an expressive VRM, start with the Charakuru checkpoints above. For a rig that already has a good face but pulls at the chest, inspect Bakboem’s weight scripts first. Changing the image generator will tell you little about a problem that appears only when the arm lifts.
