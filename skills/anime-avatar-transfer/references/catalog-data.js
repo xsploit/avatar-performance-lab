@@ -1776,6 +1776,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://www.youtube.com/watch?v=IGPo2I5GBTQ",
+    "title": "McK · Jigglemaker setup",
+    "evidence": "Sample",
+    "topic": "Secondary motion after a footfall",
+    "note": "Vesper Hemlock starts with a Tripo model and a Puppet Studio walk. This short introduces the Blender panel. The longer lesson below shows the simulation.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=b9Henf7b4K8",
+    "title": "McK · Jigglemaker walkthrough",
+    "evidence": "Sample",
+    "topic": "Secondary motion after a footfall",
+    "note": "At 2:16 check the fit from the front and side in the rest pose. At 3:24 compare damping with stiffness. At 5:39 inspect the custom proxy and its Pin group. At 8:57 compare the same walk immediately after foot contact.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://superhivemarket.com/products/jigglemaker",
+    "title": "JiggleMaker · modes and demo",
+    "evidence": "Reference",
+    "topic": "Secondary motion after a footfall",
+    "note": "The demo offers preset meshes. The full edition also builds a proxy from a vertex group or accepts a custom mesh. A preset still needs fitting to the actor.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/surface_deform.html",
+    "title": "Blender · Surface Deform",
+    "evidence": "Reference",
+    "topic": "Secondary motion after a footfall",
+    "note": "The detailed mesh follows a simpler target. If binding fails, inspect the target for concave faces, overlapping vertices and edges shared by more than two faces.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.blender.org/manual/en/latest/physics/cloth/settings/shape.html",
+    "title": "Blender · cloth pinning",
+    "evidence": "Reference",
+    "topic": "Secondary motion after a footfall",
+    "note": "Pin weights control how closely the simulated vertices follow their attachments. The influence group on the visible mesh controls where that movement appears.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md",
+    "title": "VRM 1.0 · spring joints and collider groups",
+    "evidence": "Reference",
+    "topic": "Secondary motion after a footfall",
+    "note": "The runtime evaluates joint chains and their assigned collider groups. A Blender cloth cache and Surface Deform binding do not travel in this extension.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/Stefan_3D_AI/status/2134698401338098055",
     "title": "Stefan · lighter Kimodo setup",
     "evidence": "Lead",

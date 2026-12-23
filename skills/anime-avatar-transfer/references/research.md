@@ -452,6 +452,23 @@ The [m4lka roundup](https://x.com/m4lkxx/status/2134911788139384975) lists 20 pr
 
 [ToonCrafter](https://github.com/Doubiiu/ToonCrafter) documents up to 16 frames at 512 × 320 and roughly 24–27 GB of GPU memory in the reference implementation. It mentions lower-memory community results separately. [FramePack](https://github.com/lllyasviel/FramePack) reports a 6 GB minimum for a 1,800-frame example. Its reported seconds per frame measure generation time. For either tool, test one difficult transition against the original drawings before committing a whole scene.
 
+## Secondary motion after a footfall
+
+Watch a heel strike twice. First follow the root, shoulders and feet to check the walk. Then follow a point on the skin and a nearby garment seam through the next few frames. If they separate, check which deformation each mesh receives before changing the bounce.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [McK · Jigglemaker setup](https://www.youtube.com/watch?v=IGPo2I5GBTQ) | Sample | Vesper Hemlock starts with a Tripo model and a Puppet Studio walk. This short introduces the Blender panel. The longer lesson below shows the simulation. |
+| [McK · Jigglemaker walkthrough](https://www.youtube.com/watch?v=b9Henf7b4K8) | Sample | At 2:16 check the fit from the front and side in the rest pose. At 3:24 compare damping with stiffness. At 5:39 inspect the custom proxy and its Pin group. At 8:57 compare the same walk immediately after foot contact. |
+| [JiggleMaker · modes and demo](https://superhivemarket.com/products/jigglemaker) | Reference | The demo offers preset meshes. The full edition also builds a proxy from a vertex group or accepts a custom mesh. A preset still needs fitting to the actor. |
+| [Blender · Surface Deform](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/surface_deform.html) | Reference | The detailed mesh follows a simpler target. If binding fails, inspect the target for concave faces, overlapping vertices and edges shared by more than two faces. |
+| [Blender · cloth pinning](https://docs.blender.org/manual/en/latest/physics/cloth/settings/shape.html) | Reference | Pin weights control how closely the simulated vertices follow their attachments. The influence group on the visible mesh controls where that movement appears. |
+| [VRM 1.0 · spring joints and collider groups](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md) | Reference | The runtime evaluates joint chains and their assigned collider groups. A Blender cloth cache and Surface Deform binding do not travel in this extension. |
+
+**Isolate the failure.** If the proxy falls away, check the pins and armature. If it moves alone, check the Surface Deform target, binding and influence weights. If a shoulder moves with it, inspect the influence boundary and binding distance. If motion lasts too long, test damping first. Clear the bake and replay from the cache start with the same lead-in after each change.
+
+**Test the exported actor separately.** On a copy, compare the base walk, Blender simulation and the VRM in its target player with the same camera and timing. Measure the delay to the first peak after heel strike, time to settle and any skin showing through the garment. Check each spring's collider group indices even when the file contains colliders. This tutorial demonstrates the Blender result. It leaves real-time performance and garment clearance in a VRM player open.
+
 ## Kimodo motion on a VRM skeleton
 
 Check the destination bones before judging a generated motion. A successful export can send an arm gesture to the wrong side or a head turn into a hair chain.
