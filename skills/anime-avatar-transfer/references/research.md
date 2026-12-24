@@ -43,6 +43,24 @@ This is a proposed lab test for an existing anime head. It needs an independent 
 
 Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
+## Sakuya from reference turn to exported dance
+
+Where does the model drift from the drawing during a turn? Which movements survive when you take the character out of the creator’s viewer?
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [IHayato · Sakuya comparison](https://x.com/IHayato/status/2135910145607737441) | Sample | At 0:15 the reference views are labeled 20°, 36°, 52°, 60° and 84°. At 0:17–0:25 watch the red differences around the fringe, cheek and nape. At 0:30–0:32 compare the smile and pout. At 0:35–0:40 the joint overlay shows a separate motion comparison. The clip leaves the fitting algorithm open. |
+| [Luna Occulta · character library](https://vibe.co.jp/luna-occulta/fanworks/models) | Reference | Select 咲耶 and expand the specifications. The publisher distinguishes motion stored in Flow_ clips from extra actions and costume adjustments supplied by the viewer. |
+| [Sakuya · lightweight viewer](https://vibe.co.jp/luna-occulta/media/models/sakuya-20261218/?quality=low) | Reference | The controls offer fixed views and separate framing for the face, collar and shoulders. Use the same framing for each revision. |
+| [Sakuya · lightweight GLB, 20261218](https://kura.vibe.co.jp/model3d/sakuya_20261218_low_f9fe282c.glb) | Measured | The file has 92 skin joints and 20 clips. In Flow_Dance the ponytail, side locks, ribbons and hem have their own rotation tracks. See the measurement below. |
+| [Luna Occulta · MCP guide](https://vibe.co.jp/luna-occulta/fanworks/mcp) | Guide | The documented list_assets and get_asset tools retrieve existing assets in several resolutions. The guide does not document a tool that fits your drawing to a mesh. |
+
+**Read the red areas carefully.** At 0:20 the fringe hides much of the profile. By 0:23 the eye is visible and differences remain behind the ear. Repeat the comparison with the hair hidden before sculpting the cheek. Keep one intermediate angle out of the adjustments and check it again with the hair restored.
+
+**Check the exported motion.** We inspected the lightweight file’s animation data independently of the viewer. In `Flow_Dance`, 5 ponytail, 6 side lock, 8 ribbon and 2 hem joints share 33 samples from 0 to 1 second. For each joint, normalize the local rotation quaternions and compare each key to the first with `2 × acos(min(1, abs(dot(q0, qi))))`. Converted to degrees, the largest deviation per joint ranged from 0.86° to 8.12°. All 21 final rotations matched their first keys exactly.
+
+**Check the loop boundary.** The pose repeats, but the speed can change. On `Hair_Side_NegX_01` the last step into the loop boundary covers 0.042° and the first step out covers 0.171°. Both take 1/32 second. Check the rendered tips across the seam before judging whether that change is visible. To test live physics separately, interrupt the dance with a different pose and watch the tips settle against the shoulders.
+
 ## A VRoid turntable and a facial performance
 
 Use both views of the same build to isolate a problem. A haircut can hold its shape through a full rotation and still cover an eye when the actor dips their head.

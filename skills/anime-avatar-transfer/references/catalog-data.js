@@ -160,6 +160,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/IHayato/status/2135910145607737441",
+    "title": "IHayato · Sakuya comparison",
+    "evidence": "Sample",
+    "topic": "Sakuya from reference turn to exported dance",
+    "note": "At 0:15 the reference views are labeled 20°, 36°, 52°, 60° and 84°. At 0:17–0:25 watch the red differences around the fringe, cheek and nape. At 0:30–0:32 compare the smile and pout. At 0:35–0:40 the joint overlay shows a separate motion comparison. The clip leaves the fitting algorithm open.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://vibe.co.jp/luna-occulta/fanworks/models",
+    "title": "Luna Occulta · character library",
+    "evidence": "Reference",
+    "topic": "Sakuya from reference turn to exported dance",
+    "note": "Select 咲耶 and expand the specifications. The publisher distinguishes motion stored in Flow_ clips from extra actions and costume adjustments supplied by the viewer.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://vibe.co.jp/luna-occulta/media/models/sakuya-20261218/?quality=low",
+    "title": "Sakuya · lightweight viewer",
+    "evidence": "Reference",
+    "topic": "Sakuya from reference turn to exported dance",
+    "note": "The controls offer fixed views and separate framing for the face, collar and shoulders. Use the same framing for each revision.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://kura.vibe.co.jp/model3d/sakuya_20261218_low_f9fe282c.glb",
+    "title": "Sakuya · lightweight GLB, 20261218",
+    "evidence": "Measured",
+    "topic": "Sakuya from reference turn to exported dance",
+    "note": "The file has 92 skin joints and 20 clips. In Flow_Dance the ponytail, side locks, ribbons and hem have their own rotation tracks. See the measurement below.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://vibe.co.jp/luna-occulta/fanworks/mcp",
+    "title": "Luna Occulta · MCP guide",
+    "evidence": "Guide",
+    "topic": "Sakuya from reference turn to exported dance",
+    "note": "The documented list_assets and get_asset tools retrieve existing assets in several resolutions. The guide does not document a tool that fits your drawing to a mesh.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/TornHamstrings/status/2135020082426490919",
     "title": "TornHamstring · Lilac Bob",
     "evidence": "Sample",
