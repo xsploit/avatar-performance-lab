@@ -43,6 +43,20 @@ This is a proposed lab test for an existing anime head. It needs an independent 
 
 Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
+## Building an anime face from drawings and surface normals
+
+Can you change the shape of the cheek, or only how the light falls on it? The distinction matters most in profile. A normal describes the direction a surface faces. To recover a surface from those directions you also need a camera model, boundaries and a way to handle conflicting estimates.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Gamemangaanime · cel-shaded character](https://x.com/gamemangaanime/status/2135703201211146331) | Sample | At 0:05–0:14 the creator shows separate drawings and code tables for widths and depths at successive heights. At 0:17–0:23 a face normal map leads into a rotating head. The two-tone shading, outlines and hair highlights come later at 0:26–0:29. At 0:32–0:35 watch the separate hair and costume bones and expression controls. |
+| [Creator’s reply on working with an assistant](https://x.com/gamemangaanime/status/2135770280677331203) | Creator | The author emphasizes explicit math and mentions prior work in the repository. The reported 45 minutes describes one attempt. The exact reconstruction code and a controlled model comparison remain unverified. |
+| [Quéau and colleagues · normal integration](https://arxiv.org/abs/1709.05940) | Survey | Check how the assumed projection changes the relationship between normals and depth. A front view leaves the far side of the head unknown. |
+| [Quéau, Durou and Aujol · depth discontinuities](https://arxiv.org/abs/1709.05965) | Paper | Treat abrupt changes in depth separately. An eyelash, a fringe and the skin behind them can touch in the image while sitting at different depths. |
+| [Khronos · glTF 2.0 normal textures](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | Specification | The material expects linear RGB normals in tangent space, relative to the mesh surface. Establish the generated map’s axes and coordinate space before using it. A camera-space estimate cannot go directly into this slot. |
+
+**Try one cheek first.** Match scale and eye height in the front and profile drawings. Trace the cheek and jaw with the hair hidden. Fit a copy of the head using those sections, using the normal estimate only on visible skin. Preserve the eyelid and mouth controls. Compare the original, a shading-only change and the edited geometry at a three-quarter angle kept out of the fit. Check the unlit outline first, then move the key light and replay a blink and a smile. If only the shadow changes, the profile still needs work.
+
 ## Sakuya from reference turn to exported dance
 
 Where does the model drift from the drawing during a turn? Which movements survive when you take the character out of the creator’s viewer?
@@ -521,6 +535,22 @@ For an explicit map, look up each humanoid role in `extensions.VRMC_vrm.humanoid
 | [Blender pose evaluation](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/blender/rom_pose_eval.py) | Source code | Exports the evaluated vertices for each pose. A wrist target can be correct while a fingertip or cuff intersects a prop. |
 
 **A useful distinction.** On a brake pull, the palm can remain fixed on the grip while the index pad moves with the lever. Measuring each contact in its own moving frame separates a loose grip from a finger that misses the blade. The closest fingertip alone cannot rule out a middle segment passing through the blade.
+
+## Posing two actors and moving neighboring strands in Unity
+
+Pin the hands together and move one character’s torso. Watch the elbows and wrists from the side, then check whether the fingers still meet halfway between poses. A convincing pose at each end can hide a gap during playback.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Yan-K · Avatar Toolbox 2.0 demo](https://x.com/YanKMW/status/2135654098024505558) | Sample | Compare the hair handles at 0:23 with the skirt chains at 0:28. Around 0:38 the two characters have separate arm controls at their joined hands. The shader comparison at 0:48 is a different tool. |
+| [Yan-K · clarification on posing](https://x.com/YanKMW/status/2135667619114123366) | Creator | The author described the demonstrated release as a still-pose editor. Check the installed version before relying on clip editing. |
+| [Avatar Toolbox · BOOTH listing](https://yan-k.booth.pm/items/8191277) | Product listing | The Unity editor package includes separate tools for posing, materials and physics conversion. Check its version against the release below. |
+| [Avatar Toolbox · 2.1.0 release](https://github.com/Yan-K/AvatarToolbox/releases/tag/2.1.0) | Release | The code references below use this release, revision `807db94`. |
+| [Pose Editor · clip keys](https://github.com/Yan-K/AvatarToolbox/blob/807db943906b01c2030744f07aab8fe82f17c67d/Packages/com.yank.avatartoolbox/Editor/PoseEditor/PoseStage.Keys.cs#L213-L240) | Source code | In 2.1.0 Auto Key gathers changed actors that have a writable pose clip. Check the active clip in Unity’s Animation window or Timeline for each character. |
+| [Pose Editor · strand placement](https://github.com/Yan-K/AvatarToolbox/blob/807db943906b01c2030744f07aab8fe82f17c67d/Packages/com.yank.avatartoolbox/Editor/PoseEditor/PoseActor.Neighbours.cs#L209-L223) | Source code | Many hair bones share a root. The editor samples one fifth of the way down each resting strand to tell them apart. |
+| [Pose Editor · neighbor influence](https://github.com/Yan-K/AvatarToolbox/blob/807db943906b01c2030744f07aab8fe82f17c67d/Packages/com.yank.avatartoolbox/Editor/PoseEditor/StrandRow.cs#L36-L54) | Source code | Influence falls off along connected strands with a cosine curve. The reach control changes how far a pull spreads. This is an editing operation. It does not establish collision clearance during playback. |
+
+**Test the export.** Pose a hand near a lock of hair, then key a head turn away from it. Reopen the clip without the posing tool and inspect the wrist, fingertips and hair at the beginning, middle and end. Repeat with runtime springs on. If the hair moves twice, check whether both the clip and the player drive the same joints. If the tips pass through the shoulder, inspect contact separately from how neighboring locks follow the drag.
 
 ## Finger animation and prop contact
 

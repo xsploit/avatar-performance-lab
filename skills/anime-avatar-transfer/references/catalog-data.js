@@ -160,6 +160,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/gamemangaanime/status/2135703201211146331",
+    "title": "Gamemangaanime · cel-shaded character",
+    "evidence": "Sample",
+    "topic": "Building an anime face from drawings and surface normals",
+    "note": "At 0:05–0:14 the creator shows separate drawings and code tables for widths and depths at successive heights. At 0:17–0:23 a face normal map leads into a rotating head. The two-tone shading, outlines and hair highlights come later at 0:26–0:29. At 0:32–0:35 watch the separate hair and costume bones and expression controls.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/gamemangaanime/status/2135770280677331203",
+    "title": "Creator’s reply on working with an assistant",
+    "evidence": "Creator",
+    "topic": "Building an anime face from drawings and surface normals",
+    "note": "The author emphasizes explicit math and mentions prior work in the repository. The reported 45 minutes describes one attempt. The exact reconstruction code and a controlled model comparison remain unverified.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://arxiv.org/abs/1709.05940",
+    "title": "Quéau and colleagues · normal integration",
+    "evidence": "Survey",
+    "topic": "Building an anime face from drawings and surface normals",
+    "note": "Check how the assumed projection changes the relationship between normals and depth. A front view leaves the far side of the head unknown.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://arxiv.org/abs/1709.05965",
+    "title": "Quéau, Durou and Aujol · depth discontinuities",
+    "evidence": "Paper",
+    "topic": "Building an anime face from drawings and surface normals",
+    "note": "Treat abrupt changes in depth separately. An eyelash, a fringe and the skin behind them can touch in the image while sitting at different depths.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+    "title": "Khronos · glTF 2.0 normal textures",
+    "evidence": "Specification",
+    "topic": "Building an anime face from drawings and surface normals",
+    "note": "The material expects linear RGB normals in tangent space, relative to the mesh surface. Establish the generated map’s axes and coordinate space before using it. A camera-space estimate cannot go directly into this slot.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/IHayato/status/2135910145607737441",
     "title": "IHayato · Sakuya comparison",
     "evidence": "Sample",
@@ -1965,6 +2005,62 @@ const sources = [
     "evidence": "Source code",
     "topic": "Charbaby for a rigged rider",
     "note": "Exports the evaluated vertices for each pose. A wrist target can be correct while a fingertip or cuff intersects a prop.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/YanKMW/status/2135654098024505558",
+    "title": "Yan-K · Avatar Toolbox 2.0 demo",
+    "evidence": "Sample",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "Compare the hair handles at 0:23 with the skirt chains at 0:28. Around 0:38 the two characters have separate arm controls at their joined hands. The shader comparison at 0:48 is a different tool.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/YanKMW/status/2135667619114123366",
+    "title": "Yan-K · clarification on posing",
+    "evidence": "Creator",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "The author described the demonstrated release as a still-pose editor. Check the installed version before relying on clip editing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://yan-k.booth.pm/items/8191277",
+    "title": "Avatar Toolbox · BOOTH listing",
+    "evidence": "Product listing",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "The Unity editor package includes separate tools for posing, materials and physics conversion. Check its version against the release below.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Yan-K/AvatarToolbox/releases/tag/2.1.0",
+    "title": "Avatar Toolbox · 2.1.0 release",
+    "evidence": "Release",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "The code references below use this release, revision 807db94.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Yan-K/AvatarToolbox/blob/807db943906b01c2030744f07aab8fe82f17c67d/Packages/com.yank.avatartoolbox/Editor/PoseEditor/PoseStage.Keys.cs#L213-L240",
+    "title": "Pose Editor · clip keys",
+    "evidence": "Source code",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "In 2.1.0 Auto Key gathers changed actors that have a writable pose clip. Check the active clip in Unity’s Animation window or Timeline for each character.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Yan-K/AvatarToolbox/blob/807db943906b01c2030744f07aab8fe82f17c67d/Packages/com.yank.avatartoolbox/Editor/PoseEditor/PoseActor.Neighbours.cs#L209-L223",
+    "title": "Pose Editor · strand placement",
+    "evidence": "Source code",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "Many hair bones share a root. The editor samples one fifth of the way down each resting strand to tell them apart.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/Yan-K/AvatarToolbox/blob/807db943906b01c2030744f07aab8fe82f17c67d/Packages/com.yank.avatartoolbox/Editor/PoseEditor/StrandRow.cs#L36-L54",
+    "title": "Pose Editor · neighbor influence",
+    "evidence": "Source code",
+    "topic": "Posing two actors and moving neighboring strands in Unity",
+    "note": "Influence falls off along connected strands with a cosine curve. The reach control changes how far a pull spreads. This is an editing operation. It does not establish collision clearance during playback.",
     "source": "research.md"
   },
   {
