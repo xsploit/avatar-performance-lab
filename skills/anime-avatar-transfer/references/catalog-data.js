@@ -2008,6 +2008,14 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/mromidev/opus-5.6-workflow",
+    "title": "Opus 5.6 film and driving workflow",
+    "evidence": "Author breakdown",
+    "topic": "Charbaby for a rigged rider",
+    "note": "The author used MetaHuman for the film hands and game driver, and lists Kimodo for body motion. The characters are omitted. For a rider, review the grip in a close camera and the body in a chase camera. The tool list gives no evidence of moving brake contact.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/YanKMW/status/2135654098024505558",
     "title": "Yan-K · Avatar Toolbox 2.0 demo",
     "evidence": "Sample",
