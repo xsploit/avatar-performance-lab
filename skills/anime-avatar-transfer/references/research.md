@@ -537,6 +537,21 @@ For an explicit map, look up each humanoid role in `extensions.VRMC_vrm.humanoid
 
 **A useful distinction.** On a brake pull, the palm can remain fixed on the grip while the index pad moves with the lever. Measuring each contact in its own moving frame separates a loose grip from a finger that misses the blade. The closest fingertip alone cannot rule out a middle segment passing through the blade.
 
+## Comparing a rendered shot with a playable camera
+
+The useful comparison starts where the player moves off the original camera path. Does a paw still meet the bark? Does a reflected hand still reach the glasses? A matching frame establishes the look. A second viewpoint can reveal a missed contact.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Daniel Zambrini · original forest shot](https://x.com/DanielZambrini/status/2135352552531108343) | Author breakdown | The creator describes Python scripts, a procedural forest, articulated paws and offline lighting in Blender Cycles. Watch the paws at the transition from the hollow to the mossy branch. |
+| [Daniel Zambrini · playable forest](https://x.com/DanielZambrini/status/2135886080750637205) | Gameplay recording | The creator describes a JavaScript game after iterating on the render. Compare the bark, foreground motion and visibility of the paws through a climb. The post leaves open which assets or scripts carried over. |
+| [Squirrel View](https://claude.ai/artifact/F2Au7njwoLB661AeyX8pJ6) | Demo menu | The public menu estimated a 450 MB load and specified a mouse and keyboard. We checked the menu only. The recorded climb gives no frame-time measurement. |
+| [Alex · abandoned nightclub](https://x.com/alexfredo87/status/2135927136422953289) | Walkthrough | Follow the floor highlights as the camera approaches the stairs. The lit patch on the dance floor gives a fixed landmark for comparing angles. |
+| [Alex · mirror and facial animation](https://x.com/alexfredo87/status/2135983428591812779) | Author demo | Alex credits a custom Three.js facial system. At 0:07–0:10, watch the character lift sunglasses from the sink. Compare the near hands with the reflection as the glasses leave the camera view and settle on her face. The clip does not identify the rig or solver. |
+| [Éclipse](https://eclipse.al3d.chatgpt.site/) | Demo controls | The browser demo offers a replayable mirror intro, a 36-second guided tour and free exploration. Its controls separate camera motion, bloom and film grain. The intro paused in our background tab, so the observations above come from the recordings. |
+
+**A rider test to try.** Record one braking approach, takeoff and landing. Replay that same motion from the helmet and chase cameras. At lever pull, compare palm contact with the grip and index contact with the lever. At touchdown, compare shoe position with the pedal. Then move the chase camera sideways and repeat. Keep the rig and motion fixed so camera effects cannot hide a missed contact.
+
 ## Posing two actors and moving neighboring strands in Unity
 
 Pin the hands together and move one character’s torso. Watch the elbows and wrists from the side, then check whether the fingers still meet halfway between poses. A convincing pose at each end can hide a gap during playback.

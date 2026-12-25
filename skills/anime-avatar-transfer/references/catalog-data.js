@@ -2016,6 +2016,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/DanielZambrini/status/2135352552531108343",
+    "title": "Daniel Zambrini · original forest shot",
+    "evidence": "Author breakdown",
+    "topic": "Comparing a rendered shot with a playable camera",
+    "note": "The creator describes Python scripts, a procedural forest, articulated paws and offline lighting in Blender Cycles. Watch the paws at the transition from the hollow to the mossy branch.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/DanielZambrini/status/2135886080750637205",
+    "title": "Daniel Zambrini · playable forest",
+    "evidence": "Gameplay recording",
+    "topic": "Comparing a rendered shot with a playable camera",
+    "note": "The creator describes a JavaScript game after iterating on the render. Compare the bark, foreground motion and visibility of the paws through a climb. The post leaves open which assets or scripts carried over.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://claude.ai/artifact/F2Au7njwoLB661AeyX8pJ6",
+    "title": "Squirrel View",
+    "evidence": "Demo menu",
+    "topic": "Comparing a rendered shot with a playable camera",
+    "note": "The public menu estimated a 450 MB load and specified a mouse and keyboard. We checked the menu only. The recorded climb gives no frame-time measurement.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/alexfredo87/status/2135927136422953289",
+    "title": "Alex · abandoned nightclub",
+    "evidence": "Walkthrough",
+    "topic": "Comparing a rendered shot with a playable camera",
+    "note": "Follow the floor highlights as the camera approaches the stairs. The lit patch on the dance floor gives a fixed landmark for comparing angles.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/alexfredo87/status/2135983428591812779",
+    "title": "Alex · mirror and facial animation",
+    "evidence": "Author demo",
+    "topic": "Comparing a rendered shot with a playable camera",
+    "note": "Alex credits a custom Three.js facial system. At 0:07–0:10, watch the character lift sunglasses from the sink. Compare the near hands with the reflection as the glasses leave the camera view and settle on her face. The clip does not identify the rig or solver.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/",
+    "title": "Éclipse",
+    "evidence": "Demo controls",
+    "topic": "Comparing a rendered shot with a playable camera",
+    "note": "The browser demo offers a replayable mirror intro, a 36-second guided tour and free exploration. Its controls separate camera motion, bloom and film grain. The intro paused in our background tab, so the observations above come from the recordings.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/YanKMW/status/2135654098024505558",
     "title": "Yan-K · Avatar Toolbox 2.0 demo",
     "evidence": "Sample",
