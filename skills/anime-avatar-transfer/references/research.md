@@ -537,6 +537,31 @@ For an explicit map, look up each humanoid role in `extensions.VRMC_vrm.humanoid
 
 **A useful distinction.** On a brake pull, the palm can remain fixed on the grip while the index pad moves with the lever. Measuring each contact in its own moving frame separates a loose grip from a finger that misses the blade. The closest fingertip alone cannot rule out a middle segment passing through the blade.
 
+## Keeping the same instrument across a cut
+
+A concert edit passed an arm clearance check on one stage and still switched from a red guitar to a black one in the next angle. The clearance check asked whether the forearm went through the guitar. It never asked which guitar the next camera showed.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Seeco · Anime Studio reel](https://x.com/seeconvm/status/2136205325078290732) | Sampled video | The reel pairs the bicycle sequence with a storyboard tool and the rooftop sequence with ComfyUI. Treat these as suggestions for achieving a look. |
+| [Anime Studio · clip credits](https://www.senyo-labs.xyz/anime-studio) | Publisher disclosure | The gallery credits the original creators separately. Its editors chose the tool pairings and made their own demonstrations from finished footage. A pairing cannot establish how the original shot was made. |
+| [Anime Studio · shot planning and model sheets](https://github.com/seeconever/anime-studio/blob/5e97faa1dc9b174b859abc9b3598cc43304578ea/skills/anime-studio/SKILL.md) | Skill text | The guide groups 18 tools by task. It recommends returning to one character sheet for new views and writing down what the viewer learns from each shot. For a performance, decide what the close camera reveals that the wide shot missed. |
+| [DirectorSKILL · continuity bible](https://github.com/wuwangzhang1216/DirectorSKILL/blob/dbe209a94fb1858ce496dd1a2c65778c99d7d614/references/continuity-bible.md) | Planning templates | The prop record includes identity, scale, holder, hand, orientation and changes of state. The shot record tracks screen direction, gaze, camera height and lighting. These are fields for review. The templates do not inspect a 3D scene. |
+
+**A two-camera test to try.** Pick a strum that crosses an edit. Render both cameras over the same half-second of motion, including the frames normally trimmed away.
+
+1. At one shared song frame, compare the resolved mesh and material IDs, strap anchors, neck direction and fret under the index finger. Two different meshes can share a filename. Under colored lights, check a neutral material pass before blaming a color change on the asset.
+2. Check the last displayed frame of the wide shot and the first of the close-up. Follow the pick through the strings. The stroke should continue through the cut unless the music calls for a reversal. Check an onstage screen against the same clock, allowing for any deliberate delay.
+3. Inspect the forearm and fingers against the instrument geometry from the side. Keep separate results for object identity, motion timing and penetration. If the guitarist deliberately changes instruments, record where the swap happens.
+
+## Reading the hair and jaw during a head turn
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Tea & Cake Games · anime head turn](https://x.com/TeaAndCakeGames/status/2136273569214513469) | Sampled video and creator notes | Around 3 seconds the far eye narrows. Near 5 seconds the nose defines the profile and a lock of hair overlaps the jaw. Around 8 seconds the bob breaks into uneven tips at the nape. The opposite ear appears near 10 seconds. The author describes blocking proportions, simplifying facial planes, grouping hair and detailing clothing in stages. The clip shows the head. It does not establish edge flow, clothing fit, skin weights or live hair dynamics. |
+
+**A modeling check to try.** Keep the approved jaw and render the same turn three times. Start with the bare head, add the rear hair mass, then add the fringe and side locks. Keep the light, lens and expression fixed. If the cheek changes only in the third pass, hide the side locks again at that frame. An unchanged skin contour points to occlusion. If the skin vertices moved, inspect shared weights and corrective shapes. Finally, repeat the turn with a blink and an open vowel to check the eyelids and jaw in motion.
+
 ## Comparing a rendered shot with a playable camera
 
 The useful comparison starts where the player moves off the original camera path. Does a paw still meet the bark? Does a reflected hand still reach the glasses? A matching frame establishes the look. A second viewpoint can reveal a missed contact.

@@ -2016,6 +2016,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/seeconvm/status/2136205325078290732",
+    "title": "Seeco · Anime Studio reel",
+    "evidence": "Sampled video",
+    "topic": "Keeping the same instrument across a cut",
+    "note": "The reel pairs the bicycle sequence with a storyboard tool and the rooftop sequence with ComfyUI. Treat these as suggestions for achieving a look.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://www.senyo-labs.xyz/anime-studio",
+    "title": "Anime Studio · clip credits",
+    "evidence": "Publisher disclosure",
+    "topic": "Keeping the same instrument across a cut",
+    "note": "The gallery credits the original creators separately. Its editors chose the tool pairings and made their own demonstrations from finished footage. A pairing cannot establish how the original shot was made.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/seeconever/anime-studio/blob/5e97faa1dc9b174b859abc9b3598cc43304578ea/skills/anime-studio/SKILL.md",
+    "title": "Anime Studio · shot planning and model sheets",
+    "evidence": "Skill text",
+    "topic": "Keeping the same instrument across a cut",
+    "note": "The guide groups 18 tools by task. It recommends returning to one character sheet for new views and writing down what the viewer learns from each shot. For a performance, decide what the close camera reveals that the wide shot missed.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/wuwangzhang1216/DirectorSKILL/blob/dbe209a94fb1858ce496dd1a2c65778c99d7d614/references/continuity-bible.md",
+    "title": "DirectorSKILL · continuity bible",
+    "evidence": "Planning templates",
+    "topic": "Keeping the same instrument across a cut",
+    "note": "The prop record includes identity, scale, holder, hand, orientation and changes of state. The shot record tracks screen direction, gaze, camera height and lighting. These are fields for review. The templates do not inspect a 3D scene.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/TeaAndCakeGames/status/2136273569214513469",
+    "title": "Tea & Cake Games · anime head turn",
+    "evidence": "Sampled video and creator notes",
+    "topic": "Reading the hair and jaw during a head turn",
+    "note": "Around 3 seconds the far eye narrows. Near 5 seconds the nose defines the profile and a lock of hair overlaps the jaw. Around 8 seconds the bob breaks into uneven tips at the nape. The opposite ear appears near 10 seconds. The author describes blocking proportions, simplifying facial planes, grouping hair and detailing clothing in stages. The clip shows the head. It does not establish edge flow, clothing fit, skin weights or live hair dynamics.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/DanielZambrini/status/2135352552531108343",
     "title": "Daniel Zambrini · original forest shot",
     "evidence": "Author breakdown",
