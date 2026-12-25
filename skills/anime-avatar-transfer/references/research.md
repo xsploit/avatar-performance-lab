@@ -552,6 +552,25 @@ The useful comparison starts where the player moves off the original camera path
 
 **A rider test to try.** Record one braking approach, takeoff and landing. Replay that same motion from the helmet and chase cameras. At lever pull, compare palm contact with the grip and index contact with the lever. At touchdown, compare shoe position with the pedal. Then move the chase camera sideways and repeat. Keep the rig and motion fixed so camera effects cannot hide a missed contact.
 
+## How Éclipse handles the mirror shot
+
+**Watch the hands at 0:07–0:10 in the mirror clip above.** One pair of sunglasses supplies two hinge targets. The character reaches for them while the camera and the reflection see the same pose. This is a useful example of holding a prop during a scripted action. It establishes neither arbitrary grasping nor whole-body collision avoidance.
+
+The links below identify the public browser scripts reviewed for this build. Their version strings matched the first 12 hex digits of each file's SHA-256 digest. A later deployment can replace those files. Alex describes Three.js in his post. The published page creates its own WebGL 2 renderer. The authoring tools may differ from the playback code.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Éclipse · moving the glasses](https://eclipse.al3d.chatgpt.site/prologue.js?v=38a5adf71807) | Source code | Lines 107–180 move one frame toward its seated position on the head. Each hand gets a hinge location in that frame. The wrist target accounts for the offset between the palm and the pinch. Captured elbow directions guide how the arms bend. |
+| [Éclipse · preserving a grip](https://eclipse.al3d.chatgpt.site/motion.js?v=282e8f08dec0) | Source code | Lines 92–121 hold a chosen contact point steady while adjusting wrist orientation and solving the elbow. The loop allows up to seven passes. Finger curling is a separate step. On a bike, give the index pad its own moving lever target while the palm stays on the bar. |
+| [Éclipse · feet and stairs](https://eclipse.al3d.chatgpt.site/body.js?v=2a120ae7eb31) | Source code | The walking controller adapts ankle trajectories to limb reach before a two-segment leg solve. It compensates at the neck when the player looks down. Check both soles through an elevation change before judging head motion. |
+| [Éclipse · face playback](https://eclipse.al3d.chatgpt.site/cast.js?v=c4d1f6b364cd) | Source code | The opening samples a recorded take at 30 Hz for 330 ticks. The default material mode enables projection when the camera data exists. This is an 11-second performance. The sample rate alone says nothing about display frame rate. |
+| [Éclipse · facial detail across views](https://eclipse.al3d.chatgpt.site/skin.js?v=b21355f1a2d3) | Shader source | Lines 104–122 interpolate matching vertices. Lines 169–270 use the recorded head-relative camera to project portrait detail. The eye region transitions back to independent materials under dark lenses. Check an uncovered blink and a profile turn before trusting this treatment for a live actor. |
+| [Éclipse · rendering passes](https://eclipse.al3d.chatgpt.site/renderer.js?v=1a283709f2a1) | Source code | The author credits Cycles for static lighting. The browser draws reflected views and fog at separate resolutions. On High, the mirror uses the base width and height, the floor uses 61% of each and fog uses 50%. Those ratios describe render targets, not measured speedups. |
+| [Éclipse · floor reflections](https://eclipse.al3d.chatgpt.site/surfaces.js?v=7bdb9305316c) | Shader source | Compare the sharp reflection where a partition touches the tiles with the softer reflection farther away. The shader uses reflected depth and roughness to vary blur, and checks what the room actually exposes to daylight. |
+| [Éclipse · light and camera](https://eclipse.al3d.chatgpt.site/atmosphere.js?v=b2e507df7e6a) | Shader source | Trace depth-limited fog, bloom, the AgX color lookup and grain separately. Compare the same view with bloom and grain disabled to judge how much detail is already present in the geometry and lighting. |
+
+**A face test to try.** Replay the same blink and jaw movement from front, three-quarter and profile cameras. Compare geometry alone with projected detail on the same vertices. If a second lash appears only with projection enabled, check the portrait mask and source camera before changing the eyelid rig.
+
 ## Posing two actors and moving neighboring strands in Unity
 
 Pin the hands together and move one character’s torso. Watch the elbows and wrists from the side, then check whether the fingers still meet halfway between poses. A convincing pose at each end can hide a gap during playback.

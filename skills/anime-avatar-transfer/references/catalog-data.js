@@ -2064,6 +2064,70 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://eclipse.al3d.chatgpt.site/prologue.js?v=38a5adf71807",
+    "title": "Éclipse · moving the glasses",
+    "evidence": "Source code",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "Lines 107–180 move one frame toward its seated position on the head. Each hand gets a hinge location in that frame. The wrist target accounts for the offset between the palm and the pinch. Captured elbow directions guide how the arms bend.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/motion.js?v=282e8f08dec0",
+    "title": "Éclipse · preserving a grip",
+    "evidence": "Source code",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "Lines 92–121 hold a chosen contact point steady while adjusting wrist orientation and solving the elbow. The loop allows up to seven passes. Finger curling is a separate step. On a bike, give the index pad its own moving lever target while the palm stays on the bar.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/body.js?v=2a120ae7eb31",
+    "title": "Éclipse · feet and stairs",
+    "evidence": "Source code",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "The walking controller adapts ankle trajectories to limb reach before a two-segment leg solve. It compensates at the neck when the player looks down. Check both soles through an elevation change before judging head motion.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/cast.js?v=c4d1f6b364cd",
+    "title": "Éclipse · face playback",
+    "evidence": "Source code",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "The opening samples a recorded take at 30 Hz for 330 ticks. The default material mode enables projection when the camera data exists. This is an 11-second performance. The sample rate alone says nothing about display frame rate.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/skin.js?v=b21355f1a2d3",
+    "title": "Éclipse · facial detail across views",
+    "evidence": "Shader source",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "Lines 104–122 interpolate matching vertices. Lines 169–270 use the recorded head-relative camera to project portrait detail. The eye region transitions back to independent materials under dark lenses. Check an uncovered blink and a profile turn before trusting this treatment for a live actor.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/renderer.js?v=1a283709f2a1",
+    "title": "Éclipse · rendering passes",
+    "evidence": "Source code",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "The author credits Cycles for static lighting. The browser draws reflected views and fog at separate resolutions. On High, the mirror uses the base width and height, the floor uses 61% of each and fog uses 50%. Those ratios describe render targets, not measured speedups.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/surfaces.js?v=7bdb9305316c",
+    "title": "Éclipse · floor reflections",
+    "evidence": "Shader source",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "Compare the sharp reflection where a partition touches the tiles with the softer reflection farther away. The shader uses reflected depth and roughness to vary blur, and checks what the room actually exposes to daylight.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://eclipse.al3d.chatgpt.site/atmosphere.js?v=b2e507df7e6a",
+    "title": "Éclipse · light and camera",
+    "evidence": "Shader source",
+    "topic": "How Éclipse handles the mirror shot",
+    "note": "Trace depth-limited fog, bloom, the AgX color lookup and grain separately. Compare the same view with bloom and grain disabled to judge how much detail is already present in the geometry and lighting.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/YanKMW/status/2135654098024505558",
     "title": "Yan-K · Avatar Toolbox 2.0 demo",
     "evidence": "Sample",
