@@ -562,6 +562,17 @@ A concert edit passed an arm clearance check on one stage and still switched fro
 
 **A modeling check to try.** Keep the approved jaw and render the same turn three times. Start with the bare head, add the rear hair mass, then add the fringe and side locks. Keep the light, lens and expression fixed. If the cheek changes only in the third pass, hide the side locks again at that frame. An unchanged skin contour points to occlusion. If the skin vertices moved, inspect shared weights and corrective shapes. Finally, repeat the turn with a blink and an open vowel to check the eyelids and jaw in motion.
 
+## Checking a drawn face in profile
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Ryan Tsai · building Redline from a drawing](https://x.com/ryantsai_16/status/2136430443474129117) | Creator notes and sampled video | Tsai recommends marking the exact defect on a render and checking larger shape problems before fine details. In the sampled pose, one gloved hand rests on the hip while the other turns palm up. This shows the design in a pose. The shot alone cannot establish whether the face holds up through speech and head turns. |
+| [Turn an anime character into 3D](https://ryantsai.gumroad.com/l/anime-character-to-3d) | Creator’s public listing | The free guide lists ten prompts for references including untextured heads, hair and expressions, two ComfyUI workflows for rotating the head and body, and fifteen checks. Tsai describes using image models, Python and Blender. He excludes his own scripts. We did not inspect the download or run the workflows. |
+
+**A test for a sliding mouth.** Freeze the performance on one vowel. Render the front, both three-quarter views and both profiles with a fixed lens. Mark the mouth corners and the midpoint of the lip seam on the approved model. Track the same surface points as the camera turns. A corner can disappear behind the cheek. If the painted line slides away from a visible marker, check the projection and masks before moving any vertices.
+
+Now hold the camera still and play a line with a closed consonant, a rounded vowel and a smile. Compare the same frames with the proposed correction on and off. For an eye-only change, check that the mouth still follows the original motion in every view. A test that only counts visible mouth pixels will miss a misplaced smile.
+
 ## Comparing a rendered shot with a playable camera
 
 The useful comparison starts where the player moves off the original camera path. Does a paw still meet the bark? Does a reflected hand still reach the glasses? A matching frame establishes the look. A second viewpoint can reveal a missed contact.

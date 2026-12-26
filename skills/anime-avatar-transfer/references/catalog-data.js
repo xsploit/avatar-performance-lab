@@ -2056,6 +2056,22 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/ryantsai_16/status/2136430443474129117",
+    "title": "Ryan Tsai · building Redline from a drawing",
+    "evidence": "Creator notes and sampled video",
+    "topic": "Checking a drawn face in profile",
+    "note": "Tsai recommends marking the exact defect on a render and checking larger shape problems before fine details. In the sampled pose, one gloved hand rests on the hip while the other turns palm up. This shows the design in a pose. The shot alone cannot establish whether the face holds up through speech and head turns.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://ryantsai.gumroad.com/l/anime-character-to-3d",
+    "title": "Turn an anime character into 3D",
+    "evidence": "Creator’s public listing",
+    "topic": "Checking a drawn face in profile",
+    "note": "The free guide lists ten prompts for references including untextured heads, hair and expressions, two ComfyUI workflows for rotating the head and body, and fifteen checks. Tsai describes using image models, Python and Blender. He excludes his own scripts. We did not inspect the download or run the workflows.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/DanielZambrini/status/2135352552531108343",
     "title": "Daniel Zambrini · original forest shot",
     "evidence": "Author breakdown",
