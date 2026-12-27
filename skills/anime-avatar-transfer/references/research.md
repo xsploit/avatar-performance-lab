@@ -562,6 +562,21 @@ A concert edit passed an arm clearance check on one stage and still switched fro
 
 **A modeling check to try.** Keep the approved jaw and render the same turn three times. Start with the bare head, add the rear hair mass, then add the fringe and side locks. Keep the light, lens and expression fixed. If the cheek changes only in the third pass, hide the side locks again at that frame. An unchanged skin contour points to occlusion. If the skin vertices moved, inspect shared weights and corrective shapes. Finally, repeat the turn with a blink and an open vowel to check the eyelids and jaw in motion.
 
+## What a side silhouette can miss
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [StudioYebisu · using OpenCV during model review](https://x.com/studio_yebisu/status/2136767093563634000) | Creator commentary | StudioYebisu describes giving an agent depth information during revisions. The post leaves the depth source unspecified. |
+| [凡ジニア · diagnostic sheet](https://x.com/gznnk_/status/2136648780338618635/photo/1) | Original image and creator report | The creator reports using OpenCV with Opus. The sheet compares jaw contours across angles, isolates hair, eyes and face, and circles a dent on shaded and plain surfaces. The false-color panels have no distance scale. |
+| [Blender · render passes](https://docs.blender.org/manual/en/4.5/render/layers/passes.html) | Renderer manual | Render Z for the distance to the visible surface and Normal for surface orientation. A hair strand in front of a cheek can occupy that pixel in the depth pass. Repeat with the hair hidden to inspect the skin. |
+| [OpenCV · absolute difference](https://docs.opencv.org/4.x/d2/de8/group__core__array.html) | API reference | Compare aligned arrays with absdiff. A difference between binary masks counts changes in coverage. To measure depth, supply actual depth values in a shared coordinate system and exclude pixels where either surface is absent. |
+
+**Local check on two versions of one VRM.** We matched face triangles by vertex index and compared rest positions. Of 2,266 face-skin vertices, 1,107 moved toward the midline by up to 1.216 mm. No vertex changed height or front-to-back position. The earlier face-fit morph at full weight reproduced the later base positions exactly. The separate mouth and iris positions stayed fixed.
+
+We projected the face skin alone at 10 pixels per millimeter onto a 2,100 × 2,100 orthographic grid. We filled the triangles, compared the two masks with OpenCV and counted nonzero differences. The front changed by 10,452 pixels. Both 90° profiles changed by **zero** pixels. At 45° the largest vertex change split into 0.86 mm across the image and 0.86 mm along the viewing axis. These are vertex displacements, independent of which surface is nearest the camera.
+
+When reviewing a jaw edit, pair the silhouette with a second view or corresponding 3D points. In this case the profile hid the entire edit along the viewing axis. Keep the expression and camera fixed between versions. Check lip motion separately during speech.
+
 ## Checking a drawn face in profile
 
 | Source | Evidence | What to look for |

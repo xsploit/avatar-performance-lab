@@ -2056,6 +2056,38 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/studio_yebisu/status/2136767093563634000",
+    "title": "StudioYebisu · using OpenCV during model review",
+    "evidence": "Creator commentary",
+    "topic": "What a side silhouette can miss",
+    "note": "StudioYebisu describes giving an agent depth information during revisions. The post leaves the depth source unspecified.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/gznnk_/status/2136648780338618635/photo/1",
+    "title": "凡ジニア · diagnostic sheet",
+    "evidence": "Original image and creator report",
+    "topic": "What a side silhouette can miss",
+    "note": "The creator reports using OpenCV with Opus. The sheet compares jaw contours across angles, isolates hair, eyes and face, and circles a dent on shaded and plain surfaces. The false-color panels have no distance scale.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.blender.org/manual/en/4.5/render/layers/passes.html",
+    "title": "Blender · render passes",
+    "evidence": "Renderer manual",
+    "topic": "What a side silhouette can miss",
+    "note": "Render Z for the distance to the visible surface and Normal for surface orientation. A hair strand in front of a cheek can occupy that pixel in the depth pass. Repeat with the hair hidden to inspect the skin.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.opencv.org/4.x/d2/de8/group__core__array.html",
+    "title": "OpenCV · absolute difference",
+    "evidence": "API reference",
+    "topic": "What a side silhouette can miss",
+    "note": "Compare aligned arrays with absdiff. A difference between binary masks counts changes in coverage. To measure depth, supply actual depth values in a shared coordinate system and exclude pixels where either surface is absent.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/ryantsai_16/status/2136430443474129117",
     "title": "Ryan Tsai · building Redline from a drawing",
     "evidence": "Creator notes and sampled video",
