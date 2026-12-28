@@ -713,6 +713,31 @@ Ryan Florence keeps the reference video in view while he orbits the 3D performer
 
 Switch to a flat, unlit material and compare the two edges of the seam. If they separate as the arm rises, compare the joint weights on either side. If they stay together and the line disappears, inspect normals and shading. If the color break survives with only the base texture enabled, inspect the texture borders. Change one thing and replay the same frames. Keep the camera and simulation state fixed between passes as described below.
 
+## Checking joint motion and skin deformation separately
+
+A wrist can stay on its target while the forearm pinches. Compare joint positions against the motion reference, then inspect the same pose in a surface-normal view. In this view, color describes the direction a surface faces. Look for an abrupt change in the gradient near the wrist. Confirm it in the shaded render and measure the mesh before changing any weights.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Marco · multi-sport anatomy demo](https://x.com/menrva33/status/2137319759200895113) | Sample | Pause around 0:10 for the labeled muscle regions, 0:29 for the skateboard stance and 0:39 for runners side by side. Track the planted foot, line of the shoulders and direction of the forearm separately. |
+| [Marco · release and validation status](https://x.com/menrva33/status/2137139331361816813) | Creator | The author describes verification in progress. Treat the anatomy overlay as a visualization. The posts alone cannot establish capture accuracy or the availability of a working package. |
+| [Concert performance and two matching turntables](https://x.com/syanal364639/status/2137134773365784882) | Sample | Compare the overhead reaches at 0:11 and 0:19 with the arm extended at 0:26. In the companion turntables, pause near 1.5 s for the profile and 3 s for the back. Compare the same contour in color and in the normal view. |
+
+The concert creator reports using a bare VRoid base, Blender and a custom toon shader in Unreal Engine 5.3.2. They describe switching from four still views to a color turntable for texture and a normal turntable for shape. They also describe preparing 30 expression turns and using Kimodo after a traced motion looked jerky. The posted views let us inspect the result. They do not isolate the contribution of each step. A rendered normal view also needs camera and coordinate information before it can guide reconstruction.
+
+### A fixed-wrist test in a VRM player
+
+We repeated the same wrist rotation on two pairs of VRM 1.0 exports in three-vrm. Hold the arm in its rest pose, rotate the normalized left hand by 1.38 radians about X and compare positions in world space. Keep the middle 60% of the forearm by distance along its axis. Require at least 90% total forearm weight per vertex, counting the new helper joints together with the original bone. Compare each sample to its own rest position.
+
+| Rig | Matched vertices | Original surface travel | With twist | Absolute change in radius with twist |
+| --- | ---: | ---: | ---: | ---: |
+| A | 133 | 0.00 mm | 28.49 mm | 0.44 mm |
+| B | 215 | 0.05 mm | 23.48 mm | 0.39 mm |
+
+The last three columns are 95th percentiles. Both wrist centers stayed fixed. The arm surfaces turned while retaining nearly the same radius. The radius is each vertex’s perpendicular distance from the elbow-to-wrist axis. These figures measure one pose on two meshes. They are unsuitable as universal targets.
+
+For a separate collision check, group the twist weights by anatomical region **before** deciding which triangles belong to the arm. Otherwise a vertex that used to have a single 0.9 forearm influence can disappear from a 0.72 cutoff test when split across two helpers at 0.45 each. Preserve each region’s total influence and compare the number of eligible vertices across exports.
+
 ## Using a rough 3D shot to guide video generation
 
 Jay E of RoboNuggets shows a robot working among satellite dishes. A rough animation (previsualization, or previs) sets the camera path, action and timing. A still guides the look. The useful question for avatar work is which parts of the performance survive the change in appearance.

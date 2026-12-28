@@ -2440,6 +2440,30 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/menrva33/status/2137319759200895113",
+    "title": "Marco · multi-sport anatomy demo",
+    "evidence": "Sample",
+    "topic": "Checking joint motion and skin deformation separately",
+    "note": "Pause around 0:10 for the labeled muscle regions, 0:29 for the skateboard stance and 0:39 for runners side by side. Track the planted foot, line of the shoulders and direction of the forearm separately.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/menrva33/status/2137139331361816813",
+    "title": "Marco · release and validation status",
+    "evidence": "Creator",
+    "topic": "Checking joint motion and skin deformation separately",
+    "note": "The author describes verification in progress. Treat the anatomy overlay as a visualization. The posts alone cannot establish capture accuracy or the availability of a working package.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/syanal364639/status/2137134773365784882",
+    "title": "Concert performance and two matching turntables",
+    "evidence": "Sample",
+    "topic": "Checking joint motion and skin deformation separately",
+    "note": "Compare the overhead reaches at 0:11 and 0:19 with the arm extended at 0:26. In the companion turntables, pause near 1.5 s for the profile and 3 s for the back. Compare the same contour in color and in the normal view.",
+    "source": "research.md"
+  },
+  {
     "url": "https://www.youtube.com/watch?v=UYVDOcW9WvE",
     "title": "RoboNuggets · Astra and C++ walkthrough",
     "evidence": "Creator",
