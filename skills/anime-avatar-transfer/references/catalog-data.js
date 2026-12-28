@@ -400,6 +400,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/Vtuber7144/status/2137321491888996686",
+    "title": "Zannenin · finished head and expressions",
+    "evidence": "Sample",
+    "topic": "When a smile already moves the eyelids",
+    "note": "At 3.85 s one lid closes while the other eye and the smile stay open. At 8.75 s the open mouth breaks the profile outline and a tooth stays visible. At 8.90 s the near lid closes during the turn.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://x.com/Vtuber7144/status/2137183061737664582",
+    "title": "Zannenin · earlier comparison without hair",
+    "evidence": "Sample",
+    "topic": "When a smile already moves the eyelids",
+    "note": "The left panel is labeled as a supplied video and the right as the current 3D model. Pause near 2 and 6 s to compare the eye, nose tip, lip and chin from opposite sides. The panels alone cannot isolate a shader change from a mesh change.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/zanneninsan/CharactorCameoPJ/blob/2c76387351205c4f4e7101f7f8d03f5cf2afa10e/apps/zannenin-stream-world/README.md#L104-L113",
+    "title": "Stream World · local and public versions",
+    "evidence": "Project documentation",
+    "topic": "When a smile already moves the eyelids",
+    "note": "This separate project has a downloadable codebase. The public demo loops a script with a reduced VRM. Its local controls include tracking. We could not establish that this player drove the new clip.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/zanneninsan/CharactorCameoPJ/blob/2c76387351205c4f4e7101f7f8d03f5cf2afa10e/apps/zannenin-stream-world/public/js/facetrack.js#L94-L128",
+    "title": "Stream World · webcam mapping",
+    "evidence": "Source inspection",
+    "topic": "When a smile already moves the eyelids",
+    "note": "The input stage smooths head angles and passes independent blink values, a smile and five vowel weights onward. Check the later player stage before attributing lag to the tracker.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/zanneninsan/CharactorCameoPJ/blob/2c76387351205c4f4e7101f7f8d03f5cf2afa10e/apps/zannenin-stream-world/public/js/avatar.js#L222-L312",
+    "title": "Stream World · expression mixer",
+    "evidence": "Source inspection",
+    "topic": "When a smile already moves the eyelids",
+    "note": "The player smooths emotion and vowel weights separately. It scales each blink by 1 − 0.7 × happy because the smile already narrows the eyes. Test this assumption on the receiving face.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/dextune/status/2133426968519475562",
     "title": "Dextune · split a drawing",
     "evidence": "Creator",

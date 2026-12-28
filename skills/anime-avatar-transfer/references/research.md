@@ -175,6 +175,31 @@ Both inputs moved all 722 sampled Hikari iris vertices. On that rig, `lookLeft` 
 
 **Next check.** Hold the gaze target fixed, turn the head in both directions and blink halfway through each turn. Repeat with a flat material. Track the two lid corners, pupil center and lash edge. Check whether the lid shadow and highlight disappear under the closing lid. If a bone and an expression both drive the iris, test each alone before enabling them together.
 
+## When a smile already moves the eyelids
+
+Watch the wink with the hair on, then inspect the underlying profile in the earlier turntable. The creator credits Blender, a homemade tool, Claude Opus 5.6 and GPT-6.3 Astra. The clips show the result. They leave the construction method, tracking input and VRChat playback unverified.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Zannenin · finished head and expressions](https://x.com/Vtuber7144/status/2137321491888996686) | Sample | At 3.85 s one lid closes while the other eye and the smile stay open. At 8.75 s the open mouth breaks the profile outline and a tooth stays visible. At 8.90 s the near lid closes during the turn. |
+| [Zannenin · earlier comparison without hair](https://x.com/Vtuber7144/status/2137183061737664582) | Sample | The left panel is labeled as a supplied video and the right as the current 3D model. Pause near 2 and 6 s to compare the eye, nose tip, lip and chin from opposite sides. The panels alone cannot isolate a shader change from a mesh change. |
+| [Stream World · local and public versions](https://github.com/zanneninsan/CharactorCameoPJ/blob/2c76387351205c4f4e7101f7f8d03f5cf2afa10e/apps/zannenin-stream-world/README.md#L104-L113) | Project documentation | This separate project has a downloadable codebase. The public demo loops a script with a reduced VRM. Its local controls include tracking. We could not establish that this player drove the new clip. |
+| [Stream World · webcam mapping](https://github.com/zanneninsan/CharactorCameoPJ/blob/2c76387351205c4f4e7101f7f8d03f5cf2afa10e/apps/zannenin-stream-world/public/js/facetrack.js#L94-L128) | Source inspection | The input stage smooths head angles and passes independent blink values, a smile and five vowel weights onward. Check the later player stage before attributing lag to the tracker. |
+| [Stream World · expression mixer](https://github.com/zanneninsan/CharactorCameoPJ/blob/2c76387351205c4f4e7101f7f8d03f5cf2afa10e/apps/zannenin-stream-world/public/js/avatar.js#L222-L312) | Source inspection | The player smooths emotion and vowel weights separately. It scales each blink by `1 − 0.7 × happy` because the smile already narrows the eyes. Test this assumption on the receiving face. |
+
+### How much blink does a smile contribute?
+
+We read the VRM 1.0 expression bindings in two Master 02 exports. For each eye, let **B** be the position changes from its full unilateral blink and **H** those from full `happy`, summing each preset’s weighted morph targets on the named mesh. Keep vertices where **B** moves more than 0.1 mm in mesh space. Flatten those XYZ vectors and compute `dot(H, B) / dot(B, B)`. A coefficient of 1 means the smile contributes a full blink’s worth of motion along that direction. Other movements can still differ.
+
+| Actor and mesh | Vertices, left / right | Smile alone, left / right | Smile plus 0.30 blink, left / right |
+| --- | ---: | ---: | ---: |
+| Hikari Master 02 · Face | 1,166 / 1,170 | 0.820 / 0.818 | 1.120 / 1.118 |
+| Hinata Master 02 · Head | 2,863 / 2,169 | 0.117 / 0.120 | 0.417 / 0.420 |
+
+The last column simulates a full wink at full happiness using the published multiplier. We evaluated raw mesh deltas and excluded separate decoration meshes. Neither actor’s `happy` preset overrides blink. The coefficients measure movement along the blink shape, not the fraction of iris covered. We did not run the creator’s tracker or change either rig.
+
+For a visual check, hold the camera and smile fixed. Test each eye alone and both together. Hide the lashes to check the gap between the lids, then restore them and turn to profile. Tune the blend per actor against a visible seam, iris exposure or lid overlap. Keep the open eye in view during a wink.
+
 ## Painted parts, hair and movement
 
 Use one turned blink to test the hair, cheek and lid together before making an entire cast.
