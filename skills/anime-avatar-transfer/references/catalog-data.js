@@ -3048,6 +3048,46 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/aigamedev916/anime-body/releases/tag/v0.1.0",
+    "title": "anime-body v0.1.0 release",
+    "evidence": "Local test",
+    "topic": "Arm twist and clearance in anime-body",
+    "note": "We checked the data file and WebAssembly module against the release checksums. Use the matching web code and keep the body parameters fixed. The generator supplies a base body without hair or clothing.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/aigamedev916/anime-body/blob/v0.1.0/body_gen/README.md",
+    "title": "Arm helper bones and weights",
+    "evidence": "Implementation notes",
+    "topic": "Arm twist and clearance in anime-body",
+    "note": "Some bones undo part of the upper arm or forearm roll. Others copy a fraction of hand roll. Follow the skin weights to see which vertices respond.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/aigamedev916/anime-body/blob/v0.1.0/web/pose.js",
+    "title": "Preview pose and clearance code",
+    "evidence": "Source and local test",
+    "topic": "Arm twist and clearance in anime-body",
+    "note": "Compare moves with the same pose and different twist shares. Test room separately. It estimates clearance from limb slices and selected body points, skips the arms-up pose and has no garment or prop input.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/aigamedev916/anime-body/blob/v0.1.0/body_convert/README.md",
+    "title": "GLB and VRM conversion",
+    "evidence": "Export inspection",
+    "topic": "Arm twist and clearance in anime-body",
+    "note": "The VRM uses aim and roll constraints. A GLB player needs to interpret the extra twist data. Check the posed mesh in the intended player after import.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/aigamedev916/anime-body/blob/v0.1.0/LICENSE-MODEL.md",
+    "title": "Model Data Terms 1.0",
+    "evidence": "Author terms",
+    "topic": "Arm twist and clearance in anime-body",
+    "note": "The code has an Apache 2.0 license. The generator data and resulting models have separate terms. Credit published works and keep standalone model files out of public downloads, including modified or dressed versions. The Japanese text governs.",
+    "source": "research.md"
+  },
+  {
     "url": "https://github.com/mcjo79/vroid-mcp",
     "title": "VRoid Studio MCP bridge",
     "evidence": "Project documentation",

@@ -879,6 +879,37 @@ The generated armatures carried matching morph binding records for all 391 Hikar
 
 An independent triangle test checked arms and hands against trunk and leg regions. A separate arm-against-arm check also found zero crossings on reload. These tests count poses with at least one strict triangle crossing. They exclude mixed seams, coplanar touch, complete containment and loose accessories. A clear sample can still show a stiff wrist, a shoulder cutout or a hovering palm. The test did not establish sole contact, spring fidelity, prop handling or performance on other clips.
 
+## Arm twist and clearance in anime-body
+
+A hand can stay on its target while the skin around the forearm changes. Check both before adjusting the elbow or widening a stance. The [Hikari and Hinata contact tests](performance.md) cover a separate question about surfaces crossing.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [anime-body v0.1.0 release](https://github.com/aigamedev916/anime-body/releases/tag/v0.1.0) | Local test | We checked the data file and WebAssembly module against the release checksums. Use the matching web code and keep the body parameters fixed. The generator supplies a base body without hair or clothing. |
+| [Arm helper bones and weights](https://github.com/aigamedev916/anime-body/blob/v0.1.0/body_gen/README.md) | Implementation notes | Some bones undo part of the upper arm or forearm roll. Others copy a fraction of hand roll. Follow the skin weights to see which vertices respond. |
+| [Preview pose and clearance code](https://github.com/aigamedev916/anime-body/blob/v0.1.0/web/pose.js) | Source and local test | Compare `moves` with the same pose and different twist shares. Test `room` separately. It estimates clearance from limb slices and selected body points, skips the arms-up pose and has no garment or prop input. |
+| [GLB and VRM conversion](https://github.com/aigamedev916/anime-body/blob/v0.1.0/body_convert/README.md) | Export inspection | The VRM uses aim and roll constraints. A GLB player needs to interpret the extra twist data. Check the posed mesh in the intended player after import. |
+| [Model Data Terms 1.0](https://github.com/aigamedev916/anime-body/blob/v0.1.0/LICENSE-MODEL.md) | Author terms | The code has an Apache 2.0 license. The generator data and resulting models have separate terms. Credit published works and keep standalone model files out of public downloads, including modified or dressed versions. The Japanese text governs. |
+
+### Does the skin move with the wrist fixed?
+
+We ran the v0.1.0 browser library under Node 24 with default parameters and the 70k setting. The model had 84,012 triangles in total. For the second pass we set every `bone_twist_share` to zero, preserving parents, weights and pose. We compared the same vertices using `placed` before and after that change.
+
+Select vertices with at least 90% combined weight on bones whose names start with `leftLowerArm`. Keep those whose rest positions project onto the middle 60% of the elbow-to-wrist segment. This leaves 345 vertices. Sort their 3D travel distances and take the value at zero-based index `floor(0.95 × count)`.
+
+| Preview pose | Left wrist joint travel | Forearm surface travel, 95th percentile |
+| --- | ---: | ---: |
+| Arms out | 0 mm | 0 mm |
+| Stand | 0 mm | 0.04 mm |
+| Walk | 0 mm | 12.13 mm |
+| Sit | 0 mm | 17.07 mm |
+
+The seated forearm’s mean distance from its bone axis changed by only 0.17 mm. Skin can travel around the arm while its thickness barely changes. These measurements establish motion of the skin. They cannot show whether pinching improved or a sleeve crossed the torso.
+
+**Preview versus export.** The default walk received no clearance adjustment. With only `body_fat_pct` changed to 50, the preview opened the left and right upper arms by 2.83° and 7.13° respectively. The default VRM export had 54 humanoid bones and 36 node constraints (32 roll, 4 aim). The GLB carried 36 `extras.twist` entries. Neither export contained animation clips. We inspected the files and ran the preview math. Playback in a separate importer remains untested.
+
+**Next test on an existing actor.** Hikari Master 02 and Hinata Master 02 each had 54 humanoid bones, zero VRM node constraints and no extra skin joints under either shoulder. On a duplicate, pin the palm to a prop, vary the roll distribution and compare a marked sleeve seam, elbow crease and wrist silhouette on the same frames. Then check the dressed mesh for crossings. Keep the original grip and shoulder motion as controls.
+
 ## VRoid arm shapes on an existing VRM
 
 When a face, costume and performance already work, try borrowing proportions before replacing the body. In one test, a VRoid export supplied the shape of the upper arms. The target kept its own mesh connectivity, textures, skeleton, weights and face controls. The experiment used two local exports and Blender. The Studio bridge below is an option for authoring more reference shapes.
