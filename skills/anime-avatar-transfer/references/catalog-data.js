@@ -2544,6 +2544,30 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/LidaMidorin/status/2138314486478217644",
+    "title": "Lida Midorin · HaloEngine demo",
+    "evidence": "Creator",
+    "topic": "Checking jersey stretch and sleeve contact",
+    "note": "The author describes a custom engine and mentions finite elements. The clip shows a moving character in false colour. The meaning of those colours and the solver responsible for that shot remain unverified.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://rapier.rs/docs/user_guides/javascript/rigid_body_ccd/",
+    "title": "Rapier · continuous collision detection",
+    "evidence": "Guide",
+    "topic": "Checking jersey stretch and sleeve contact",
+    "note": "A swept rigid collider can catch a fast puck passing a post between time steps. Check deformed clothing independently.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://docs.nvidia.com/physicsnemo/latest/overview.html",
+    "title": "NVIDIA · PhysicsNeMo",
+    "evidence": "Guide",
+    "topic": "Checking jersey stretch and sleeve contact",
+    "note": "A framework for training and running physics models. Before adding a learned correction, specify its inputs, training examples and a held-out motion.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/JagTheHero/status/2138344651262423078",
     "title": "Jag the Hero · simulated Cubism editor",
     "evidence": "Creator",

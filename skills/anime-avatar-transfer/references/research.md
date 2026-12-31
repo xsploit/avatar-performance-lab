@@ -757,6 +757,24 @@ A hand can land on the right spot with the thumb pointing the wrong way. Track b
 
 **Clearance test in Blender 5.2.** All nine bundled cases passed. We then moved a sphere of radius 25 mm past an identical sphere at the origin. Its center traveled from (−70, 32, 0) to (70, 32, 0) mm in one frame. With a 4 mm tolerance and separate groups, frames 1 and 2 were clear. At 1.5 the checker reported one crossing. Putting both spheres in the same group hid it. For a sleeve and torso in one object, test disjoint regions of the deformed mesh separately. Half frames can still miss shorter contacts.
 
+## Checking jersey stretch and sleeve contact
+
+A hand can stay on a stick while the sleeve cuts through the chest. Keep the grip check and measure garment deformation separately.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Lida Midorin · HaloEngine demo](https://x.com/LidaMidorin/status/2138314486478217644) | Creator | The author describes a custom engine and mentions finite elements. The clip shows a moving character in false colour. The meaning of those colours and the solver responsible for that shot remain unverified. |
+| [Rapier · continuous collision detection](https://rapier.rs/docs/user_guides/javascript/rigid_body_ccd/) | Guide | A swept rigid collider can catch a fast puck passing a post between time steps. Check deformed clothing independently. |
+| [NVIDIA · PhysicsNeMo](https://docs.nvidia.com/physicsnemo/latest/overview.html) | Guide | A framework for training and running physics models. Before adding a learned correction, specify its inputs, training examples and a held-out motion. |
+
+**Local experiment.** We left the hand targets and body animation unchanged. For each pose we applied the garment's original shape keys and skin weights, joined coincident vertices with matching weights and shape offsets, then constrained edge lengths. The sleeve and chest were two regions of one mesh. We separated nearby pairs using the posed arm and spine for direction and used glove padding volumes near the cuffs. We converted the resulting displacements back through the blended skin matrices so the rendered character kept its original skeleton. This was a position-based correction built for this garment. We did not run HaloEngine or train a model.
+
+**What failed.** An early pass reduced the number of overstretched edges by 30% while introducing sleeve crossings on five previously clear frames. A narrower inspection region also missed contact near the armhole. Keep the original pose, record which frames got worse and inspect the same frames again with a wider region.
+
+**What we measured.** Three skating drills each contributed 240 poses at 60 Hz. The first two guided adjustments. We ran the third with the settings frozen. Across all 720 poses, the mean number of edges exceeding 140% of rest length fell from 562 to 355 among 10,834 measured edges at least 7 mm long. The worst edge still reached 3.74 times rest length. For the final comparison, Blender triangle overlap tests counted sleeve and torso crossings in 55, 93 and 81 original poses and zero corrected poses in each drill. On the third drill alone the mean overstretched edge count fell from 548 to 347.
+
+**Limits.** On this skater we selected torso triangles whose vertices lay within 230 mm of the rest-pose midline and sleeve triangles entirely beyond 266 mm. The intervening strip stayed out of the test. Establish new boundaries on other garments. Colouring vertices by the most stretched incident edge makes hot spots easy to locate but exaggerates their area. Discrete checks leave contacts between samples, adjacent folds and other motions unresolved.
+
 ## What a rigging clip can establish
 
 | Source | Evidence | What to look for |
