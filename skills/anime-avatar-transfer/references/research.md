@@ -43,6 +43,27 @@ This is a proposed lab test for an existing anime head. It needs an independent 
 
 Try the scoring step from the repository root with `python skills/anime-avatar-transfer/scripts/outline.py --demo`. In this synthetic example the median error drops from 2 px to 1 px, yet frame 3 gets worse. That is the frame to inspect first. For a real turn, use `--csv` with columns `frame,x,reference,baseline,candidate`. The last three values are lower-edge y coordinates in pixels. Use the same set of columns across frames within each comparison.
 
+## Face Lab from toyxyz and the exported head
+
+When the eyes look right on a face study, check the full character before tuning expressions. The two example files below carry different controls.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [toyxyz · modeling notes](https://x.com/toyxyz3/status/2138197822147297465) | Creator | Links the Anime Character AI Guide to a character modeling demonstration. |
+| [Cube to Card Bunny](https://x.com/toyxyz3/status/2137095017416331304) | Sample | The opening starts with a cube. Around five seconds the wireframe shows the loops around the shoulders, torso and upper legs with the arms angled down. Inspect those loops again under load on a real rig. |
+| [toyxyz · base body first](https://x.com/toyxyz3/status/2137095019941208493) | Creator | The author describes giving the model topology guidance and asking for the underlying body first. |
+| [Anime Character AI Guide](https://github.com/toyxyz/Anime-Character-AI-Guide) | Project | Fit the face and body, then refine the silhouette before adding clothing and hair. The repository distinguishes its software license from the terms for presets and meshes. |
+| [Forearm and hand construction](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Guide.md) | Guide | When lowering an arm, distribute twist along the forearm. Check that the wrist transition preserves the spacing between fingers, with the glove hidden. |
+| [Joining the head and body](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/README.md) | Guide | Follow the shared neck ring from 12 to 24 edges after subdivision. Check the jaw and nape from both sides. Remeasure eyelid and mouth contours after smoothing. |
+| [Face controls](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Model/Face_Sliders.glb) | Measured | Ten morph targets have nonzero position offsets. Only one is named Blink. Check independent left and right control before planning a wink. |
+| [Fitted body](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/Body_Fitted.glb) | Measured | The 13 meshes include separate left and right eye whites, irises, pupils, highlights, lashes and brows. This example has zero skins, animation clips or morph targets. |
+| [Blink and mouth export](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Engine/export.js) | Code | Inspect how the exporter adjusts the depth of overlapping strokes during a blink when other shapes are active. Test blink with the cheek raised as well as in neutral. |
+| [Mouth fold test](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Engine/check_morph.cjs) | Code | For a linear mouth morph, the signed area of a projected triangle varies quadratically. Check the endpoints and any interior minimum for a fold. Check depth separately in profile. |
+
+**File check at `22ed72c`.** We compared local POSITION arrays in primitive order. All 19,266 position entries in the slider file at neutral matched [Face.glb](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Model/Face.glb) exactly. Counting offsets longer than 0.000001 model units, Blink moved 4,622 entries across skin, eye whites and liner. The iris, pupil and highlight entries stayed still. Mouth_Open moved 5,265 entries. These counts describe stored offsets. Test lid closure and tooth visibility in the target renderer.
+
+**Keep the same face for a mouth comparison.** The [open-mouth example](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Model/Mouth_Open.json) changes the jaw, eye spacing and mouth width relative to the [neutral settings](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Model/Face.json). To isolate motion, vary only Mouth_Open on the slider file. Recheck the same control on the joined character after export.
+
 ## Building an anime face from drawings and surface normals
 
 Can you change the shape of the cheek, or only how the light falls on it? The distinction matters most in profile. A normal describes the direction a surface faces. To recover a surface from those directions you also need a camera model, boundaries and a way to handle conflicting estimates.
@@ -690,6 +711,37 @@ We fit the 64 finger actions separately on each of four hands using those verifi
 To reproduce, apply the joint rotations to the rest hierarchy, then skin each mesh using its inverse bind matrices and vertex weights. For each fingertip, keep triangles whose three vertices each have at least 57% weight on its distal joint. Measure the nearest vertex on either tip to a triangle on the other tip in both directions. Take the smaller distance per frame, then the median across the 55 frames. This estimates the opening. It cannot tell whether the bead is centered, slipping or intersecting a triangle.
 
 A simpler vertex-to-vertex check also caught Hinata’s asymmetry (14.61 vs 3.32 mm). Raising the weight cutoff to 75% gave the same vertex medians. Disabling fitting made the vertex medians drop to 0.43 and 0.67 mm. Keep fitting enabled for this test. Before using the right hand in a close-up, fit the pad targets to the actual bead and inspect both contact and release. For arm and wrist clearance, see [the body contact tests](performance.md).
+
+## Checking grip rotation and collisions between frames
+
+A hand can land on the right spot with the thumb pointing the wrong way. Track both the palm and a second point on the thumb side of the glove. Define their expected positions independently in the stick’s coordinate system. Give the lower hand a moving target during an intentional slide.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [alucardio · Lyra and twelve animation resources](https://x.com/alucardiox/status/2138309945195970583) | Creator | The opening shows a running pose. The author lists animation and review projects. We could not verify which tools produced each shot. |
+| [Blender Procedural Animation](https://github.com/remi-kailli/blender-procedural-animation-skill) | Project | Review consecutive frames around weight transfer. A contact sheet sampled several frames apart can hide a bad transition. |
+| [Hands and grips](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/66dc2e977c1fe51909d8094ee3bf30cf3f02d93e/skills/three-d-hands-contacts/SKILL.md) | Guide | Check which way the palm and thumb face in the rest pose. Mark approach, hold and release separately. |
+| [Contact audit](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/66dc2e977c1fe51909d8094ee3bf30cf3f02d93e/skills/three-d-hands-contacts/scripts/audit_contacts.py) | Tested | Checks a supplied point, expected anchor and directions on one track. Supply a second track for the thumb side. The caller provides any surface clearance data. |
+| [Mesh clearance](https://github.com/remi-kailli/blender-procedural-animation-skill/blob/66dc2e977c1fe51909d8094ee3bf30cf3f02d93e/skills/three-d-hands-contacts/scripts/clearance_check.py) | Tested | Compares evaluated objects across groups. The command line advances in whole frames. Call the check on explicitly evaluated subframes for fast motion. |
+| [GameRig](https://github.com/Arminando/GameRig) | Project | Rigify feature set for a single deformation hierarchy. Check the imported arm against the Blender pose around a bent elbow and a rotated forearm. |
+| [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) | Project | Can constrain hand and foot positions and rotations. Test actual glove contact again on the target skeleton. See the Kimodo and Handcraft studies above for retargeting. |
+
+**Rotating grip test at `66dc2e9`.** We supplied synthetic samples at frames 1, 1.5 and 2 with a 2 mm position tolerance. A flipped palm normal at 1.5 triggered a 180° direction error. In another run the hand turned 180° around the palm normal. The palm track passed with zero position and angle error. A second point 30 mm off that axis missed its anchor by 60 mm at 1.5. A thumb-side marker on the palm avoids confusing finger curl with wrist twist.
+
+**Clearance test in Blender 5.2.** All nine bundled cases passed. We then moved a sphere of radius 25 mm past an identical sphere at the origin. Its center traveled from (−70, 32, 0) to (70, 32, 0) mm in one frame. With a 4 mm tolerance and separate groups, frames 1 and 2 were clear. At 1.5 the checker reported one crossing. Putting both spheres in the same group hid it. For a sleeve and torso in one object, test disjoint regions of the deformed mesh separately. Half frames can still miss shorter contacts.
+
+## What a rigging clip can establish
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Jag the Hero · simulated Cubism editor](https://x.com/JagTheHero/status/2138344651262423078) | Creator | The title bar explicitly identifies a scripted simulation. An editor recording alone cannot establish authorship. For functional review, agree on a few poses and replay them in the delivered runtime. |
+| [Realistic](https://github.com/Haoming9527/realistic) | Guide | Show a reviewer matching angles without version labels. Ask which hand seems to slip and at what moment. Recheck the repaired view and one previously good view. |
+| [Three.js DevTools MCP](https://github.com/DmitriyGolub/threejs-devtools-mcp) | Project | Inspect the scene tree and materials in the running viewer. Record which asset and animation are loaded before comparing screenshots. |
+| [img2threejs](https://github.com/img2threejs/img2threejs) | Project | A reference for building editable props from a photo. Measure the grip cross-section separately before using a prop as a contact target. |
+| [Three.js graphics skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) | Guide | Use the lighting checks when a contact looks different across cameras. Keep the pose and prop fixed for the comparison. |
+| [Photorealistic Materials](https://github.com/cbevss/claude-photorealistic-materials) | Guide | Check roughness and other material inputs when highlights make a glove look detached. Check for a gap in an unlit or wireframe view. |
+
+The Lyra roundup also points to MCP for Blender, Blender Skills, Humanoit and Handcraft, already indexed here. For the rig itself, reopen the delivered file, test an unfamiliar pose, then return to neutral. This checks what the recipient can animate. It cannot tell you who authored the asset.
 
 ## Checking motion against video from multiple angles
 
