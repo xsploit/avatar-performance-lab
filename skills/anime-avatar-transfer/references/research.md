@@ -64,6 +64,33 @@ When the eyes look right on a face study, check the full character before tuning
 
 **Keep the same face for a mouth comparison.** The [open-mouth example](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Model/Mouth_Open.json) changes the jaw, eye spacing and mouth width relative to the [neutral settings](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Model/Face.json). To isolate motion, vary only Mouth_Open on the slider file. Recheck the same control on the joined character after export.
 
+## Can a Face Lab blink transfer to a joined body?
+
+A new fit can change the mesh layout. Before subtracting two poses to build an expression, compare the named parts, vertex order and triangle connections. Equal vertex counts alone missed a change in both eye whites.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Face Lab · joined export](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/fit.cjs) | Tested | At revision `22ed72c`, call `fit(input, 'final')`, then `glb(connect(result))`. Read the GLB back. Each call produced one static fit. |
+| [Temple loop selection](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/wrap.js#L403-L415) | Tested | The fitter uses space around the eye to decide whether to remove a pair of rows. For expression work, make that decision once on the neutral head. |
+| [Eye white triangulation](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/wrap.js#L1572-L1621) | Tested | The stitching between the eye opening and the inner surface depends on distances along the rim. Keep the neutral connections while moving the points. |
+| [Oral parts and eye layers](https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/wrap.js#L1673-L1699) | Tested | Opening the mouth adds upper teeth, lower teeth and tongue meshes. Keep them in the neutral asset if they need to animate. |
+
+**Stock export.** Using the supplied `Model/Face.json` with default body settings, we varied only `blink` and `mouthGap`. Moving from (0, 0) to (0.98, 0) changed the connected skin from 15,124 to 15,204 vertices. Each eye white stayed at 709 vertices but its index buffer changed. Moving from (0, 0) to (0, 0.16) took the part count from 13 to 16. Neither operation created animation tracks or morph targets.
+
+**Temporary experiment.** In a separate copy we kept the neutral temple choice (`reduce = true` for this example), reused each eye’s neutral `station` values only for stitching and retained both dental meshes and the tongue at zero opening. We fit neutral first. All 13 exports had the same 16 named parts, vertex counts and per-part triangle index buffers. These checks establish structural compatibility for this example. They leave the anatomical correspondence and visual quality to be checked.
+
+**Does a halfway shape help?** We compared linear interpolation with an independent fit at the same parameter. The table gives the largest distance between corresponding vertices in mm. A 100% blink means 0.98 and a 100% mouth opening means 0.16. The extra shape is at 50% on each separate control.
+
+| Part and sample | Endpoints only | With halfway shape |
+| --- | ---: | ---: |
+| Right lashes at 25% blink | 2.54 | 0.76 |
+| Right lashes at 75% blink | 4.17 | 2.77 |
+| Connected skin at 75% blink | 3.14 | 3.52 |
+| Connected skin at 75% mouth opening | 0.83 | 0.22 |
+| Tongue at 75% mouth opening | 1.22 | 0.09 |
+
+The 13 fits covered neutral, full blink and full opening together, each control separately at 25%, 50%, 75% and 100%, plus blink values 0.637, 0.8 and 0.882. Adding a second blink shape at 0.8 improved peak skin error at 0.735 from 3.52 to 2.43 mm and worsened it at 0.882 from 5.99 to 6.39 mm. Inspect the closing lid and lashes from the side before adopting that shape. These measurements describe agreement with the fitter. We did not judge rendered motion or transfer weights to a production rig.
+
 ## Building an anime face from drawings and surface normals
 
 Can you change the shape of the cheek, or only how the light falls on it? The distinction matters most in profile. A normal describes the direction a surface faces. To recover a surface from those directions you also need a camera model, boundaries and a way to handle conflicting estimates.

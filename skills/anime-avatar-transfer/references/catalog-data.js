@@ -264,6 +264,38 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/fit.cjs",
+    "title": "Face Lab · joined export",
+    "evidence": "Tested",
+    "topic": "Can a Face Lab blink transfer to a joined body?",
+    "note": "At revision 22ed72c, call fit(input, 'final'), then glb(connect(result)). Read the GLB back. Each call produced one static fit.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/wrap.js#L403-L415",
+    "title": "Temple loop selection",
+    "evidence": "Tested",
+    "topic": "Can a Face Lab blink transfer to a joined body?",
+    "note": "The fitter uses space around the eye to decide whether to remove a pair of rows. For expression work, make that decision once on the neutral head.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/wrap.js#L1572-L1621",
+    "title": "Eye white triangulation",
+    "evidence": "Tested",
+    "topic": "Can a Face Lab blink transfer to a joined body?",
+    "note": "The stitching between the eye opening and the inner surface depends on distances along the rim. Keep the neutral connections while moving the points.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/toyxyz/Anime-Character-AI-Guide/blob/22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e/Face_Lab/Wrap/wrap.js#L1673-L1699",
+    "title": "Oral parts and eye layers",
+    "evidence": "Tested",
+    "topic": "Can a Face Lab blink transfer to a joined body?",
+    "note": "Opening the mouth adds upper teeth, lower teeth and tongue meshes. Keep them in the neutral asset if they need to animate.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/gamemangaanime/status/2135703201211146331",
     "title": "Gamemangaanime · cel-shaded character",
     "evidence": "Sample",
