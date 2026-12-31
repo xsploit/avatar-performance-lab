@@ -775,6 +775,18 @@ A hand can stay on a stick while the sleeve cuts through the chest. Keep the gri
 
 **Limits.** On this skater we selected torso triangles whose vertices lay within 230 mm of the rest-pose midline and sleeve triangles entirely beyond 266 mm. The intervening strip stayed out of the test. Establish new boundaries on other garments. Colouring vertices by the most stretched incident edge makes hot spots easy to locate but exaggerates their area. Discrete checks leave contacts between samples, adjacent folds and other motions unresolved.
 
+## Does the joint keep its shape after contact correction?
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [Norris Hu · joint collapse during rigging](https://x.com/HuNorris15105/status/2138240457335304628) | Creator | The author attributes sunken joints to a mix of automatic intersection fixes and skin weights. Compare the same bend with each correction enabled separately. Inspect smaller joints too. |
+
+**Local check on the jersey above.** In the first drill we marked three closed loops per sleeve at 350, 400 and 450 mm from the rest midline. We kept the same triangle-edge interpolation fractions for every pose. For each ordered loop, take half the magnitude of the sum of successive 3D point cross products, including the closing pair. Compare this projected area with and without correction at the same pose.
+
+Frame 133 of 240 had fewer overstretched edges (676 to 346) and fewer edges compressed below half length (276 to 193). Yet the three loops on one sleeve retained just 77%, 82% and 89% of their respective original projected areas. This flags a pose for visual review. A folded or twisted loop can also reduce projected area. This measurement alone cannot establish volume loss, faulty weights or which correction caused the change.
+
+For diagnosis, compare skinning alone, the original pose shapes, length constraints alone and the full contact pass. Inspect the neighbouring frames with the same camera and mark intended padding compression separately.
+
 ## What a rigging clip can establish
 
 | Source | Evidence | What to look for |

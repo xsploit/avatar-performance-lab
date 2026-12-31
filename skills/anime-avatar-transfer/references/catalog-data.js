@@ -2568,6 +2568,14 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://x.com/HuNorris15105/status/2138240457335304628",
+    "title": "Norris Hu · joint collapse during rigging",
+    "evidence": "Creator",
+    "topic": "Does the joint keep its shape after contact correction?",
+    "note": "The author attributes sunken joints to a mix of automatic intersection fixes and skin weights. Compare the same bend with each correction enabled separately. Inspect smaller joints too.",
+    "source": "research.md"
+  },
+  {
     "url": "https://x.com/JagTheHero/status/2138344651262423078",
     "title": "Jag the Hero · simulated Cubism editor",
     "evidence": "Creator",
