@@ -3464,6 +3464,54 @@ const sources = [
     "source": "research.md"
   },
   {
+    "url": "https://github.com/CheshireMew/character-3d",
+    "title": "CheshireMew · character-3d",
+    "evidence": "Project",
+    "topic": "Checking a generated character in Blender",
+    "note": "Blender tools and instructions for an assistant working from art or an existing model. Start with an approved version and keep the original available for comparison.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/references/generated-models.md",
+    "title": "Repairing generated meshes",
+    "evidence": "Guide",
+    "topic": "Checking a generated character in Blender",
+    "note": "For a Tripo import, separate errors in the silhouette from painted artifacts before choosing what to edit.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/reference_overlay.py",
+    "title": "Reference overlay",
+    "evidence": "Code",
+    "topic": "Checking a generated character in Blender",
+    "note": "Align a render using stable points outside the feature under test. Aligning on the jaw can conceal the jaw error you want to measure.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/hairlab/solver.py",
+    "title": "HairLab constraints",
+    "evidence": "Code",
+    "topic": "Checking a generated character in Blender",
+    "note": "The solver checks sampled locks against the head, neighboring locks and an eye ellipse. Try one fringe in front and profile views before rebuilding a hairstyle.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/skin_tools.py",
+    "title": "Fitting skin weights",
+    "evidence": "Tested",
+    "topic": "Checking a generated character in Blender",
+    "note": "Supply target vertex positions and the predictions of candidate bones across poses. Reserve other poses for validation.",
+    "source": "research.md"
+  },
+  {
+    "url": "https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/production_audit.py",
+    "title": "Motion checks",
+    "evidence": "Tested",
+    "topic": "Checking a generated character in Blender",
+    "note": "The motion report samples whole frames, measures world-space drift of a bone head and checks specified pairs of distinct mesh objects.",
+    "source": "research.md"
+  },
+  {
     "url": "https://www.youtube.com/@mck3D/videos",
     "title": "McK’s channel",
     "evidence": "Field note",

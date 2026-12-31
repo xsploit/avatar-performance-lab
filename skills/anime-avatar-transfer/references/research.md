@@ -1108,6 +1108,25 @@ Can an exported character track the camera without overriding a recorded glance?
 - **Viewer.** In `public/app/three/stage.mjs` the active camera supplies the gaze target. The animation preview in `public/preview-avatar.mjs` disables automatic targeting and creates a rotation proxy for the clip. An exported rig still needs a viewer or animation to decide where to look.
 - **Verification.** `scripts/verify-gaze.mjs` checks for weighted vertices and measures both bone rotations in four directions. A passing result can still leave a glint behind or a pupil visible through a closed lid. Inspect both eyes in motion.
 
+## Checking a generated character in Blender
+
+A hand can follow the right path while the shaft cuts through a glove. To test the grip, compare the surfaces after the bones and shape keys have moved them. To test skating, track the part of the blade that should touch the ice. A stationary ankle alone cannot establish blade contact.
+
+| Source | Evidence | What to look for |
+| --- | --- | --- |
+| [CheshireMew · character-3d](https://github.com/CheshireMew/character-3d) | Project | Blender tools and instructions for an assistant working from art or an existing model. Start with an approved version and keep the original available for comparison. |
+| [Repairing generated meshes](https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/references/generated-models.md) | Guide | For a Tripo import, separate errors in the silhouette from painted artifacts before choosing what to edit. |
+| [Reference overlay](https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/reference_overlay.py) | Code | Align a render using stable points outside the feature under test. Aligning on the jaw can conceal the jaw error you want to measure. |
+| [HairLab constraints](https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/hairlab/solver.py) | Code | The solver checks sampled locks against the head, neighboring locks and an eye ellipse. Try one fringe in front and profile views before rebuilding a hairstyle. |
+| [Fitting skin weights](https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/skin_tools.py) | Tested | Supply target vertex positions and the predictions of candidate bones across poses. Reserve other poses for validation. |
+| [Motion checks](https://github.com/CheshireMew/character-3d/blob/5b5115cb8fca28b7c9dc37fa9e4d878d5b449695/scripts/production_audit.py) | Tested | The motion report samples whole frames, measures world-space drift of a bone head and checks specified pairs of distinct mesh objects. |
+
+**Local test at `5b5115c`.** In Blender 5.2 we ran `motion_report` on a stationary stickhandling clip at 30 fps. For frames 1–180, we paired the skinned body, including the gloves, separately with the shaft, grip tape, end knob and blade. No pair intersected at a sampled frame. As a positive control we placed a duplicate shaft through the chest in an unsaved scene. The checker flagged all three frames tested, beginning on frame 1.
+
+**What this missed.** The sleeves and torso belong to the same mesh. The function rejected a body-to-itself pair. For that case, select disjoint triangle regions in the rest pose, keep the selection through skinning and check the exported motion at whole and half frames. Inspect adjacent frames around any hit. A moving hand also needs a grip target relative to the shaft, since a good grip travels through world space.
+
+**Separate numerical check.** We supplied `fit_weights` with five synthetic poses, five candidate bones and a three-influence limit. It recovered the known 25%, 60% and 15% influences and matched two withheld poses within 1e-12 in the test coordinates. The artist still has to specify how a real sleeve or eyelid should deform.
+
 ## Three Tripo workflows for a character
 
 Choose by what you want to keep. For one replacement part on an approved rig, try **Agentic Canvas** in Control mode. For a new avatar with a VRM export, use **Charakuru**. For repeated mesh tests with the same four views, save a **ComfyUI** graph. These are separate workflows from [McK’s channel](https://www.youtube.com/@mck3D/videos). The videos show specific runs. The checks below are suggested acceptance tests.
